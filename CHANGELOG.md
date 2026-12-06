@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+
+### Changed
+- **OLED × Google Neon Visual Rebrand & Technical Copy Overhaul (`README.md`, `AGENTS.md`, `docs/assets/`):** Replaced the matte-obsidian visual suite with pitch-black (`#000000`) OLED Neon optics (Gemini Neon Orange `#FF5E1A` hero banner, social preview, pure-vector icon, and full-stack architecture blueprint), removed studio/buzzword claims, and updated live counts across all 14 `antigravity-plugins` and 7 `physproof-live` Wasm cores.
 ### Added
 - **Agent Workspace Context (`AGENTS.md`):** Added public-safe root `AGENTS.md` enforcing first-name-only / zero-PII hygiene and live-verified badge accuracy.
 

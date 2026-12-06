@@ -1,70 +1,89 @@
 <p align="center">
-  <img src="assets/hero-banner.png" alt="Mischa · Sovereign Studio — Local-First Desktop, AI-Native MCP & Formal Physics" width="100%" />
+  <img src="docs/assets/hero-banner.png" alt="Mischa · Sovereign Studio — Formal Verification, Verified Silicon & Local-First MCP Systems" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://physproof.thisness.us"><img src="https://img.shields.io/badge/PhysProof-physproof.thisness.us-E11D48?style=flat-square" alt="PhysProof" /></a>
-  <img src="https://img.shields.io/badge/Architecture-100%25%20Local--First-10B981?style=flat-square" alt="Local-First" />
-  <img src="https://img.shields.io/badge/Protocol-Streamable%20MCP%20%7C%20REST%20%7C%20SSE-6366F1?style=flat-square" alt="MCP" />
-  <img src="https://img.shields.io/badge/Platforms-macOS%20%C2%B7%20Win11%20%C2%B7%20Android%20%C2%B7%20Linux-0EA5E9?style=flat-square" alt="Platforms" />
+  <a href="https://physproof.thisness.us"><img src="https://img.shields.io/badge/Live_Observatory-physproof.thisness.us-E11D48?style=flat-square" alt="PhysProof Live Observatory" /></a>
+  <a href="https://physproof.thisness.us/#soc"><img src="https://img.shields.io/badge/Proof--to--Transistor-RV64IMW_%C2%B7_SKY130A-F59E0B?style=flat-square" alt="PhysProof SoC" /></a>
+  <a href="https://physproof.thisness.us/#riscv"><img src="https://img.shields.io/badge/Verified_OS-Lean_4_%C2%B7_RV64GC-8B5CF6?style=flat-square" alt="Lean OS" /></a>
+  <img src="https://img.shields.io/badge/Architecture-100%25_Local--First-10B981?style=flat-square" alt="Local-First" />
+  <img src="https://img.shields.io/badge/Protocol-Streamable_MCP_%7C_REST_%7C_SSE-6366F1?style=flat-square" alt="MCP" />
+  <img src="https://img.shields.io/badge/Platforms-macOS_%C2%B7_Win11_%C2%B7_tvOS_%C2%B7_Android_%C2%B7_Linux-0EA5E9?style=flat-square" alt="Platforms" />
 </p>
 
-Building a **local-first, zero-cloud desktop continuity suite**, **AI-native MCP control planes**, and **kernel-checked Lean 4 mathematical physics**. Every desktop utility ships native platform builds (Swift/AppKit, C#/WPF, Rust/Win32, Go, Kotlin), loopback-first embedded Streamable HTTP MCP + REST + OpenAPI 3.1 + SSE APIs, portable `SKILL.md` / `llms.txt` discovery, and zero external cloud accounts.
+Building **Sovereign Studio** across two tightly engineered frontiers: **end-to-end formally verified computing** — spanning kernel-checked Lean 4 mathematical physics, a verified RV64GC microkernel, a Proof-to-Transistor RISC-V SoC targeting open silicon, and a bare-metal 240Hz Rust/Wasm live verification observatory at [**physproof.thisness.us**](https://physproof.thisness.us) — alongside a **100% local-first, zero-cloud desktop continuity, cinema, and AI-native MCP suite**. Every local utility ships native platform builds (Swift/AppKit, C#/WPF, Rust/Win32, Go, Kotlin), collision-free loopback Streamable HTTP MCP + REST + OpenAPI 3.1 + SSE APIs, portable `SKILL.md` / `llms.txt` discovery, and zero external cloud accounts.
+
+<p align="center">
+  <img src="docs/assets/ecosystem-map.png" alt="Sovereign Studio Ecosystem Blueprint — Formal Verification, Verified Silicon & Local-First MCP Stack" width="100%" />
+</p>
 
 ---
 
-### Sovereign Ecosystem Map
+### Flagship Stack: Theory → Verified OS → Silicon → Live Observatory
 
-#### 1. Desktop & Hardware Continuity
+Four tightly coupled repositories trace machine-checked mathematical proofs all the way down to bare-metal firmware, synthesizable Verilog, open-source silicon, and an interactive in-browser kernel verifier:
+
+| Repository | Layer | Highlights | Stack |
+| :--- | :--- | :--- | :--- |
+| [**`physproof-live`**](https://github.com/mischa-thisness/physproof-live) | Live Observatory · [physproof.thisness.us](https://physproof.thisness.us) | Single-URL bare-metal observatory: **6** `#![no_std]` Rust → Wasm SIMD128 cores, 240Hz WebGPU dependency DAG, upstream `nanoda_lib` in-browser Lean 4 kernel verifier, live Google Colab compiler telemetry, `#riscv` & `#soc` cockpits on Cloudflare Workers/R2 | Rust Wasm · WebGPU · Cloudflare |
+| [**`physproof-soc`**](https://github.com/mischa-thisness/physproof-soc) | Proof-to-Transistor SoC · [#soc](https://physproof.thisness.us/#soc) | Zero-Mathlib Lean 4 verified RISC-V SoC (`RV64IMW` + `Zicsr` + live 3-level Sv39 + 8-entry locked PMP + `CE`-gated Secret Vault SRAM + `custom-0` `pp.mac61`/`pp.zeroize` + Landauer erasure CSRs), `31` kernel theorems, `9/9` HW mutants rejected, Verilog-2005, `soc.wasm`, Lattice ECP5 & SKY130A | Lean 4 · Verilog-2005 · Rust Wasm · SKY130A |
+| [**`lean-os`**](https://github.com/mischa-thisness/lean-os) | Verified RV64GC OS · [#riscv](https://physproof.thisness.us/#riscv) | Stage-3 live Sv39 two-domain authenticated-IPC microkernel (`148` kernel theorems, `0 sorry`, constant-time RV64M $\mathbb{F}_{2^{61}-1}$ Wegman–Carter MAC), Charon/Aeneas `#![no_std]` Rust refinement, real `rustc` RV64GC translation validation & 8 byte-identical QEMU `virt` / browser Wasm ROMs | Lean 4 · Rust · Charon/Aeneas · RV64GC |
+| [**`PhysProof`**](https://github.com/mischa-thisness/PhysProof) | Formal Physics Library | Pure standalone `Lean v4.36.0-rc2` + Mathlib formalization (**1,376** Lean modules + **53** vendored modules) of mathematical physics, quantum information, operator theory & algorithmic metatheory with kernel-checked axiom inventories, `PP-XXXX` tags & `HeadlineScopeLedger` | Lean 4 · Mathlib · CC0-1.0 |
+| [**`lean-quantum-info`**](https://github.com/mischa-thisness/lean-quantum-info) | Quantum Info + Theorem MCP | PhysProof `Lean v4.32.2` compatibility fork of `Timeroot/Lean-QuantumInfo` (`82` modules, `2,110` decls) with `QuantumInfo.PhysProof` aggregator, Lean CI axiom/closure guards & zero-dependency theorem MCP (`:18438`) | Lean 4 · Mathlib · Python MCP |
+
+*Research Lineage & Public Forks:* [**`physproof-site`**](https://github.com/mischa-thisness/physproof-site) *(archived — legacy Astro 5 monograph, superseded by `physproof-live`)* · [**`PhysProof-early`**](https://github.com/mischa-thisness/PhysProof-early) *(archived — 1,062-session historical research archive, journals & multi-agent provenance)* · [**`pequalnp-proofs`**](https://github.com/mischa-thisness/pequalnp-proofs) *(Lean 4 complexity proofs fork)* · [**`spaceman`**](https://github.com/mischa-thisness/spaceman) *(macOS tiling core powering `spacewin`)*.
+
+---
+
+### AI Agent Suite & Sovereign Cinema
+
 | Repository | Focus | Stack |
 | :--- | :--- | :--- |
-| [**`sonos-beam`**](https://github.com/mischa-thisness/sonos-beam) | Local UPnP/SOAP Sonos Beam Gen 2 control, 4 ms UDP `BeamLink` dual-PC mixer, optical/WASAPI recovery & `BeamPixel` | Swift · C# WPF · Kotlin · Python |
-| [**`warpkm`**](https://github.com/mischa-thisness/warpkm) | 26-byte UDP (`WKM1`) KVM + authenticated `WKC1` cross-OS clipboard sync over USB4 / LAN / Tailscale | Swift · C# · Go · Android UHID |
-| [**`spacewin`**](https://github.com/mischa-thisness/spacewin) | Pure-Rust Windows 11 auto-tiling reframer with Spaceman split trees, Win11 Virtual Desktops, 10 workspaces & Hold-`Alt+Shift` overlay | Rust · Win32 · Embedded MCP |
-| [**`desk-presence`**](https://github.com/mischa-thisness/desk-presence) | 3-node signed-HMAC BLE proximity lock/wake/unlock, Bedtime Sleep Mode & Tailscale Android HTTP bridge (`:1822`) | Swift · C# · C++20 CP · Android |
-| [**`desklux`**](https://github.com/mischa-thisness/desklux) | Multi-display nits-calibrated DDC/CI brightness sync, Calibration Patch Studio & instant display-off | Swift · C# · Python |
-| [**`pixel`**](https://github.com/mischa-thisness/pixel) | Cross-OS Android/Pixel companion suite with `scrcpy`, Wireless ADB self-heal, Bedtime Sleep & Termux mesh | Swift · C# · Shell · Python |
-| [**`keysight`**](https://github.com/mischa-thisness/keysight) | Native shortcut overlay, spaced-repetition trainer & guarded Keychron QMK/VIA studio | Swift · C# · Python |
-| [**`game-mode-extreme`**](https://github.com/mischa-thisness/game-mode-extreme) | Windows 11 game-only lockdown daemon, 3-layer auto-classifier, PresentMon ETW telemetry & mid-session GPU TDR safety net | C# WPF · Python · Win32/NVAPI |
-| [**`native-dark-selector`**](https://github.com/mischa-thisness/native-dark-selector) | Zero-overhead Chrome MV3 per-site Auto Dark Mode selector with cross-OS Native Messaging Host | JS · Python · Chrome MV3 |
+| [**`antigravity-plugins`**](https://github.com/mischa-thisness/antigravity-plugins) | **12 consolidated** local-first plugins for Google Antigravity (`14` MCP servers, `210+` tools, `31` skills, `6` interactive SEP-1865 MCP Apps, `7` deterministic safety hooks): config-driven Homelab Stack NOC + Peer Mesh + Tailscale, Cortex Memory 2.0, Life OS v3.0, Command Deck, Colab Cloud Hub, Grok Bot Bridge & native OS/hardware bridges + stdlib Plugin Manager MCP (`:18437`) | Python · Node.js · MCP Apps · MIT |
+| [**`media-hub`**](https://github.com/mischa-thisness/media-hub) | Sovereign multi-screen cinema hub across macOS (`IINA`), Windows 11 (`mpv.net`), Apple TV 4K (`tvOS` Liquid Glass + zero-transcode 4K HDR HLS), Android & headless Linux NAS/LXC with Peer Mesh federation (`:8446`) and embedded MCP (`:3100`) | TypeScript · Swift · C# · tvOS · MIT |
 
-#### 2. AI Agent Suite & Media
+---
+
+### Local-First Desktop & Hardware Continuity
+
+Nine zero-cloud native utilities built for 1:1 macOS, Windows 11, and Android continuity with embedded loopback MCP servers:
+
 | Repository | Focus | Stack |
 | :--- | :--- | :--- |
-| [**`antigravity-plugins`**](https://github.com/mischa-thisness/antigravity-plugins) | Consolidated 11-plugin cross-platform sovereign suite (Cortex Memory 2.0, Life OS v3.0, Command Deck, Pixel Bridge, Sonos, Beeper, Fastmail, Colab Hub, Grok Bot Bridge) | Python · Node.js · MCP Apps |
-| [**`media-hub`**](https://github.com/mischa-thisness/media-hub) | Multi-screen cinema hub across macOS (`IINA`), Windows 11 (`mpv.net`), Apple TV 4K (`Liquid Glass`), Android & headless Linux NAS/LXC | TypeScript · Swift · C# · tvOS |
+| [**`sonos-beam`**](https://github.com/mischa-thisness/sonos-beam) | Local UPnP/SOAP Sonos Beam Gen 2 control center, 4 ms UDP `BeamLink` dual-PC mixer, optical/WASAPI fault recovery, `BeamPixel` & embedded MCP (`:18420`) | Swift · C# WPF · Kotlin · Python |
+| [**`warpkm`**](https://github.com/mischa-thisness/warpkm) | 26-byte UDP (`WKM1`) software KVM + authenticated `WKC1` cross-OS clipboard sync over USB4 / LAN / Tailscale, Android `/dev/uhid` peer & embedded MCP (`:18433`) | Swift · C# · Go · Android UHID |
+| [**`spacewin`**](https://github.com/mischa-thisness/spacewin) | Pure-Rust Windows 11 auto-tiling reframer with Spaceman split trees, native Win11 Virtual Desktops, 10 workspaces, Hold-`Alt+Shift` overlay & embedded Rust MCP (`:18439`) | Rust · Win32 · Embedded MCP |
+| [**`desk-presence`**](https://github.com/mischa-thisness/desk-presence) | 3-node signed-HMAC BLE proximity lock/wake/unlock, Bedtime Sleep Mode, Tailscale Android HTTP bridge (`:1822`) & embedded MCP (`:18431`) | Swift · C# · C++20 · Android |
+| [**`desklux`**](https://github.com/mischa-thisness/desklux) | Multi-display nits-calibrated OLED/XDR DDC/CI & HDR brightness sync, Calibration Patch Studio, keep-awake Display-Off & embedded MCP (`:18432`) | Swift · C# · Python |
+| [**`pixel`**](https://github.com/mischa-thisness/pixel) | Cross-OS Android/Pixel companion suite with `scrcpy` AV1/H.264 mirroring, Flex Virtual Display, Wireless ADB self-heal, Bedtime Sleep, Termux mesh & embedded MCP (`:18434`) | Swift · C# · Shell · Python |
+| [**`keysight`**](https://github.com/mischa-thisness/keysight) | Native shortcut HUD overlay, live menu/UIA scraper, conflict auditor, SM-2 trainer, guarded Keychron QMK/VIA Raw HID studio & embedded MCP (`:18430`) | Swift · C# · Python |
+| [**`game-mode-extreme`**](https://github.com/mischa-thisness/game-mode-extreme) | Windows 11 game-only lockdown daemon, 3-layer auto-classifier, PresentMon ETW telemetry, NVAPI OC / Lenovo EC tuner, live GPU TDR pullback & embedded MCP (`:18440`) | C# WPF · Python · Win32/NVAPI |
+| [**`native-dark-selector`**](https://github.com/mischa-thisness/native-dark-selector) | Zero-overhead Chrome MV3 per-site selector for native Blink Auto Dark Mode with cross-OS Native Messaging Host & MCP (`:18435`) | JS · Python · Chrome MV3 |
 
-#### 3. Formal Physics & Quantum Information (Lean 4 + Mathlib)
-| Repository | Focus | Stack |
-| :--- | :--- | :--- |
-| [**`PhysProof`**](https://github.com/mischa-thisness/PhysProof) | Pure standalone `Lean v4.36.0-rc2` + Mathlib library (`1,369` + `53` vendored modules) with kernel-checked axiom & statement-honesty ledgers | Lean 4 · Mathlib · CC0-1.0 |
-| [**`physproof-site`**](https://github.com/mischa-thisness/physproof-site) | Astro 5 Swiss Architectural Monograph ([physproof.thisness.us](https://physproof.thisness.us)), 32-shard Lean reader, `/llms.txt` & corpus MCP server | Astro 5 · TypeScript · Python |
-| [**`lean-quantum-info`**](https://github.com/mischa-thisness/lean-quantum-info) | PhysProof compatibility fork of `Timeroot/Lean-QuantumInfo` with `QuantumInfo.PhysProof` aggregator, Lean CI & AI-native theorem MCP | Lean 4 · Python |
-| [**`PhysProof-early`**](https://github.com/mischa-thisness/PhysProof-early) *(archived)* | Complete 1,062-session historical research archive, journals & multi-agent provenance | Lean 4 · Python · CC0-1.0 |
+*Archived utility:* [**`bookcast`**](https://github.com/mischa-thisness/bookcast) *(archived — native macOS Apple Silicon 120Hz ScreenCaptureKit + VideoToolbox + WebCodecs PWA remote desktop server)*.
 
 ---
 
 ### Canonical Loopback MCP & Control Port Registry
 
-All local control planes bind strictly to `127.0.0.1` by default with zero port collisions, `Origin:` CSRF rejection, and `Cache-Control: no-store`:
+All local control planes bind strictly to `127.0.0.1` by default with zero port collisions, browser `Origin:` CSRF rejection (`403`), and `Cache-Control: no-store`:
 
 | Port | Service | Transport & Scope |
 | :---: | :--- | :--- |
 | `1822` | `DeskBridge` (`desk-presence` / `pixel`) | Tailscale-only Android Bearer HTTP bridge |
-| `3100` / `3101` | `media-hub` | Loopback API/Web (`3100`) · LAN/mDNS Apple TV (`3101`) |
-| `18420` | `sonos-beam` | Local UPnP/SOAP controller + Embedded MCP + `BeamLink` |
-| `18431` | `desk-presence` | BLE Proximity Daemon + Embedded MCP |
-| `18432` | `desklux` | Multi-Display Brightness & Calibration MCP |
-| `18433` | `warpkm` | Software KVM + `WKC1` Clipboard MCP (`UDP :48890` / `TCP :48891`) |
+| `3100` / `3101` / `8446` | `media-hub` | Loopback API/Web/MCP (`3100`) · Private-LAN Apple TV (`3101`) · Peer Mesh (`8446`) |
+| `18420` | `sonos-beam` | Local UPnP/SOAP controller + Embedded MCP + `BeamLink` (`UDP :18422`) |
+| `18430` | `keysight` | Shortcut Overlay, Conflict Auditor & Keychron VIA Studio MCP |
+| `18431` | `desk-presence` | Signed-HMAC BLE Proximity Daemon + Embedded MCP |
+| `18432` | `desklux` | Multi-Display Nits Calibration & Brightness Sync MCP |
+| `18433` | `warpkm` | 26-Byte UDP KVM + `WKC1` Clipboard MCP (`UDP :48890` / `TCP :48891`) |
 | `18434` | `pixel` | Android/Pixel Companion Control MCP |
-| `18435` | `keysight` | Shortcut Overlay & Keychron Studio MCP |
-| `18436` | `physproof-site` | Local Monograph & Lean Corpus MCP |
-| `18437` | `native-dark-selector` | Chrome MV3 Native Messaging Host MCP |
+| `18435` | `native-dark-selector` | Chrome MV3 Native Messaging Host MCP |
+| `18437` | `antigravity-plugins` | 12-Plugin Manager Stdio / Streamable HTTP MCP |
+| `18438` | `lean-quantum-info` | Lean 4 Quantum Information Theorem & Axiom Audit MCP |
 | `18439` | `spacewin` | Pure-Rust Win11 Auto-Tiling Reframer MCP |
-| `18440` | `game-mode-extreme` | Win11 Game Lockdown & Telemetry MCP |
+| `18440` | `game-mode-extreme` | Win11 Game Lockdown & PresentMon Telemetry MCP |
 
 ---
 
-<p align="center">
-  <sub>Maintained by <b>Mischa</b> (<a href="https://github.com/mischa-thisness">@mischa-thisness</a>) · <a href="CHANGELOG.md">CHANGELOG.md</a></sub>
-</p>
+Maintained by **Mischa** ([@mischa-thisness](https://github.com/mischa-thisness)) · Live Observatory: [physproof.thisness.us](https://physproof.thisness.us) · Release history: [CHANGELOG.md](CHANGELOG.md)

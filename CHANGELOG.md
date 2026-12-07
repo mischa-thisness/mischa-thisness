@@ -7,24 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-07
+
+### Added
+- **Unified Verified Systems Stack ([`physproof-system`](https://github.com/mischa-thisness/physproof-system)):** Featured the consolidated zero-Mathlib `Lean v4.36.0` strict 4-package diamond (`isa/` `PhysProofISA` ← `{os/ PhysProofOS, silicon/ PhysProofSoC}` ← `integration/` + isolated `os-aeneas/`) with live metrics (`179` theorems, `0 sorry`, `16` compile-time `theoremToSiliconChain` edges, `9/9` killed HW mutants, `8/8` compositional `yosys equiv`, `5,692`-cell SKY130A `0` DRC/`0` LVS GDSII).
+- **Minimal Apple Silicon Linux Distribution ([`nullg-aurora`](https://github.com/mischa-thisness/nullg-aurora)):** Added the Council-Hardened v3.2 Boot-to-Antigravity `aarch64` Arch Linux ARM distribution on Aurora Silicon (`120Hz` `scale=2` pure Wayland, LUKS2 + `btrfs-overlayfs` rollback, Landlock/`bwrap` confinement, and `2` Charon/Aeneas → Lean 4 verified policy cores).
+- **Active Upstream Mirrors & Forks Section:** Added pinned verification/distro toolchain mirrors (`nullg-charon`, `nullg-aeneas`, `nullg-nanoda_lib`, `nullg-vane`, `nullg-smithay`, `nullg-lean4`, `nullg-rust`) and [`hex`](https://github.com/mischa-thisness/hex) alongside `pequalnp-proofs` and `spaceman`.
+- **Agent Workspace Context (`AGENTS.md`):** Added public-safe root `AGENTS.md` enforcing first-name-only / zero-PII hygiene and live-verified badge accuracy.
 
 ### Changed
-- **OLED × Google Neon Visual Rebrand & Technical Copy Overhaul (`README.md`, `AGENTS.md`, `docs/assets/`):** Replaced the matte-obsidian visual suite with pitch-black (`#000000`) OLED Neon optics (Gemini Neon Orange `#FF5E1A` hero banner, social preview, pure-vector icon, and full-stack architecture blueprint), removed studio/buzzword claims, and updated live counts across all 14 `antigravity-plugins` and 7 `physproof-live` Wasm cores.
-### Added
-- **Agent Workspace Context (`AGENTS.md`):** Added public-safe root `AGENTS.md` enforcing first-name-only / zero-PII hygiene and live-verified badge accuracy.
+- **OLED × Google Neon Visual Suite Refresh (`docs/assets/`):** Re-rendered true `#000000` OLED Neon `hero-banner.png`, `social-preview.png`, and `ecosystem-map.png` to reflect the unified `physproof-system` diamond, `nullg-aurora`, `8` Rust Wasm cores, `26` client-side `nanoda_lib` closures, and updated `PhysProof` corpus metrics (`1,612 + 53` modules, `41,867` theorems).
+- **Live Metrics & Technical Precision Pass (`README.md`):** Updated `PhysProof` (`Lean v4.36.0`, `1,612 + 53` modules, `748.6k` LOC, `41,867` theorems, `96.71%` local purity, `PP-0027`/`PP-0028` bridges), `physproof-live` (`8` Rust Wasm cores, `<20 ms` cold boot, `26` `nanoda_lib` closures, `#os`/`#soc` cockpits), and all `9` active desktop utilities (`sonos-beam`, `warpkm`, `pixel`, `keysight`, `game-mode-extreme`, `desklux`, `desk-presence`, `spacewin`, `native-dark-selector`).
+
+### Removed
+- **Archived Repositories Purged (`README.md`, `docs/assets/`):** Removed all archived repositories (`lean-os`, `physproof-soc`, `physproof-site`, `PhysProof-early`, `bookcast`) from the profile README, telemetry badges, and architecture schematic.
 
 ## [1.1.0] - 2026-12-05
 
 ### Added
-- **Flagship Theory → Verified OS → Silicon → Live Observatory Tour (`README.md`):** Added the brand-new flagship repositories [**`physproof-live`**](https://github.com/mischa-thisness/physproof-live) (`physproof.thisness.us`), [**`physproof-soc`**](https://github.com/mischa-thisness/physproof-soc) (`#soc` Proof-to-Transistor RISC-V SoC), and [**`lean-os`**](https://github.com/mischa-thisness/lean-os) (`#riscv` Stage-3 Sv39 microkernel), plus public forks (`pequalnp-proofs`, `spaceman`) and archived utility note (`bookcast`).
-- **Sovereign Studio Profile Visual Suite (`docs/assets/`):** Generated bespoke 2x Retina `docs/assets/hero-banner.png` (`1600x520`), `docs/assets/social-preview.png` (`1280x640`), and `docs/assets/ecosystem-map.png` (`1600px` architecture blueprint).
+- **Flagship Theory → Verified OS → Silicon → Live Observatory Tour (`README.md`):** Added `physproof-live` (`physproof.thisness.us`), `physproof-soc`, and `lean-os`, plus public forks (`pequalnp-proofs`, `spaceman`).
+- **Profile Visual Suite (`docs/assets/`):** Generated 2x Retina `docs/assets/hero-banner.png` (`1600x520`), `docs/assets/social-preview.png` (`1280x640`), and `docs/assets/ecosystem-map.png` (`1600px` architecture blueprint).
 
 ### Changed
-- **Up-to-Date Ecosystem Counts & Archived Lineage (`README.md`):** Updated `PhysProof` (`1,376` + `53` vendored modules), `antigravity-plugins` (**12** consolidated plugins, `14` MCP servers, `210+` tools, `6` interactive MCP Apps, Homelab Stack NOC + Peer Mesh + Tailscale), `lean-quantum-info` (`82` modules, `2,110` decls), and marked `physproof-site` as archived and superseded by `physproof-live`.
-- **Canonical Loopback MCP Port Registry (`README.md`):** Reconciled every port against each repository's live default (`keysight` `:18430`, `native-dark-selector` `:18435`, `antigravity-plugins` `:18437`, `lean-quantum-info` `:18438`, `media-hub` `:3100`/`:3101`/`:8446`, `sonos-beam` `:18420`/`UDP :18422`) and removed archived `physproof-site` `:18436`.
-- **Asset Path Standardization:** Moved profile visual assets from `assets/` to `docs/assets/` for consistency across the Sovereign Studio portfolio.
+- **Up-to-Date Ecosystem Counts & Port Registry (`README.md`):** Reconciled every loopback port against each repository's live default (`keysight` `:18430`, `native-dark-selector` `:18435`, `antigravity-plugins` `:18437`, `lean-quantum-info` `:18438`, `media-hub` `:3100`/`:3101`/`:8446`, `sonos-beam` `:18420`/`UDP :18422`) and standardized asset paths under `docs/assets/`.
 
 ## [1.0.0] - 2026-12-04
 
 ### Added
-- Created the Sovereign Studio GitHub Profile README (`README.md`) with a bespoke Teenage Engineering × Linear hero banner (`assets/hero-banner.png`), Sovereign Ecosystem Map, and Canonical Loopback MCP Port Registry.
+- Created the GitHub Profile README (`README.md`) with a bespoke hero banner, Ecosystem Map, and Canonical Loopback MCP Port Registry.

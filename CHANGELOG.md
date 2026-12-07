@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Updated NullG showcase badge and table entry from `nullg-aurora` to the unified flagship monorepo [**`nullg`**](https://github.com/mischa-thisness/nullg) reflecting Phase 0 / Step 3 verification (`leanchecker` PASS, `0 sorryAx`, `nullg-verify`, and stable-Rust runtime plane).
+
+### Removed
+- Removed links to the 6 retired unpatched `nullg-*` upstream mirror forks (`nullg-charon`, `nullg-aeneas`, `nullg-lean4`, `nullg-rust`, `nullg-smithay`, `nullg-vane`), replaced by immutable upstream SHA pins in `nullg/sources.lock.json`.
+
 ## [1.2.0] - 2026-12-07
 
 ### Added

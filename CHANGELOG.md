@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Active Public Forks Refresh (`README.md`):** Added [`nullg-NoCompiler`](https://github.com/mischa-thisness/nullg-NoCompiler), [`nullg-slean`](https://github.com/mischa-thisness/nullg-slean), [`nullg-jaz`](https://github.com/mischa-thisness/nullg-jaz), and [`nullg-NanoKVM-Pro`](https://github.com/mischa-thisness/nullg-NanoKVM-Pro) alongside `nullg-nanoda_lib`, grouped cleanly by PhysProof/NullG verification, agent harness, and OOB hardware role, and updated `AGENTS.md` to reference `nullg` and `physproof-forge`.
 - **NullG Grand Roadmap (`README.md`):** Linked [**02 · NullG — Grand Roadmap**](https://github.com/users/mischa-thisness/projects/4) (Rust + Lean 4 Verified to the Metal) and the [**02 · NullG**](https://github.com/stars/mischa-thisness/lists/02-nullg) GitHub List, and synced live Step 4.8 metrics (`3` Lean 4 Aeneas policy cores, `1,134` decls, `369` theorems, zero-shell stable-Rust userspace, signed HTTPS `[nullg]` feed).
 - **Off-Kernel Forge & Unified PhysProof Grand Roadmap (`README.md`):** Added [`physproof-forge`](https://github.com/mischa-thisness/physproof-forge) (Layer 6.5 — Q4.11 CROWN BaB, Gate 0 anti-Goodhart guards & Wave 2 MVW2), linked the unified multi-repo [**01 · PhysProof — Grand Roadmap**](https://github.com/users/mischa-thisness/projects/3) GitHub Project v2, and linked curated [**GitHub Lists**](https://github.com/mischa-thisness?tab=stars) grouping public repository clusters.
 

@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Off-Kernel Forge & Unified PhysProof Grand Roadmap (`README.md`):** Added [`physproof-forge`](https://github.com/mischa-thisness/physproof-forge) (Layer 6.5 — Q4.11 CROWN BaB, Gate 0 anti-Goodhart guards & Wave 2 MVW2), linked the unified multi-repo [**01 · PhysProof — Grand Roadmap**](https://github.com/users/mischa-thisness/projects/3) GitHub Project v2, and linked curated [**GitHub Lists**](https://github.com/mischa-thisness?tab=stars) grouping public repository clusters.
+
 ### Changed
+- **Live Stack Metrics Refresh (`README.md`):** Synced `PhysProof` (`1,756` modules, `38` headlines, `99` `PP-XXXX` tags, `54` browser closures, Track 3 E4, Track 5A/5B, WP25/PDG 2026 baselines), `physproof-system` (`v0.7.0`, `322` CI axioms, `0` legacy Wasm pins, `11/11` HW mutants, `9/9` `yosys equiv`, `18` chain edges), and `physproof-live` (`v0.16.1`, `9` Rust Wasm cores, OLED Modular Frames, Remote MCP, split `PPLE v1`).
 - Updated NullG showcase badge and table entry from `nullg-aurora` to the unified flagship monorepo [**`nullg`**](https://github.com/mischa-thisness/nullg) reflecting Phase 0 / Step 3 verification (`leanchecker` PASS, `0 sorryAx`, `nullg-verify`, and stable-Rust runtime plane).
 
 ### Removed

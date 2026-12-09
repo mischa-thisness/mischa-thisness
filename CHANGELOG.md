@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated NullG showcase badge and table entry from `nullg-aurora` to the unified flagship monorepo [**`nullg`**](https://github.com/mischa-thisness/nullg) reflecting Phase 0 / Step 3 verification (`leanchecker` PASS, `0 sorryAx`, `nullg-verify`, and stable-Rust runtime plane).
 
 ### Removed
-- Archived [`nullg-NoCompiler`](https://github.com/mischa-thisness/nullg-NoCompiler) read-only (Actions disabled) and removed it from the active forks list in `README.md` per Executive Council [`CNL-20261209-F1FD`](https://github.com/mischa-thisness/physproof-system/blob/main/docs/council/CNL-20261209-F1FD_nocompiler_rejection_epistemic_gates.md).
+- Archived [`nullg-NoCompiler`](https://github.com/mischa-thisness/nullg-NoCompiler) read-only (Actions disabled) and removed it from the active forks list in `README.md` per Executive Council [`CNL-20261209-F1FD`](https://github.com/mischa-thisness/physproof-system/blob/main/docs/council/CNL-20261209-F1FD_nocompiler_rejection_epistemic_gates.md) (`physproof-system`) and [`CNL-20261209-893E`](https://github.com/mischa-thisness/nullg/blob/main/docs/council/CNL-20261209-893E_reject_nocompiler_integration.md) (`nullg`).
 - Removed links to the 6 retired unpatched `nullg-*` upstream mirror forks (`nullg-charon`, `nullg-aeneas`, `nullg-lean4`, `nullg-rust`, `nullg-smithay`, `nullg-vane`), replaced by immutable upstream SHA pins in `nullg/sources.lock.json`.
 
 ## [1.2.0] - 2026-12-07

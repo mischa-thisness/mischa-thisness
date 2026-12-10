@@ -5,6 +5,17 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-09
+
+### Added
+- **Three-Program Architectural Comparison Matrix (`README.md`):** Added a top-level matrix contrasting target hardware regime, runtime TCB, proof/synthesis engine, and live artifacts across [`verified-metal`](https://github.com/mischa-thisness/verified-metal), the [`PhysProof`](https://github.com/mischa-thisness/PhysProof) stack, and [`nullg`](https://github.com/mischa-thisness/nullg), plus an inline section jump bar.
+- **Shared Epistemic Standard & 30-Second Live Verification Strip (`README.md`):** Spotlighted the cross-program zero-AI-in-TCB invariant, mandatory CI mutant & confinement kill gates (`5/5` `QF_ABV`, `11/11` RTL, `21/21` Forge guard, `13/13` NullG guard + `7/7` Landlock), direct `<250 ms` browser verification deep-links (`#verify`, `#os`, `#soc`, `#control`, `#lab`, `#engine`), and an expandable Remote MCP (`mcp.physproof.thisness.us`) + zero-dependency CLI reproducer drawer.
+- **03 · Verified Metal — Grand Roadmap (`README.md`):** Created and linked the public GitHub Project v2 [**03 · Verified Metal — Grand Roadmap**](https://github.com/users/mischa-thisness/projects/5) (`Grand Timeline`, `Execution Board`, `By Pipeline Stage`, Phases `0`–`4` & Council Gate `G1`) and updated the 6 GitHub profile Pinned Repositories exclusively to the principal flagships (`PhysProof`, `physproof-system`, `physproof-live`, `nullg`, `physproof-forge`, `verified-metal`).
+- **Automated Zero-PII & Live Drift CI Gate (`scripts/audit_profile.py`, `scripts/render_assets.py`, `.github/workflows/ci.yml`, `docs/assets/crystal-*.png`):** Committed the idempotent 2x OLED-Neon asset generator (`scripts/render_assets.py` + source crystal layers) alongside a zero-dependency profile auditor and weekly/on-push GitHub Actions workflow verifying zero PII, 100% active public repo coverage, zero archived repo mentions, PNG Retina dimensions, and live `physproof.thisness.us` corpus parity.
+
+### Changed
+- **Editorial Scannability & Above-the-Fold Rebalancing (`README.md`):** Replaced single-row mega-tables in `Verified Metal` and `NullG` with scannable 4-bullet stage/subsystem breakdowns, formatted `PhysProof`'s 5-row table into clean 2-line architecture + metric cells, merged loopback MCP ports directly into a unified collapsible `<details>` desktop/port table, and folded active upstream forks into a collapsible `<details>` drawer.
+
 ## [1.3.0] - 2026-12-09
 
 ### Added

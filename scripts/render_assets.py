@@ -669,7 +669,7 @@ code {{
         <div class="eyebrow mono"><span class="dot"></span>PRINCIPAL ARCHITECTURE · MATHEMATICAL PHYSICS TO BARE SILICON</div>
         <div class="title">Mischa · Verified Metal, PhysProof &amp; NullG Systems Portfolio</div>
       </div>
-      <div class="meta mono">Lean v4.36.0 · .pcbm · SKY130A · 240Hz Wasm · aarch64 · MCP :18420–18440</div>
+      <div class="meta mono">Lean v4.36 / v4.37 · .pcbm · SKY130A · 240Hz Wasm · aarch64 · MCP :18420–18440</div>
     </div>
 
     <div class="grid">
@@ -681,10 +681,10 @@ code {{
             <span class="tag mono">Principal · .pcbm</span>
           </div>
           <ul>
-            <li><strong>Zero-OS Stack Collapse:</strong> compiles intent into <code>16–256 KB</code> Proof-Carrying Bare-Metal state machines</li>
-            <li><strong>Stage-2 / EPT Trace2FSM:</strong> active L* <code>.hcd</code> peripheral contracts across undocumented commercial SoCs</li>
-            <li><strong>Multi-ISA QF_ABV + CEGIS:</strong> <code>x86_64</code>, <code>ARM64</code> (<code>M1</code>–<code>M4</code> &amp; Snapdragon), <code>RV64GC</code> &amp; 100G NICs (<code>5/5</code> mutants)</li>
-            <li><strong>&lt; 2.5K LoC Stage-0 TCB:</strong> <code>&lt; 5 ms</code> proof check + <code>DART</code>/<code>SMMUv3</code>/<code>VT-d</code>/<code>PMP</code> locks (AI outside TCB)</li>
+            <li><strong>10 Zero-Dep Rust Crates:</strong> <code>metal-smt</code> (QF_ABV+2WL+LRAT), <code>vm-isa-rv64</code> (<code>5/5</code> mutants) &amp; <code>vm-trace-learn</code> (<code>L*</code>)</li>
+            <li><strong>392-LoC LRAT Verifier:</strong> zero-heap <code>stage0-lrat-check</code> + <code>4,120 B</code> bare-metal RV64GC <code>Stage-0</code> QEMU CI boot</li>
+            <li><strong>Zero-OS Stack Collapse:</strong> compiles intent into <code>16–256 KB</code> <code>.pcbm</code> across <code>x86_64</code>, <code>ARM64</code>, <code>RV64GC</code> &amp; 100G NICs</li>
+            <li><strong>Live Workbench &amp; MCP:</strong> <code>metal.thisness.us</code> + <code>mcp.metal.thisness.us</code> (AI strictly outside TCB)</li>
           </ul>
         </div>
 
@@ -715,10 +715,10 @@ code {{
             <span class="tag mono">Principal · L6 / L6.5</span>
           </div>
           <ul>
-            <li><strong>1,667 + 94 Lean 4.36 Modules:</strong> <code>63,722</code> linted decls · <code>38</code> headlines · <code>8</code> root linters · <code>0</code> escape hatches</li>
-            <li><strong>Physics ↔ Silicon &amp; Lab:</strong> L6↔L2/L3 Landauer/Shannon/BB bridges + <code>262</code> empirical pred &amp; <code>95</code> refut</li>
-            <li><strong>physproof-forge (L6.5):</strong> exact <code>Q4.11</code> CROWN CEGIS (<code>592</code> cells), α/SDP-CROWN &amp; Wave 2 UV certs</li>
-            <li><strong>Anti-Goodhart Gate 0:</strong> source + kernel NDJSON cone pins &amp; <code>21/21</code> guard-mutation CI kills</li>
+            <li><strong>1,759 + 9,095 Lean 4.36 Mods:</strong> <code>66,881</code> decls · <code>98</code> headlines · <code>9</code> root linters · <code>0</code> escape hatches</li>
+            <li><strong>Physics ↔ Silicon &amp; Lab:</strong> <code>41/41</code> <code>openai/math</code> cones, pure-<code>CIC_0</code> cell-probe &amp; <code>261</code> pred / <code>97</code> refut (<code>407</code> DOIs)</li>
+            <li><strong>physproof-forge (L6.5):</strong> exact <code>Q4.11</code> CROWN CEGIS, Wave 2 UV certs &amp; Waves 0–3 empirical campaigns</li>
+            <li><strong>Anti-Goodhart Gate 0:</strong> <code>--tier zero_axiom</code> NDJSON pins, SPDX firewall · <code>69/69</code> mutants · <code>150/150</code> tests</li>
           </ul>
         </div>
 
@@ -728,10 +728,10 @@ code {{
             <span class="tag mono">Principal · L1–L5, L7</span>
           </div>
           <ul>
-            <li><strong>physproof-system (L1–L4):</strong> zero-Mathlib diamond · <code>322</code> thms · <code>0 sorry</code> · Aeneas + <code>rustc 1.100</code> TV</li>
-            <li><strong>Verified OS &amp; SKY130A SoC:</strong> Stage-3 Sv39 + 8-PMP IPC, <code>11/11</code> HW mutants, <code>9/9</code> <code>yosys equiv</code>, <code>0</code> DRC/LVS</li>
-            <li><strong>physproof-live (L5/L7):</strong> <code>10</code> <code>#![no_std]</code> Rust Wasm cores · <code>&lt;20 ms</code> 1-RTT OLED observatory</li>
-            <li><strong>Client-Side Kernel Check:</strong> <code>56</code> <code>lean4export 3.1</code> closures verified in-browser via <code>nanoda_lib 0.4.33</code></li>
+            <li><strong>physproof-system (Lean 4.37):</strong> zero-Mathlib diamond · <code>325</code> CI + <code>150</code> pure-<code>CIC_0</code> <code>Cmos0</code> thms · <code>0 sorry</code></li>
+            <li><strong>Verified OS &amp; SKY130A SoC:</strong> Stage-3 Sv39 IPC, <code>17/17</code> HW mutants (<code>11</code> RTL + <code>6</code> CMOS), <code>9/9</code> equiv, <code>0</code> DRC/LVS</li>
+            <li><strong>physproof-live (v0.18.61):</strong> <code>10</code> Rust Wasm cores · <code>9</code>-panel <code>#lab</code> · <code>16</code>-tool Remote MCP · Wheeler Gaze</li>
+            <li><strong>Client-Side Kernel Check:</strong> <code>96</code> <code>lean4export 3.1</code> closures (<code>57+39</code>) verified in-browser via <code>nanoda_lib 0.4.33</code></li>
           </ul>
         </div>
       </div>
@@ -745,13 +745,13 @@ code {{
         <div class="col-hdr mono"><span class="num">03</span>MULTI-AGENT &amp; NATIVE DESKTOP MCP</div>
         <div class="card">
           <div class="card-top">
-            <span class="card-title">Agents, Quantum &amp; Cinema</span>
+            <span class="card-title">Agent Plugins &amp; Cinema</span>
             <span class="tag muted mono">MCP · Mesh</span>
           </div>
           <ul>
-            <li><strong>antigravity-plugins (<code>:18437</code>):</strong> <code>14</code> plugins · <code>16</code> MCP servers · <code>230+</code> tools · <code>8</code> SEP-1865 MCP Apps</li>
-            <li><strong>Governance &amp; Research:</strong> Executive Council, Deep Research ledger, Homelab NOC &amp; Cortex Memory</li>
-            <li><strong>lean-quantum-info (<code>:18438</code>):</strong> Lean <code>v4.32.2</code> QuantumInfo fork (<code>82</code> modules) + theorem audit MCP</li>
+            <li><strong>antigravity-plugins (<code>:18437</code>):</strong> <code>14</code> plugins · <code>16</code> MCP servers · <code>286</code> tools · <code>8</code> SEP-1865 MCP Apps</li>
+            <li><strong>Governance &amp; Cognition:</strong> Homelab <code>v2.7</code> 3D NOC + SPAN, Cortex <code>v2.6</code>, Bitflux <code>v2.0</code>, Council &amp; Deep Research</li>
+            <li><strong>Personal Ops &amp; Telemetry:</strong> Life OS <code>v3.0</code> (Money + Privacy), Command Deck <code>v2.3</code> Token Burn &amp; Grok X Vault</li>
             <li><strong>media-hub (<code>:3100</code>/<code>:8446</code>):</strong> 2-daemon <code>4K HDR</code> <code>tvOS</code>/macOS/Win11 cinema + CRDT Peer Mesh</li>
           </ul>
         </div>

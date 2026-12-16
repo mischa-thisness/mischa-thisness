@@ -5,6 +5,22 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-16
+
+### Added
+- **Active Public Forks Parity (`README.md`):** Added the 3 newly active public forks — [`aeneas`](https://github.com/mischa-thisness/aeneas) (`Lean v4.37.0` `ConstMap` compatibility fork for `physproof-system/os-aeneas`), [`nullg-noether`](https://github.com/mischa-thisness/nullg-noether), and [`nullg-lean-ir-tool`](https://github.com/mischa-thisness/nullg-lean-ir-tool) — bringing active public forks coverage to `12/12`.
+
+### Changed
+- **Full Portfolio Live Metrics & Toolchain Sync (`README.md`, `scripts/render_assets.py`, `docs/assets/ecosystem-map.png`):**
+  - `PhysProof` (`Lean v4.36.0`): synced to `1,759` project + `9,095` audited Apache-2.0 vendored = `10,854` modules (`43,296` theorems), `66,881` audited declarations, `98` graded headlines (`whole=56`), `167` `PP-XXXX` tags (`PP-0001`–`PP-0229`), `9` root linters, `261` empirical predictions / `97` refutations (`407` locked citations), `41/41` `openai/math` unification cones, and Stratum-0 pure-`CIC_0` cell-probe (`PP-0210`–`PP-0211`).
+  - `physproof-system` (`Lean v4.37.0`): synced to `325` CI-gated + `150` `SOC-014` pure-`CIC_0` `Cmos0` theorems (`1,579` core theorems), `17/17` killed hardware mutants (`11` RTL + `6` CMOS), `18` chain edges (`SOC-001`–`SOC-014`), and `39/39` 1T Wasm closures.
+  - `physproof-forge`: synced to `150/150` stdlib unit tests, `69/69` guard-mutation CI kills across `16` modules, `--tier zero_axiom` NDJSON pins, SPDX clean-room firewall, and Waves 0–3 empirical campaigns (`C1`–`C5`).
+  - `physproof-live` (`v0.18.61`): synced to `96` live `nanoda_lib 0.4.33` closures (`57` PhysProof + `39` system), `16`-tool Remote/WebMCP + `11` resources, `9`-panel `#lab` (incl. `#lab/silicon`), `119`-term Glossary, `972`-record `tips.wasm`, and Wheeler Turnstile Gaze (`U + ⊢`) brand mark.
+  - `verified-metal` (`v0.3.0`), `nullg` (`99/99` workspace tests + `nullg-chaos-soak` `#6`), `antigravity-plugins` (`v2.5.0`: `14` plugins, `16` MCP servers, `286` tools, `Homelab v2.7`, `Cortex v2.6`, `Bitflux v2.0`, `Command Deck v2.3`), `pixel` (`v1.6.0`), and `warpkm` (`v0.6.1`).
+
+### Removed
+- **Archived Repository Purged (`README.md`, `scripts/render_assets.py`, `docs/assets/ecosystem-map.png`):** Removed all references to archived `lean-quantum-info` (archived `2026-12-15`, rolled into `PhysProof`) per Active-Only Policy (`AGENTS.md` Hard Rule #2).
+
 ## [1.4.0] - 2026-12-09
 
 ### Added

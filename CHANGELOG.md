@@ -5,6 +5,17 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-16
+
+### Added
+- **04 · WARP, Pixel, Mesh & Plugins Grand Roadmap & Live GitHub Pages Portals (`README.md`, `docs/assets/ecosystem-map.png`):** Linked public Project `#6` ([`04 · WARP, Pixel, Mesh & Plugins`](https://github.com/users/mischa-thisness/projects/6)), the live static OLED 9-Pillar [`PhysProof` Roadmap Blueprint](https://mischa-thisness.github.io/PhysProof/), and the live 13-Plugin / 266-Tool [`antigravity-plugins` Schema Atlas](https://mischa-thisness.github.io/antigravity-plugins/).
+
+### Changed
+- **WARP v1.0.0, Pixel v2.0.0, DeskPresence v1.5.0 & 1-Word MCP Apps (`README.md`, `scripts/render_assets.py`, `scripts/audit_profile.py`):**
+  - Renamed `warpkm` -> [`warp`](https://github.com/mischa-thisness/warp) (`v1.0.0`: unified 4-pillar `Inputs · Displays · Sound · Room` plane across Windows 11, macOS, Omarchy/NullG Linux, headless servers & Android, `20`-tool MCP) and added `"warpkm"` to `LEGACY_RENAMED_REPOS` in `scripts/audit_profile.py`.
+  - Updated [`pixel`](https://github.com/mischa-thisness/pixel) to `v2.0.0` (canonical Android-to-Mesh home: `Homelab :1822`, `Warp` Android, `BeamPixel`, pure 2-tab `Pixel | Alerts`, `18`-tool MCP) and [`desk-presence`](https://github.com/mischa-thisness/desk-presence) to `v1.5.0` (Android beacon consolidated in `pixel`).
+  - Synced [`antigravity-plugins`](https://github.com/mischa-thisness/antigravity-plugins) to `v2.6.0` (`13` plugins, `15` MCP servers, `266` tools, `8` 1-word SEP-1865 MCP Apps: `Cortex`, `Research`, `Council`, `Life`, `Command`, `Messages`, `Homelab`, `Bitflux`; retired `beeper-bridge`).
+
 ## [1.5.0] - 2026-12-16
 
 ### Added

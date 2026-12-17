@@ -30,6 +30,7 @@ def find_browser() -> str:
     prog_x86 = os.environ.get("PROGRAMFILES(X86)", "")
     candidates = [
         os.environ.get("CHROME_BIN", ""),
+        str(Path(prog) / "Google" / "Chrome for Testing" / "Application" / "chrome.exe") if prog else "",
         shutil.which("google-chrome") or "",
         shutil.which("chromium") or "",
         shutil.which("chromium-browser") or "",
@@ -715,7 +716,7 @@ code {{
             <span class="tag mono">Principal · L6 / L6.5</span>
           </div>
           <ul>
-            <li><strong>1,759 + 9,095 Lean 4.36 Mods:</strong> <code>66,881</code> decls · <code>98</code> headlines · <code>9</code> root linters · <code>0</code> escape hatches</li>
+            <li><strong>1,760 + 9,095 Lean 4.36 Mods:</strong> <code>67,034</code> decls · <code>101</code> headlines · <code>9</code> root linters · <code>0</code> escape hatches</li>
             <li><strong>Physics ↔ Silicon &amp; Lab:</strong> <code>41/41</code> <code>openai/math</code> cones, pure-<code>CIC_0</code> cell-probe &amp; <code>261</code> pred / <code>97</code> refut (<code>407</code> DOIs)</li>
             <li><strong>physproof-forge (L6.5):</strong> exact <code>Q4.11</code> CROWN CEGIS, Wave 2 UV certs &amp; Waves 0–3 empirical campaigns</li>
             <li><strong>Anti-Goodhart Gate 0:</strong> <code>--tier zero_axiom</code> NDJSON pins, SPDX firewall · <code>69/69</code> mutants · <code>150/150</code> tests</li>
@@ -731,7 +732,7 @@ code {{
             <li><strong>physproof-system (Lean 4.37):</strong> zero-Mathlib diamond · <code>325</code> CI + <code>150</code> pure-<code>CIC_0</code> <code>Cmos0</code> thms · <code>0 sorry</code></li>
             <li><strong>Verified OS &amp; SKY130A SoC:</strong> Stage-3 Sv39 IPC, <code>17/17</code> HW mutants (<code>11</code> RTL + <code>6</code> CMOS), <code>9/9</code> equiv, <code>0</code> DRC/LVS</li>
             <li><strong>physproof-live (v0.18.61):</strong> <code>10</code> Rust Wasm cores · <code>9</code>-panel <code>#lab</code> · <code>16</code>-tool Remote MCP · Wheeler Gaze</li>
-            <li><strong>Client-Side Kernel Check:</strong> <code>96</code> <code>lean4export 3.1</code> closures (<code>57+39</code>) verified in-browser via <code>nanoda_lib 0.4.33</code></li>
+            <li><strong>Client-Side Kernel Check:</strong> <code>102</code> <code>lean4export 3.1</code> closures verified in-browser via <code>nanoda_lib 0.4.33</code></li>
           </ul>
         </div>
       </div>
@@ -749,23 +750,23 @@ code {{
             <span class="tag muted mono">MCP · Mesh</span>
           </div>
           <ul>
-            <li><strong>antigravity-plugins (<code>:18437</code>):</strong> <code>14</code> plugins · <code>16</code> MCP servers · <code>286</code> tools · <code>8</code> SEP-1865 MCP Apps</li>
-            <li><strong>Governance &amp; Cognition:</strong> Homelab <code>v2.7</code> 3D NOC + SPAN, Cortex <code>v2.6</code>, Bitflux <code>v2.0</code>, Council &amp; Deep Research</li>
-            <li><strong>Personal Ops &amp; Telemetry:</strong> Life OS <code>v3.0</code> (Money + Privacy), Command Deck <code>v2.3</code> Token Burn &amp; Grok X Vault</li>
+            <li><strong>antigravity-plugins (<code>:18437</code>):</strong> <code>13</code> plugins · <code>15</code> MCP servers · <code>266</code> tools · <code>8</code> 1-word Apps</li>
+            <li><strong>1-Word MCP Apps:</strong> <code>Cortex</code> · <code>Research</code> · <code>Council</code> · <code>Life</code> · <code>Command</code> · <code>Messages</code> · <code>Homelab</code> · <code>Bitflux</code></li>
+            <li><strong>Live GitHub Pages:</strong> static OLED <code>PhysProof</code> 9-Pillar Blueprint &amp; <code>266</code>-Tool Schema Atlas</li>
             <li><strong>media-hub (<code>:3100</code>/<code>:8446</code>):</strong> 2-daemon <code>4K HDR</code> <code>tvOS</code>/macOS/Win11 cinema + CRDT Peer Mesh</li>
           </ul>
         </div>
 
         <div class="card">
           <div class="card-top">
-            <span class="card-title">9 Native Desktop Suites</span>
-            <span class="tag muted mono">Swift · C# · Rust</span>
+            <span class="card-title">WARP, Pixel &amp; Desktop MCP</span>
+            <span class="tag muted mono">Swift · C# · Go · Kotlin</span>
           </div>
           <ul>
-            <li><strong>Audio &amp; KVM:</strong> <code>sonos-beam</code> (<code>4ms</code> 24b DSP <code>:18420</code>) · <code>warpkm</code> (<code>26B</code> UDP KVM <code>:18433</code>)</li>
-            <li><strong>Continuity &amp; Nits:</strong> <code>desk-presence</code> (HMAC BLE <code>:18431</code>) · <code>desklux</code> (<code>:18432</code>) · <code>pixel</code> (AV1 <code>:18434</code>)</li>
-            <li><strong>HID &amp; Win11 Tiling:</strong> <code>keysight</code> (VIA v12 <code>:18430</code>) · <code>spacewin</code> (pure-Rust Win32 tiler <code>:18439</code>)</li>
-            <li><strong>Perf &amp; Browser:</strong> <code>game-mode-extreme</code> (ETW/NVAPI <code>:18440</code>) · <code>native-dark-selector</code> (<code>:18435</code>)</li>
+            <li><strong>warp (<code>v1.0</code> <code>:18433</code>):</strong> 4-pillar <code>Inputs·Displays·Sound·Room</code> (Win11/macOS/Linux/Android, <code>20</code> MCP)</li>
+            <li><strong>pixel (<code>v2.0</code> <code>:18434</code>):</strong> canonical Android-to-Mesh (<code>Homelab :1822</code>, <code>Warp</code>, <code>BeamPixel</code>, <code>18</code> MCP)</li>
+            <li><strong>Continuity &amp; Tiling:</strong> <code>desk-presence</code> (<code>v1.5</code> BLE <code>:18431</code>) · <code>spacewin</code> (Rust <code>:18439</code>) · <code>keysight</code> (<code>:18430</code>)</li>
+            <li><strong>Standalone &amp; Perf:</strong> <code>sonos-beam</code> (<code>:18420</code>) · <code>desklux</code> (<code>:18432</code>) · <code>game-mode-extreme</code> · <code>native-dark-selector</code></li>
           </ul>
         </div>
       </div>
@@ -798,10 +799,14 @@ def render_html_to_png(browser: str, html_content: str, out_path: Path, width: i
         raw_png = Path(tmpdir) / "raw.png"
         html_file.write_text(html_content, encoding="utf-8")
 
+        profile_dir = Path(tmpdir) / "chrome-profile"
         cmd = [
             browser,
             "--headless=new",
             "--disable-gpu",
+            "--no-first-run",
+            "--no-default-browser-check",
+            f"--user-data-dir={profile_dir}",
             "--hide-scrollbars",
             "--force-device-scale-factor=2",
             f"--window-size={width + 80},{height + 200}",

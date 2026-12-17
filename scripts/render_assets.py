@@ -750,9 +750,9 @@ code {{
             <span class="tag muted mono">MCP · Mesh</span>
           </div>
           <ul>
-            <li><strong>antigravity-plugins (<code>:18437</code>):</strong> <code>13</code> plugins · <code>15</code> MCP servers · <code>266</code> tools · <code>8</code> 1-word Apps</li>
+            <li><strong>antigravity-plugins (<code>:18437</code>):</strong> <code>13</code> plugins · <code>16</code> MCP servers · <code>270</code> tools · <code>8</code> 1-word Apps</li>
             <li><strong>1-Word MCP Apps:</strong> <code>Cortex</code> · <code>Research</code> · <code>Council</code> · <code>Life</code> · <code>Command</code> · <code>Messages</code> · <code>Homelab</code> · <code>Bitflux</code></li>
-            <li><strong>Live GitHub Pages:</strong> static OLED <code>PhysProof</code> 9-Pillar Blueprint &amp; <code>266</code>-Tool Schema Atlas</li>
+            <li><strong>Live GitHub Pages:</strong> static OLED <code>PhysProof</code> 9-Pillar Blueprint &amp; <code>270</code>-Tool Schema Atlas</li>
             <li><strong>media-hub (<code>:3100</code>/<code>:8446</code>):</strong> 2-daemon <code>4K HDR</code> <code>tvOS</code>/macOS/Win11 cinema + CRDT Peer Mesh</li>
           </ul>
         </div>

@@ -11,7 +11,7 @@
   <a href="https://github.com/mischa-thisness/physproof-forge"><img src="https://img.shields.io/badge/Off--Kernel_Forge-150_Tests_%C2%B7_69%2F69_Mutants-FF5E1A?style=flat-square&labelColor=111116" alt="PhysProof Forge" /></a>
   <a href="https://physproof.thisness.us"><img src="https://img.shields.io/badge/Live_Observatory-physproof.thisness.us_%C2%B7_102_Proofs-FF2A6D?style=flat-square&labelColor=111116" alt="PhysProof Live Observatory" /></a>
   <a href="https://github.com/mischa-thisness/nullg"><img src="https://img.shields.io/badge/NullG_Linux-5_Lean_Cores_%C2%B7_1%2C850_Decls_%C2%B7_aarch64-10B981?style=flat-square&labelColor=111116" alt="NullG Apple Silicon Linux" /></a>
-  <a href="https://github.com/mischa-thisness/antigravity-plugins"><img src="https://img.shields.io/badge/Native_MCP-13_Plugins_%C2%B7_266_Tools_%C2%B7_8_Apps-00FF94?style=flat-square&labelColor=111116" alt="Native MCP Systems" /></a>
+  <a href="https://github.com/mischa-thisness/antigravity-plugins"><img src="https://img.shields.io/badge/Native_MCP-13_Plugins_%C2%B7_270_Tools_%C2%B7_8_Apps-00FF94?style=flat-square&labelColor=111116" alt="Native MCP Systems" /></a>
 </p>
 
 Formal verification and bare-metal systems engineering anchored by **three principal programs** — [**`Verified Metal`**](https://github.com/mischa-thisness/verified-metal), [**`PhysProof`**](https://github.com/mischa-thisness/PhysProof), and [**`NullG`**](https://github.com/mischa-thisness/nullg) — driving runtime trust boundaries toward zero across **commercial multi-ISA silicon**, **custom open-foundry hardware**, and **minimal Apple Silicon Linux**, supported by a native cross-OS multi-agent & desktop MCP ecosystem ([**GitHub Lists**](https://github.com/mischa-thisness?tab=stars)).
@@ -125,7 +125,7 @@ git clone https://github.com/mischa-thisness/physproof-forge.git && python -m gu
 
 > **Roadmap:** [**04 · WARP, Pixel, Mesh & Plugins — Grand Roadmap**](https://github.com/users/mischa-thisness/projects/6) · **Schema Atlas:** [**mischa-thisness.github.io/antigravity-plugins**](https://mischa-thisness.github.io/antigravity-plugins/) · **Cluster List:** [**03 · Desktop & MCP**](https://github.com/stars/mischa-thisness/lists/03-sovereign-desktop-mcp) · All local control planes bind strictly to `127.0.0.1` by default with zero port collisions, browser `Origin:` CSRF + `Host` DNS-rebinding guards (`403`), and `Cache-Control: no-store`.
 
-- **[`antigravity-plugins`](https://github.com/mischa-thisness/antigravity-plugins) (`:18437`)** — **13** consolidated cross-platform plugins for Google Antigravity (`v2.6.0`: `15` MCP servers, **`266` MCP tools**, `31` plugin skills, `2` persistent subagents, `8` 1-word SEP-1865 MCP Apps — **`Cortex`**, **`Research`**, **`Council`**, **`Life`**, **`Command`**, **`Messages`**, **`Homelab`**, **`Bitflux`** — `7` safety hook groups & live static Schema Atlas on GitHub Pages).
+- **[`antigravity-plugins`](https://github.com/mischa-thisness/antigravity-plugins) (`:18437`)** — **13** consolidated cross-platform plugins for Google Antigravity (`v2.6.0`: `16` MCP servers, **`270` MCP tools**, `31` plugin skills, `2` persistent subagents, `8` 1-word SEP-1865 MCP Apps — **`Cortex`**, **`Research`**, **`Council`**, **`Life`**, **`Command`**, **`Messages`**, **`Homelab`**, **`Bitflux`** — `6` safety hook groups & live static Schema Atlas on GitHub Pages).
 - **[`media-hub`](https://github.com/mischa-thisness/media-hub) (`:3100` / `:3101` / `:8446`)** — 2-daemon native cinema hub across macOS (`IINA` IPC), Windows 11 (`mpv.net` IPC), Apple TV 4K (`tvOS` zero-transcode 4K HDR fMP4 HLS), Android & headless Linux LXC with CRDT Peer Mesh (`:8446`) and embedded MCP (`:3100`).
 
 <details>
@@ -144,7 +144,7 @@ git clone https://github.com/mischa-thisness/physproof-forge.git && python -m gu
 | [**`keysight`**](https://github.com/mischa-thisness/keysight) | `18430` | Native shortcut HUD overlay with live AXUI/UIA menu scraping, cross-layer conflict auditor, SM-2 recall trainer, guarded Keychron QMK/VIA v12 Raw HID studio & embedded MCP | Swift · C# · Python |
 | [**`game-mode-extreme`**](https://github.com/mischa-thisness/game-mode-extreme) | `18440` | Windows 11 game-only lockdown daemon with 3-layer auto-classifier (launchers untouched), PresentMon ETW flight recorder, NVAPI VF-curve OC, Lenovo EC tuner & embedded MCP | C# WPF · Python · Win32/NVAPI |
 | [**`native-dark-selector`**](https://github.com/mischa-thisness/native-dark-selector) | `18435` | Zero-CSS-overhead Chrome MV3 per-site controller for Blink's C++ `WebContentsForceDark` engine with stdlib Native Messaging Host, Chrome Sync & embedded MCP | JS · Python · Chrome MV3 |
-| **`antigravity-plugins` · `media-hub`** | `18437` · `3100`/`3101`/`8446` | 13-Plugin Manager MCP (`18437`, `266` tools, `8` 1-word Apps) and MediaHub Loopback MCP (`3100`), Private-LAN tvOS (`3101`) & CRDT Peer Mesh (`8446`) | Python · TypeScript · Swift |
+| **`antigravity-plugins` · `media-hub`** | `18437` · `3100`/`3101`/`8446` | 13-Plugin Manager MCP (`18437`, `270` tools, `8` 1-word Apps) and MediaHub Loopback MCP (`3100`), Private-LAN tvOS (`3101`) & CRDT Peer Mesh (`8446`) | Python · TypeScript · Swift |
 
 </details>
 

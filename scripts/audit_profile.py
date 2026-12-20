@@ -42,7 +42,7 @@ PII_PATTERNS: list[tuple[str, str]] = [
     ),
 ]
 
-LEGACY_RENAMED_REPOS = {"nullg-aurora", "warpkm"}
+LEGACY_RENAMED_REPOS = {"nullg-aurora", "warpkm", "verified-metal"}
 
 
 def read_png_dimensions(path: Path) -> tuple[int, int]:

@@ -5,6 +5,11 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0] - 2026-12-19
+
+### Changed
+- **Consolidated `Verified Metal` into `PhysProof` (`README.md`, `AGENTS.md`, `scripts/audit_profile.py` — `CNL-20261220-BC75`):** Reorganized the profile from three principal programs to two (`PhysProof` — Dual-Substrate Formal Physics, Custom Open Silicon + Bare-Metal `physproof-system/metal/`, Forge & Observatory — and `NullG`), removed archived `verified-metal`, `metal.thisness.us`, and retired Project `#5` links, updated live `physproof-live` (`v0.18.87`, `13` Wasm cores, `112` browser proofs), and added `"verified-metal"` to `LEGACY_RENAMED_REPOS` in `scripts/audit_profile.py`.
+
 ## [1.6.0] - 2026-12-16
 
 ### Added

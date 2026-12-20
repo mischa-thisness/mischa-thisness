@@ -1,45 +1,42 @@
 <!-- oled-neon:hero:start -->
 <p align="center">
-  <img src="docs/assets/hero-banner.png" alt="Mischa — Verified Metal, PhysProof & NullG: Formal Systems from Mathematical Physics to Bare Silicon" width="100%" />
+  <img src="docs/assets/hero-banner.png" alt="Mischa — PhysProof & NullG: Formal Systems from Mathematical Physics to Bare Silicon" width="100%" />
 </p>
 <!-- oled-neon:hero:end -->
 
 <p align="center">
-  <a href="https://github.com/mischa-thisness/verified-metal"><img src="https://img.shields.io/badge/Verified_Metal-v0.3.0_%C2%B7_392_LoC_LRAT_%C2%B7_RV64GC-00E5FF?style=flat-square&labelColor=111116" alt="Verified Metal" /></a>
-  <a href="https://github.com/mischa-thisness/PhysProof"><img src="https://img.shields.io/badge/PhysProof-10%2C855_Modules_%C2%B7_101_Headlines-A855F7?style=flat-square&labelColor=111116" alt="PhysProof Formal Library" /></a>
-  <a href="https://github.com/mischa-thisness/physproof-system"><img src="https://img.shields.io/badge/Verified_Silicon_%26_OS-Lean_4.37_%C2%B7_17%2F17_Mutants-FFB800?style=flat-square&labelColor=111116" alt="PhysProof System" /></a>
-  <a href="https://github.com/mischa-thisness/physproof-forge"><img src="https://img.shields.io/badge/Off--Kernel_Forge-150_Tests_%C2%B7_69%2F69_Mutants-FF5E1A?style=flat-square&labelColor=111116" alt="PhysProof Forge" /></a>
-  <a href="https://physproof.thisness.us"><img src="https://img.shields.io/badge/Live_Observatory-physproof.thisness.us_%C2%B7_102_Proofs-FF2A6D?style=flat-square&labelColor=111116" alt="PhysProof Live Observatory" /></a>
+  <a href="https://github.com/mischa-thisness/PhysProof"><img src="https://img.shields.io/badge/PhysProof-10%2C855_Modules_%C2%B7_102_Headlines-A855F7?style=flat-square&labelColor=111116" alt="PhysProof Formal Library" /></a>
+  <a href="https://github.com/mischa-thisness/physproof-system"><img src="https://img.shields.io/badge/Verified_Silicon%2C_OS_%26_Metal-Lean_4.37_%C2%B7_12_Metal_Crates-FFB800?style=flat-square&labelColor=111116" alt="PhysProof System" /></a>
+  <a href="https://github.com/mischa-thisness/physproof-forge"><img src="https://img.shields.io/badge/Off--Kernel_Forge-223_Tests_%C2%B7_84%2F84_Mutants-FF5E1A?style=flat-square&labelColor=111116" alt="PhysProof Forge" /></a>
+  <a href="https://physproof.thisness.us"><img src="https://img.shields.io/badge/Live_Observatory-physproof.thisness.us_%C2%B7_112_Proofs-FF2A6D?style=flat-square&labelColor=111116" alt="PhysProof Live Observatory" /></a>
   <a href="https://github.com/mischa-thisness/nullg"><img src="https://img.shields.io/badge/NullG_Linux-5_Lean_Cores_%C2%B7_1%2C850_Decls_%C2%B7_aarch64-10B981?style=flat-square&labelColor=111116" alt="NullG Apple Silicon Linux" /></a>
   <a href="https://github.com/mischa-thisness/antigravity-plugins"><img src="https://img.shields.io/badge/Native_MCP-13_Plugins_%C2%B7_270_Tools_%C2%B7_8_Apps-00FF94?style=flat-square&labelColor=111116" alt="Native MCP Systems" /></a>
 </p>
 
-Formal verification and bare-metal systems engineering anchored by **three principal programs** — [**`Verified Metal`**](https://github.com/mischa-thisness/verified-metal), [**`PhysProof`**](https://github.com/mischa-thisness/PhysProof), and [**`NullG`**](https://github.com/mischa-thisness/nullg) — driving runtime trust boundaries toward zero across **commercial multi-ISA silicon**, **custom open-foundry hardware**, and **minimal Apple Silicon Linux**, supported by a native cross-OS multi-agent & desktop MCP ecosystem ([**GitHub Lists**](https://github.com/mischa-thisness?tab=stars)).
+Formal verification and bare-metal systems engineering anchored by **two principal programs** — [**`PhysProof`**](https://github.com/mischa-thisness/PhysProof) *(unifying mathematical physics, custom open-foundry silicon, and proof-carrying commercial bare-metal enclaves under [`physproof-system`](https://github.com/mischa-thisness/physproof-system))* and [**`NullG`**](https://github.com/mischa-thisness/nullg) — driving runtime trust boundaries toward zero across **custom open-foundry + bare-metal COTS silicon** and **minimal Apple Silicon Linux**, supported by a native cross-OS multi-agent & desktop MCP ecosystem ([**GitHub Lists**](https://github.com/mischa-thisness?tab=stars)).
 
 <p align="center">
-  <a href="#how-the-three-principal-programs-fit-together">Three-Program Matrix</a> ·
+  <a href="#how-the-principal-programs-fit-together">Program Matrix</a> ·
   <a href="#epistemic-standard--verify-live-in-30-seconds">Epistemic Standard &amp; Live Verify</a> ·
-  <a href="#principal-program-i--verified-metal--zero-os-proof-carrying-bare-metal">01 Verified Metal</a> ·
-  <a href="#principal-program-ii--physproof--formal-physics-verified-silicon-forge--observatory">02 PhysProof Stack</a> ·
-  <a href="#principal-program-iii--nullg--formally-verified-apple-silicon-linux">03 NullG Linux</a> ·
+  <a href="#principal-program-i--physproof--formal-physics-verified-silicon-bare-metal-forge--observatory">01 PhysProof Stack</a> ·
+  <a href="#principal-program-ii--nullg--formally-verified-apple-silicon-linux">02 NullG Linux</a> ·
   <a href="#native-cross-os-agent-cinema--desktop-mcp-ecosystem">Native MCP &amp; Forks</a>
 </p>
 
 ---
 
-### How the Three Principal Programs Fit Together
+### How the Principal Programs Fit Together
 
 Each flagship attacks runtime software bloat and unverified trust assumptions under a complementary hardware regime:
 
 | Principal Program | Target Hardware Regime | Runtime OS / TCB | Proof & Synthesis Engine | Live Artifact & Roadmap |
 | :--- | :--- | :--- | :--- | :--- |
-| [**`Verified Metal`**](https://github.com/mischa-thisness/verified-metal) | Existing COTS silicon (`x86_64`, `M1`–`M4` & Snapdragon `ARM64`, `RV64GC`, 100G NICs) | **Zero OS** — `392`-LoC `stage0-lrat-check` + `4,120 B` RV64GC `Stage-0` monitor + IOMMU/`PMP` locks | `10` zero-dep Rust crates: `metal-smt` (`QF_ABV`+2WL+LRAT), `vm-isa-rv64` (`5/5`), `vm-trace-learn` (`L*`) | [**metal.thisness.us**](https://metal.thisness.us) (`v0.3.0` QEMU boot) · [**03 · Roadmap**](https://github.com/users/mischa-thisness/projects/5) |
-| [**`PhysProof`**](https://github.com/mischa-thisness/PhysProof) **Stack** | Custom verified open silicon (`RV64IMW+Sv39` RTL + pure-`CIC_0` `Cmos0` → `5,692`-cell **SKY130A** GDSII) | Zero-Mathlib Stage-3 authenticated-IPC microkernel + 4-phase non-speculative SoC | `Lean v4.36.0` (`1,760 + 9,095` mods) + `Lean v4.37.0` (`325 + 150` system thms) + Forge + `nanoda_lib` Wasm | [**physproof.thisness.us**](https://physproof.thisness.us) (`102` proofs) · [**01 · Roadmap**](https://github.com/users/mischa-thisness/projects/3) |
+| [**`PhysProof`**](https://github.com/mischa-thisness/PhysProof) **Stack** | **Dual-Substrate Silicon:** custom open-foundry silicon (`RV64IMW+Sv39` RTL + pure-`CIC_0` `Cmos0` → `5,692`-cell **SKY130A** GDSII) **+** commercial bare-metal enclaves (`physproof-system/metal/`: `RV64GC` `E1` locked PMP `Stage-0` monitor + `E0` prototypes) | Zero-Mathlib Stage-3 authenticated-IPC microkernel + 4-phase non-speculative SoC + `metal/tcb/` `#![no_std]` `stage0-lrat-check` & `vm-stage0` | `Lean v4.37.0` (`1,778 + 9,095` mods) + `physproof-system` (`325 + 150` thms + `12` zero-dep bare-metal crates) + Forge + `nanoda_lib` Wasm | [**physproof.thisness.us**](https://physproof.thisness.us) (`112` proofs, `#soc` RTL + bare-metal SMT/Trace2FSM) · [**01 · Roadmap**](https://github.com/users/mischa-thisness/projects/3) |
 | [**`NullG`**](https://github.com/mischa-thisness/nullg) | Commercial Apple Silicon (`M1`–`M3 Pro` `aarch64`, native 16K pages, `120Hz` Wayland) | Minimal Linux (`Aurora 7.3`) + `11`-crate zero-shell stable-Rust runtime (`99/99` tests) + Landlock/`bwrap` | `5` Charon + Aeneas → `Lean v4.36.0` policy cores (`1,850` decls, `664` thms) + 3-kernel ExecSeal | Signed `[nullg]` feed (`Gates 0A–0C`, `chaos-soak`) · [**02 · Roadmap**](https://github.com/users/mischa-thisness/projects/4) |
 
 <!-- oled-neon:arch:start -->
 <p align="center">
-  <img src="docs/assets/ecosystem-map.png" alt="Mischa Full-Stack Technical Architecture — Verified Metal, PhysProof, NullG & Native MCP Systems" width="100%" />
+  <img src="docs/assets/ecosystem-map.png" alt="Mischa Full-Stack Technical Architecture — PhysProof, NullG & Native MCP Systems" width="100%" />
 </p>
 <!-- oled-neon:arch:end -->
 
@@ -47,9 +44,9 @@ Each flagship attacks runtime software bloat and unverified trust assumptions un
 
 ### Epistemic Standard & Verify Live in 30 Seconds
 
-- **Zero AI Inside Any TCB:** LLMs, neural superoptimizers, CROWN trainers, and `Trace2FSM` learners operate strictly as untrusted candidate producers; every accepted binary, hardware netlist, or theorem shard must clear deterministic `Lean v4.36.0`/`v4.37.0`, `nanoda_lib`, or `QF_ABV`+`LRAT` kernel verification.
-- **Mandatory Adversarial Mutant & Escape Gates in CI:** **`5/5`** `QF_ABV` RV64IM/PCBM mutants killed ([`verified-metal`](https://github.com/mischa-thisness/verified-metal)) · **`17/17`** hardware & CMOS mutants killed (`11` RTL + `6` pure-`CIC_0` CMOS, [`physproof-system`](https://github.com/mischa-thisness/physproof-system)) · **`69/69`** anti-Goodhart guard & campaign mutants killed ([`physproof-forge`](https://github.com/mischa-thisness/physproof-forge)) · **`13/13`** verification-guard mutants killed + **`7/7`** live Landlock subshell escape probes blocked ([`nullg`](https://github.com/mischa-thisness/nullg)).
-- **Verify Directly in Your Browser (`<250 ms`, Zero Install):** [**`#verify`**](https://physproof.thisness.us/#verify) *(re-check `102` exported `lean4export 3.1.0` closures client-side via unmodified Rust `nanoda_lib 0.4.33` Wasm)* · [**`#os`**](https://physproof.thisness.us/#os) *(boot `8` interactive RV64GC ROMs & inject PMP/Sv39 faults)* · [**`#soc`**](https://physproof.thisness.us/#soc) *(step the `240Hz` `soc.wasm` logic analyzer & inspect the `5,692`-cell SKY130A die)* · [**`#lab/silicon`**](https://physproof.thisness.us/#lab/silicon) *(pure-`CIC_0` SKY130 CMOS butterfly eye & `C1`–`C6` fault kill switches)* · [**`#control`**](https://physproof.thisness.us/#control) *(240Hz symplectic & `592`-cell `Q4.11` neural Lyapunov lab)* · [**`#lab`**](https://physproof.thisness.us/#lab) *(9-panel experimental verification suite: Bell `E4`, Landauer, Pi, Zeta, Quest & Empirical v2)* · [**`#engine`**](https://physproof.thisness.us/#engine) *(split-`PPLE v1` Wave 2 observatory)*.
+- **Zero AI Inside Any TCB:** LLMs, neural superoptimizers, CROWN trainers, and `Trace2FSM` learners operate strictly as untrusted candidate producers; every accepted binary, hardware netlist, or theorem shard must clear deterministic `Lean v4.37.0`, `nanoda_lib`, or `QF_ABV`+`LRAT` kernel verification.
+- **Mandatory Adversarial Mutant & Escape Gates in CI:** **`17/17`** hardware & CMOS mutants + **`6`** `PR-0b` RV64 Stage-0 VCG adversarial negative controls killed ([`physproof-system`](https://github.com/mischa-thisness/physproof-system)) · **`84/84`** anti-Goodhart guard & campaign mutants killed ([`physproof-forge`](https://github.com/mischa-thisness/physproof-forge)) · **`13/13`** verification-guard mutants killed + **`7/7`** live Landlock subshell escape probes blocked ([`nullg`](https://github.com/mischa-thisness/nullg)).
+- **Verify Directly in Your Browser (`<250 ms`, Zero Install):** [**`#verify`**](https://physproof.thisness.us/#verify) *(re-check `112` exported `lean4export 3.1.0` closures client-side via unmodified Rust `nanoda_lib 0.4.33` Wasm)* · [**`#os`**](https://physproof.thisness.us/#os) *(boot `8` interactive RV64GC ROMs & inject PMP/Sv39 faults)* · [**`#soc`**](https://physproof.thisness.us/#soc) *(step the `240Hz` `soc.wasm` logic analyzer, inspect the `5,692`-cell SKY130A die, and run consolidated bare-metal `metal-smt.wasm` & `metal-trace.wasm` verifiers)* · [**`#lab/silicon`**](https://physproof.thisness.us/#lab/silicon) *(pure-`CIC_0` SKY130 CMOS butterfly eye & `C1`–`C6` fault kill switches)* · [**`#control`**](https://physproof.thisness.us/#control) *(240Hz symplectic & `592`-cell `Q4.11` neural Lyapunov lab)* · [**`#lab`**](https://physproof.thisness.us/#lab) *(9-panel experimental verification suite: Bell `E4`, Landauer, Pi, Zeta, Quest & Empirical v2)* · [**`#engine`**](https://physproof.thisness.us/#engine) *(split-`PPLE v1` Wave 2 observatory)*.
 
 <details>
 <summary><strong>Connect Any AI Coding Agent (Read-Only Remote MCP, Zero Auth) or Run Zero-Dependency CLI Mutant Gates</strong></summary>
@@ -69,10 +66,10 @@ Connect Claude Code, Google Antigravity, OpenCode, Cursor, or any Streamable HTT
 Run standalone zero-third-party-dependency Python `>= 3.10` symbolic & anti-Goodhart mutant gates locally:
 
 ```bash
-# Verified Metal: prove zero-copy PCBM state machine UNSAT + kill 5/5 adversarial mutants
-git clone https://github.com/mischa-thisness/verified-metal.git && python verified-metal/scripts/verify_pcbm_demo.py --self-test
+# PhysProof System (metal/): prove zero-copy PCBM state machine UNSAT + kill 5/5 adversarial mutants
+git clone https://github.com/mischa-thisness/physproof-system.git && python physproof-system/metal/scripts/verify_pcbm_demo.py --self-test
 
-# PhysProof Forge: run 150/150 Gate-0 unit tests + kill 69/69 single-guard weakening mutants
+# PhysProof Forge: run Gate-0 unit tests + kill 84/84 single-guard weakening mutants
 git clone https://github.com/mischa-thisness/physproof-forge.git && python -m guards.guard_mutation --repo physproof-forge
 ```
 
@@ -80,35 +77,22 @@ git clone https://github.com/mischa-thisness/physproof-forge.git && python -m gu
 
 ---
 
-### Principal Program I · [`Verified Metal`](https://github.com/mischa-thisness/verified-metal) — Zero-OS Proof-Carrying Bare Metal
-
-> **Roadmap:** [**03 · Verified Metal — Grand Roadmap**](https://github.com/users/mischa-thisness/projects/5) *(Grand Timeline · Execution Board · By Pipeline Stage)* · **Cluster List:** [**00 · Verified Metal**](https://github.com/stars/mischa-thisness/lists/00-verified-metal)
-
-*Moves software modularity out of 40M+ lines of runtime OS, container, and C driver sediment into compile-time formal specifications across commercial silicon that powers on today (`v0.3.0`, MIT, live workbench at [metal.thisness.us](https://metal.thisness.us) & Remote MCP at `https://mcp.metal.thisness.us/`, zero BootROM exploits):*
-
-- **Stage 1 · `ICC` Intent-to-Capability Compiler *(Outside TCB)*:** Lowers operator policies or goals into a typed dataflow DAG with an explicit physical capability envelope `(W_RAM, W_MMIO, W_DMA, E_net, T_WCET)`; unrequired microphones, cameras, disks, and PCIe functions stay physically unmapped.
-- **Stage 2 · `Trace2FSM` Active `L*` Peripheral Learning (`vm-trace-learn`, `vmt-format`):** Boots vendor drivers inside a thin ARM64 `EL2` Stage-2 (`m1n1` / Snapdragon) or `x86_64` `EPT`/`NPT` trap hypervisor and applies active `L*` automata induction to emit deterministic Mealy **`.hcd`** hardware contracts.
-- **Stage 3 · Clean-Room `metal-smt` (`QF_ABV` + 2WL + LRAT) & `vm-isa-rv64` Lifter:** `10` zero-dependency Rust crates (plus `3` `#![no_std]` `+simd128` Wasm cores) lift `RV64IM` machine code to bit-accurate AIG/CNF, prove safety across all inputs, emit linear `LRAT` proofs, and kill **`5/5` adversarial mutants** in CI.
-- **Stage 4 · `392`-LoC `stage0-lrat-check` & `4,120 B` Bare-Metal `vm-stage0` Monitor:** Verifies `LRAT` proof certificates in linear time with zero heap, boots a real bare-metal `RV64GC` ELF at `0x8000_0000` under `qemu-system-riscv64` in CI (`STAGE0_LRAT_OK`, `STAGE0_VERIFIED_BOOT`, `PCBM_HALT_OK`), and targets **Apple Silicon (`M1`–`M4`)**, **Intel/AMD `x86_64`**, **Snapdragon/`ARM64`**, **`RV64GC`**, and **100G/400G ConnectX/E810 NICs**.
-
----
-
-### Principal Program II · [`PhysProof`](https://github.com/mischa-thisness/PhysProof) — Formal Physics, Verified Silicon, Forge & Observatory
+### Principal Program I · [`PhysProof`](https://github.com/mischa-thisness/PhysProof) — Formal Physics, Verified Silicon, Bare-Metal, Forge & Observatory
 
 > **Unified Multi-Repo Tracker:** [**01 · PhysProof — Grand Roadmap**](https://github.com/users/mischa-thisness/projects/3) *(Grand Timeline · Execution Board · By Stack Layer · Pillar / Est. Sessions / Colab CU)* · **Roadmap Blueprint Portal:** [**mischa-thisness.github.io/PhysProof**](https://mischa-thisness.github.io/PhysProof/) · **Cluster List:** [**01 · PhysProof Stack**](https://github.com/stars/mischa-thisness/lists/01-physproof-stack)
 
-*A cohesion-aligned 7-layer verified computing stack coupling machine-checked mathematical physics (Layer 6) and zero-trust off-kernel synthesis (Layer 6.5) directly to a verified RISC-V ISA, microkernel, and signed-off open silicon (Layers 1–4) plus an in-browser independent Rust kernel verifier (Layers 5 & 7):*
+*A cohesion-aligned 4-repository, 7-layer verified computing stack coupling machine-checked mathematical physics (Layer 6) and zero-trust off-kernel synthesis (Layer 6.5) directly to a verified RISC-V ISA, microkernel, custom SKY130A open silicon, and consolidated bare-metal commercial silicon enclaves (`physproof-system/metal/`, Layers 1–4) plus an in-browser independent Rust kernel & bare-metal SMT/Trace2FSM observatory (Layers 5 & 7):*
 
 | Repository | Layer | Architecture & Live Verified Metrics | Stack |
 | :--- | :--- | :--- | :--- |
-| [**`PhysProof`**](https://github.com/mischa-thisness/PhysProof) | Layer 6 · Formal Physics | Standalone `Lean v4.36.0` + Mathlib + TauCeti formalization of mathematical physics, operator theory, clean-room `CC0-1.0` quantum information, symplectic mechanics & metatheory.<br>**Metrics:** **`1,760` project + `9,095` audited Apache-2.0 vendored = `10,855` modules** (`43,405` theorems) · `67,034` audited decls · **101** graded headlines · `170` `PP-XXXX` tags · `9` root linters · `0` escape hatches · **`261` predictions & `97` refutations** (`407` locked citations) · `41/41` `openai/math` unification cones, Stratum-0 pure-`CIC_0` cell-probe (`PP-0210`–`PP-0211`), BKT/GOE/Kerr/Scale4D + Rellich (`PP-0225`–`PP-0229`), L6↔L1–L4 silicon bridges (`PP-0027`–`PP-0029`) & Tau Ceti 9-pillar roadmaps (`roadmaps/P1..P9`). | Lean 4.36 · Mathlib · CC0-1.0 |
-| [**`physproof-system`**](https://github.com/mischa-thisness/physproof-system) | Layers 1–4 · [#os](https://physproof.thisness.us/#os) · [#soc](https://physproof.thisness.us/#soc) | Zero-Mathlib `Lean v4.37.0` strict 5-package diamond (`isa/` ← `{os/, silicon/}` ← `integration/` + `os-aeneas/`): Stage-3 Sv39 + 8-PMP authenticated-IPC microkernel (`GF(2^61 − 1)` MAC), pure-`CIC_0` `Cmos0` silicon spine (`SOC-014`) & 4-phase non-speculative RTL SoC.<br>**Metrics:** **`325` CI-gated + `150` `SOC-014` CMOS theorems** (`1,579` core theorems, `0 sorry`, `0` escape hatches) · Aeneas + live `rustc 1.100.0` RV64GC TV (`12` helpers / `140` insns) · **`18`** chain edges (`SOC-001`–`SOC-014`) · **`17/17`** killed HW mutants (`11` RTL + `6` CMOS) · **`9/9`** `yosys equiv` · **`39/39`** 1T Wasm closures (incl. `6` `cmos0_*`) · **5,692-cell SKY130A** GDSII (`0` DRC / `0` LVS). | Lean 4.37 · Rust · Verilog · SKY130A · MIT |
-| [**`physproof-forge`**](https://github.com/mischa-thisness/physproof-forge) | Layer 6.5 · Off-Kernel Forge | Zero-trust off-kernel GPU CEGIS, exact `Q4.11` / `2^20` `Aff2` CROWN BaB certificate synthesis, Wave 2 SMEFT/WET + Real UV/BSM workbench & Waves 0–3 empirical grounding campaigns (`C1`–`C5`, zero kernel authority, dynamic `Lean v4.36.0`/`v4.37.0` toolchain resolution).<br>**Metrics:** Certifies `PP-0034` (`592` cells / `16` shards) & Wave 2/3 receipts · Gate-0 `rsi_guard.py` + `spec_amendment_critic.py` + `--tier zero_axiom` NDJSON cone pins + `CC-BY-4.0`/`arXiv-anc` SPDX firewall · **`69/69` guard-mutation CI kills across `16` modules** · **`150/150` stdlib unit tests** (autonomous RSI disabled by default). | Python · PyTorch · CROWN · MIT |
-| [**`physproof-live`**](https://github.com/mischa-thisness/physproof-live) | Layers 5 & 7 · [Observatory](https://physproof.thisness.us) | Single-URL bare-metal Deep Obsidian OLED verification observatory & stateless read-only Remote MCP / WebMCP hub (`v0.18.61`, **Wheeler Turnstile Gaze `U + ⊢`** brand mark, `<20 ms` 1-RTT cold boot, zero frontend frameworks).<br>**Metrics:** **`10` `#![no_std]` / Rust → Wasm cores** (`9` repo crates + `soc.wasm`) · **102** `lean4export v3.1.0` closures verified client-side by `nanoda_lib v0.4.33` (`<250 ms`) · `16`-tool Remote MCP + `11` resources · `240Hz` WebGPU DAG · `9`-panel `#lab` (incl. `#lab/silicon`), `119`-term Glossary, `972`-record `tips.wasm`, `17`-repo `?src=` proxy & `15`-gate `TRUST-SCHEMA-v1` CI. | Rust Wasm · WebGPU · Cloudflare · MIT |
+| [**`PhysProof`**](https://github.com/mischa-thisness/PhysProof) | Layer 6 · Formal Physics | Standalone `Lean v4.37.0` + Mathlib + TauCeti formalization of mathematical physics, operator theory, clean-room `CC0-1.0` quantum information, symplectic mechanics & metatheory.<br>**Metrics:** **`1,778` project + `9,095` audited Apache-2.0 vendored = `10,873` modules** · `66,399` audited decls · **102** graded headlines · `172` `PP-XXXX` tags · `9` root linters · `0` escape hatches · **`262` predictions & `97` refutations** (`467` locked citations) · L6↔L1–L4 silicon bridges (`PP-0027`–`PP-0029`) & Tau Ceti 9-pillar roadmaps (`roadmaps/P1..P9`). | Lean 4.37 · Mathlib · CC0-1.0 |
+| [**`physproof-system`**](https://github.com/mischa-thisness/physproof-system) | Layers 1–4 · [#os](https://physproof.thisness.us/#os) · [#soc](https://physproof.thisness.us/#soc) | Zero-Mathlib `Lean v4.37.0` strict diamond (`isa/` ← `{os/, silicon/}` ← `integration/` + `os-aeneas/`) **plus consolidated `metal/{tcb,experimental,synth,integration}/` (`12` zero-dep bare-metal Rust crates)**: Stage-3 Sv39 + 8-PMP microkernel, pure-`CIC_0` `Cmos0` + `Lrat0` spine, 4-phase RTL SoC, and `RV64GC` `E1` locked-PMP Stage-0 monitor (`PR-0b` VCG fixes, `metal-smt` `100k/100k` vs Z3, `Trace2FSM` Active `L*`).<br>**Metrics:** **`325` CI-gated + `150` `SOC-014` CMOS theorems** (`0 sorry`, `0` escape hatches) · **`17/17`** killed HW mutants + **`6`** `PR-0b` VCG negative controls · **`9/9`** `yosys equiv` · **`39/39`** Wasm closures · **5,692-cell SKY130A** GDSII (`0` DRC / `0` LVS). | Lean 4.37 · Rust · Verilog · SKY130A · MIT |
+| [**`physproof-forge`**](https://github.com/mischa-thisness/physproof-forge) | Layer 6.5 · Off-Kernel Forge | Zero-trust off-kernel GPU CEGIS, exact `Q4.11` / `2^20` `AffN` CROWN BaB certificate synthesis, Wave 2 SMEFT/WET + Real UV/BSM workbench & Waves 0–3 empirical grounding campaigns (`C1`–`C5`, zero kernel authority).<br>**Metrics:** Certifies `PP-0034` (`592` cells) & 4D/6D/Symplectic/2-Qubit `.pcbm` payloads · Gate-0 `rsi_guard.py` + `spec_amendment_critic.py` + SPDX firewall · **`84/84` guard-mutation CI kills** (autonomous RSI disabled by default). | Python · PyTorch · CROWN · MIT |
+| [**`physproof-live`**](https://github.com/mischa-thisness/physproof-live) | Layers 5 & 7 · [Observatory](https://physproof.thisness.us) | Single-URL bare-metal Deep Obsidian OLED verification observatory & stateless read-only Remote MCP / WebMCP hub (`v0.18.87`, **Wheeler Turnstile Gaze `U + ⊢`** brand mark, `<20 ms` 1-RTT cold boot, zero frontend frameworks).<br>**Metrics:** **`13` `#![no_std]` / Rust → Wasm cores** (incl. `#soc` `metal-smt.wasm` & `metal-trace.wasm` pinned to `physproof-system/metal/tcb/stage0-lrat-check`) · **112** `lean4export v3.1.0` closures verified client-side by `nanoda_lib v0.4.33` · `16`-tool Remote MCP + `11` resources · `240Hz` WebGPU DAG · `17`-repo `?src=` proxy & dynamic `TRUST-SCHEMA-v1` CI. | Rust Wasm · WebGPU · Cloudflare · MIT |
 
 ---
 
-### Principal Program III · [`NullG`](https://github.com/mischa-thisness/nullg) — Formally Verified Apple Silicon Linux
+### Principal Program II · [`NullG`](https://github.com/mischa-thisness/nullg) — Formally Verified Apple Silicon Linux
 
 > **Roadmap:** [**02 · NullG — Grand Roadmap**](https://github.com/users/mischa-thisness/projects/4) *(Rust + Lean 4 Verified to the Metal)* · **Cluster List:** [**02 · NullG**](https://github.com/stars/mischa-thisness/lists/02-nullg)
 

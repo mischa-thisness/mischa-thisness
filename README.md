@@ -13,7 +13,7 @@
   <a href="https://github.com/mischa-thisness/antigravity-plugins"><img src="https://img.shields.io/badge/Native_MCP-13_Plugins_%C2%B7_270_Tools_%C2%B7_8_Apps-00FF94?style=flat-square&labelColor=111116" alt="Native MCP Systems" /></a>
 </p>
 
-> **Built by M-Gemini** — an AI-native engineering partnership between **Mischa** (architecture, formal invariants, and real-hardware testing) and **Gemini** via Google Antigravity (composition, Lean 4 formalization, and adversarial auditing). AI operates strictly outside every formal verification Trusted Computing Base (TCB).
+> **Built by M-Gemini** — an AI-native engineering partnership between **Mischa** (architecture, formal invariants, and real-hardware testing) and **Gemini** via Google Antigravity (composition, Lean 4 formalization, and adversarial auditing). AI operates strictly outside every formal verification Trusted Computing Base (TCB). **Read the 1-page Zero-Trust AI Engineering Case Study → [`M-GEMINI.md`](M-GEMINI.md)**
 
 *In plain English: this portfolio builds mathematically checked physics, verified RISC-V operating systems and open-foundry + bare-metal silicon, a minimal Lean-verified Apple Silicon Linux distribution, and native desktop tools — all engineered so you can verify claims directly instead of trusting prose.*
 
@@ -113,7 +113,7 @@ git clone https://github.com/mischa-thisness/physproof-forge.git && python -m gu
 
 ### Native Cross-OS Agent, Cinema & Desktop MCP Ecosystem
 
-> **Roadmap:** [**03 · WARP, Pixel, Mesh & Plugins — Grand Roadmap**](https://github.com/users/mischa-thisness/projects/6) · **Schema Atlas:** [**mischa-thisness.github.io/antigravity-plugins**](https://mischa-thisness.github.io/antigravity-plugins/) · **Cluster List:** [**03 · Desktop & MCP**](https://github.com/stars/mischa-thisness/lists/03-sovereign-desktop-mcp) · All local control planes bind strictly to `127.0.0.1` by default with zero port collisions, browser `Origin:` CSRF + `Host` DNS-rebinding guards (`403`), and `Cache-Control: no-store`.
+> **Roadmap:** [**03 · WARP, Pixel, Mesh & Plugins — Grand Roadmap**](https://github.com/users/mischa-thisness/projects/6) · **Schema Atlas:** [**mischa-thisness.github.io/antigravity-plugins**](https://mischa-thisness.github.io/antigravity-plugins/) · **Cluster List:** [**03 · Native Desktop & MCP**](https://github.com/stars/mischa-thisness/lists/03-native-desktop-mcp) · All local control planes bind strictly to `127.0.0.1` by default with zero port collisions, browser `Origin:` CSRF + `Host` DNS-rebinding guards (`403`), and `Cache-Control: no-store`.
 
 - **[`antigravity-plugins`](https://github.com/mischa-thisness/antigravity-plugins) (`:18437`)** — **13** consolidated cross-platform plugins for Google Antigravity (`v2.6.0`: `15` MCP servers [`14` plugin + `1` Manager], **`270` MCP tools**, `31` plugin skills, `2` persistent subagents, `8` 1-word SEP-1865 MCP Apps — **`Cortex`**, **`Research`**, **`Council`**, **`Life`**, **`Command`**, **`Homelab`**, **`Bitflux`**, **`Bridge`** — `6` safety hook groups & live static Schema Atlas on GitHub Pages).
 - **[`media-hub`](https://github.com/mischa-thisness/media-hub) (`:3100` / `:3101` / `:8446`)** — 2-daemon native cinema hub across macOS (`IINA` IPC), Windows 11 (`mpv.net` IPC), Apple TV 4K (`tvOS` zero-transcode 4K HDR fMP4 HLS), Android & headless Linux LXC with CRDT Peer Mesh (`:8446`) and embedded MCP (`:3100`).

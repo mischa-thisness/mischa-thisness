@@ -5,6 +5,14 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.0] - 2026-12-20
+
+### Added
+- **Zero-Trust AI Engineering Case Study (`M-GEMINI.md`):** Published a 1-page hiring-manager and technical-reviewer engineering case study documenting the **M-Gemini** partnership model (asymmetric verification, exact human-vs-AI division of labor, 5 mechanical verification firewalls with `120+` CI-enforced adversarial mutants, and 30-second live verification reproducers), linked directly from the `README.md` opener.
+
+### Changed
+- **GitHub Stars List & Profile Refresh (`README.md`):** Updated the desktop cluster list link to the cleaned `03 · Native Desktop & MCP` (`03-native-desktop-mcp`) list after retiring empty legacy lists, completing the 6-repo pinned showcase (`antigravity-plugins` added as pin #6), and re-uploading all 7 refreshed 2× OpenGraph Social Previews.
+
 ## [1.8.0] - 2026-12-19
 
 ### Added

@@ -5,6 +5,16 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0] - 2026-12-19
+
+### Added
+- **Upfront `M-Gemini` Team Attribution & Plain-English Opener (`README.md`, `AGENTS.md`, `docs/assets/`):** Added prominent upfront `M-Gemini` (**Mischa** + **Gemini** via Google Antigravity; AI strictly outside every formal verification TCB) attribution and a plain-English portfolio opener across `README.md`, `AGENTS.md`, and all three regenerated 2x OLED × Google Neon graphics (`hero-banner.png`, `social-preview.png`, `ecosystem-map.png`).
+
+### Changed
+- **Portfolio-Wide Live Metric & Asset Sync (`README.md`, `scripts/render_assets.py`, `docs/assets/`):**
+  - Synced live telemetry badges, tables, and graphics to `PhysProof` (`10,873` modules, `102` headlines, `262` predictions, `Lean v4.37.0`), `physproof-system` (`50` `.lean` files, `12` bare-metal crates, `41/41` Wasm closures incl. `Lrat0`/`Stage0LratValidation`), `physproof-forge` (`231/231` stdlib tests across `28` files, `84/84` guard-mutation kills across `21` modules, `18` campaign modules), `physproof-live` (`v0.18.89`, `112` live `nanoda_lib 0.4.33` closures synced on `physproof.thisness.us/proofs.json`, `1,720`-record `tips.wasm`), and `antigravity-plugins` (`13` plugins, `15` MCP servers, `270` tools, `8` 1-word MCP Apps: `Cortex`, `Research`, `Council`, `Life`, `Command`, `Homelab`, `Bitflux`, `Bridge`).
+  - Fixed Project `#6` link title to `03 · WARP, Pixel, Mesh & Plugins — Grand Roadmap`.
+
 ## [1.7.1] - 2026-12-19
 
 ### Changed

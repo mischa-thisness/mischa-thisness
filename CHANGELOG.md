@@ -5,6 +5,11 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.1] - 2026-12-19
+
+### Changed
+- **Preserved Public Historical `PhysProof-early` & Synced `physproof-live` `v0.18.88` (`README.md`, `scripts/audit_profile.py`):** Added unarchived public historical research archive [`PhysProof-early`](https://github.com/mischa-thisness/PhysProof-early) under the PhysProof stack section, synced `physproof-live` metrics to `v0.18.88` (`16`-repo `?src=` proxy, 4-repo `TRUST-SCHEMA-v1`), and added `"lean-quantum-info"` to `LEGACY_RENAMED_REPOS` in `scripts/audit_profile.py`.
+
 ## [1.7.0] - 2026-12-19
 
 ### Changed

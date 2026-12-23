@@ -5,6 +5,11 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.1] - 2026-12-23
+
+### Fixed
+- **Hardware Wording (`README.md`, `M-GEMINI.md`):** The processor core is a Lean model, and the SKY130A tile is a separate demo layout that has not been fabricated. `yosys equiv` compares the Verilog with yosys's own synthesis, not with the layout. `stage0-lrat-check` does not use the validated LRAT routines. `Lrat0` mutants are `6/6`.
+
 ## [1.10.0] - 2026-12-23
 
 ### Removed

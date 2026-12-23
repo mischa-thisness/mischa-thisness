@@ -5,6 +5,11 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.4] - 2026-12-23
+
+### Removed
+- **`physproof-live` Version Number (`README.md`, `docs/assets/ecosystem-map.png`, `scripts/audit_profile.py`):** It went out of date with every release of the site and failed the live audit, so the profile no longer states it. The graphic also now shows `69,672` audited declarations, as the README does.
+
 ## [1.10.3] - 2026-12-23
 
 ### Changed

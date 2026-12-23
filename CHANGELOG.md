@@ -7,9 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.9.1] - 2026-12-23
 
-### Added
-- **`omni` (`README.md`):** Linked the new public [`omni`](https://github.com/mischa-thisness/omni) repository, which the live audit requires.
-
 ### Changed
 - **Live Figure Sync (`README.md`, `M-GEMINI.md`, `scripts/render_assets.py`, `docs/assets/`):** Updated every out-of-date figure and badge, and regenerated the three graphics.
   - `PhysProof`: `1,826 + 9,095 = 10,921` modules, `69,326` audited declarations, `119` graded headlines (`65` `whole`, `33` `clauses`, `1` `special_case`, `1` `conditional_on`, `19` `toy_model`), `192` tags, `10` root linters, `67` live / `56` retired axioms, `470` locked citations.

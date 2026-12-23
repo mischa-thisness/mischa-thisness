@@ -57,7 +57,7 @@ Most public discussion of AI-assisted engineering collapses into two extremes: *
 Rather than asking a reviewer to trust prose claims about quality, every flagship repository ships automated, inspectable gates designed specifically to catch subtle AI failure modes:
 
 ### 1. Independent Proof-Kernel Replay (No Single-Prover Trust)
-- **Browser-Native Rust Verification ([`physproof-live`](https://github.com/mischa-thisness/physproof-live)):** **`112` exported `lean4export v3.1.0` proof closures** (`71` from [`PhysProof`](https://github.com/mischa-thisness/PhysProof) + `41` from [`physproof-system`](https://github.com/mischa-thisness/physproof-system)) are independently re-typechecked client-side inside the visitor's browser by unmodified Rust **`nanoda_lib v0.4.33` Wasm** in `<250 ms` with zero server trust.
+- **Browser-Native Rust Verification ([`physproof-live`](https://github.com/mischa-thisness/physproof-live)):** **`127` exported `lean4export v3.1.0` proof closures** (`84` from [`PhysProof`](https://github.com/mischa-thisness/PhysProof) + `43` from [`physproof-system`](https://github.com/mischa-thisness/physproof-system)) are independently re-typechecked client-side inside the visitor's browser by unmodified Rust **`nanoda_lib v0.4.33` Wasm** in `<250 ms` with zero server trust.
 - **Multi-Kernel Sandboxed ExecSeal ([`nullg`](https://github.com/mischa-thisness/nullg)):** All **`5` Charon + Aeneas → Lean 4 policy cores** (`1,850` declarations, `664` theorems, `0 sorryAx`) are replayed inside read-only Linux `bwrap` sandboxes across **3 independent checkers** (`leanchecker-paranoid` `11/11`, `con-ron --verified` `6/6`, and `con-leche --verified` `6/6` over `22,304` exported declarations).
 
 ### 2. Adversarial Mutation Kill Gates (Anti-Goodhart Defense)
@@ -65,20 +65,20 @@ A classic AI failure mode is writing tests or proof guards that look thorough wh
 
 | Repository | Adversarial Mutant / Negative-Control Gate | Verified Result |
 | :--- | :--- | :---: |
-| [**`physproof-forge`**](https://github.com/mischa-thisness/physproof-forge) | `guards/guard_mutation.py` — single-guard weakenings across `21` guard & campaign modules + `spec_amendment_critic.py` + SPDX license firewall | **`84/84` killed** (`231/231` stdlib unit tests) |
+| [**`physproof-forge`**](https://github.com/mischa-thisness/physproof-forge) | `guards/guard_mutation.py` — single-guard weakenings across `48` guard & campaign modules + `spec_amendment_critic.py` + SPDX license firewall | **`227/227` killed** (`595` stdlib unit tests) |
 | [**`physproof-system`**](https://github.com/mischa-thisness/physproof-system) | RTL & SKY130 CMOS fault mutants (`11` RTL + `6` CMOS), `PR-0b` RV64 Stage-0 VCG negative controls (`6`), symbolic PCBM mutants (`5`), and pure-`CIC_0` `Lrat0` mutants (`4`, constructively blocking `arXiv:2611.28704` dummy-CNF LRAT forgeries) | **`17/17` HW · `6/6` VCG · `5/5` PCBM · `4/4` LRAT killed** |
 | [**`nullg`**](https://github.com/mischa-thisness/nullg) | `test_verification_guards.py` guard-mutation controls + live `j516s` Gate 0B Landlock ABI v11 & `bwrap` agent-subshell escape probes | **`13/13` guard mutants killed · `7/7` escape probes blocked (`0` escapes)** |
 
 ### 3. Zero Escape Hatches & Radical Epistemic Honesty
 - **Hard-Blocked Escape Hatches:** CI enforces **`0` `sorry`**, **`0` `admit`**, **`0` `native_decide`**, **`0` `bv_decide`**, **`0` `Lean.ofReduceBool`**, **`0` `implemented_by`/`extern`**, and **`0` unauthorized kernel-environment primitives** across verified targets.
-- **Transparent Scope & Axiom Ledger ([`PhysProof`](https://github.com/mischa-thisness/PhysProof)):** Rather than inflating headline counts, every one of the **`102` graded headlines** is explicitly classified (`58` `whole`, `24` `clauses`, `1` `special_case`, `1` `conditional_on`, `18` `toy_model`), every assumption is tracked in a live axiom inventory (**`72` live / `51` retired**), and **`262` empirical predictions & `97` formal refutations** are anchored to **`467` locked DOIs**.
+- **Transparent Scope & Axiom Ledger ([`PhysProof`](https://github.com/mischa-thisness/PhysProof)):** Rather than inflating headline counts, every one of the **`119` graded headlines** is explicitly classified (`65` `whole`, `33` `clauses`, `1` `special_case`, `1` `conditional_on`, `19` `toy_model`), every assumption is tracked in a live axiom inventory (**`67` live / `56` retired**), and **`262` empirical predictions & `97` formal refutations** are anchored to **`470` locked DOIs**.
 
 ### 4. Compiler, Silicon & Bare-Metal Boundary Closure
 - **Live Compiler Translation Validation ([`physproof-system`](https://github.com/mischa-thisness/physproof-system)):** Live `rustc` (`riscv64gc-unknown-none-elf`) compiled firmware and `stage0-lrat-check` (`35` RV64GC instructions / `140 B`, `0` relocations, `0` branches) are universally translation-validated in Lean 4 (`PhysProofOS.RustcValidation`, `PhysProofOS.Stage0LratValidation`).
-- **Dual-Substrate Silicon Proofs:** Custom open-foundry RTL clears **`9/9` `yosys equiv`** formal equivalence through to a **`5,692`-cell SKY130A GDSII** (`0` DRC / `0` LVS), while consolidated bare-metal `metal/` (`12` zero-dependency Rust crates) boots `vm-stage0` & `vm-stage0-flight` live in `qemu-system-riscv64` in CI, confirming `STAGE0_TAMPER_REJECT_OK` before `STAGE0_VERIFIED_BOOT`.
+- **Dual-Substrate Silicon Proofs:** Custom open-foundry RTL clears **`9/9` `yosys equiv`** formal equivalence through to a **`5,692`-cell SKY130A GDSII** (`0` DRC / `0` LVS), while consolidated bare-metal `metal/` (`18` zero-dependency Rust crates) boots `vm-stage0` & `vm-stage0-flight` live in `qemu-system-riscv64` in CI, confirming `STAGE0_TAMPER_REJECT_OK` before `STAGE0_VERIFIED_BOOT`.
 
 ### 5. Automated Cross-Repo Parity & Zero-PII Hygiene
-- Every profile metric, active repository link, 2× Retina graphic, and live endpoint count (`112` closures on `physproof.thisness.us/proofs.json`) is checked automatically by [`scripts/audit_profile.py`](scripts/audit_profile.py) in CI — preventing resume-style metric inflation or silent documentation drift.
+- Every profile metric, active repository link, 2× Retina graphic, and live endpoint count (`127` closures on `physproof.thisness.us/proofs.json`) is checked automatically by [`scripts/audit_profile.py`](scripts/audit_profile.py) in CI — preventing resume-style metric inflation or silent documentation drift.
 
 ---
 
@@ -87,7 +87,7 @@ A classic AI failure mode is writing tests or proof guards that look thorough wh
 Hiring managers and technical reviewers do not need to take any of the above on faith:
 
 1. **In Your Browser (`<250 ms`, zero install):**
-   - Open [**`physproof.thisness.us/#verify`**](https://physproof.thisness.us/#verify) and replay any of the **`112` exported Lean 4 proof closures** client-side in Rust `nanoda_lib 0.4.33` Wasm.
+   - Open [**`physproof.thisness.us/#verify`**](https://physproof.thisness.us/#verify) and replay any of the **`127` exported Lean 4 proof closures** client-side in Rust `nanoda_lib 0.4.33` Wasm.
    - Open [**`physproof.thisness.us/#soc`**](https://physproof.thisness.us/#soc) to step the `240Hz` verified RTL SoC logic analyzer, inspect the `5,692`-cell SKY130A die, and run the bare-metal `metal-smt.wasm` & `metal-trace.wasm` verifiers.
 2. **Locally on Your Machine (zero third-party dependencies, Python `>= 3.10`):**
    ```bash
@@ -98,7 +98,7 @@ Hiring managers and technical reviewers do not need to take any of the above on 
    git clone https://github.com/mischa-thisness/physproof-forge.git && cd physproof-forge && python -m guards.guard_mutation --repo .
    ```
 3. **Query Directly From Your Own AI Agent (read-only Remote MCP, zero auth):**
-   Point Claude Code, Google Antigravity, Cursor, or any Streamable HTTP MCP client at **`https://mcp.physproof.thisness.us/`** (`16` tools + `11` resources) to inspect live dossiers, axioms, predictions, and source files directly.
+   Point Claude Code, Google Antigravity, Cursor, or any Streamable HTTP MCP client at **`https://mcp.physproof.thisness.us/`** (`23` tools + `20` resources) to inspect live dossiers, axioms, predictions, and source files directly.
 
 ---
 

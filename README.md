@@ -73,8 +73,8 @@ Run standalone zero-third-party-dependency Python `>= 3.10` symbolic & anti-Good
 # PhysProof System (metal/): prove zero-copy PCBM state machine UNSAT + kill 5/5 adversarial mutants
 git clone https://github.com/mischa-thisness/physproof-system.git && python physproof-system/metal/scripts/verify_pcbm_demo.py --self-test
 
-# PhysProof Forge: run Gate-0 unit tests + kill 84/84 single-guard weakening mutants
-git clone https://github.com/mischa-thisness/physproof-forge.git && python -m guards.guard_mutation --repo physproof-forge
+# PhysProof Forge: kill every single-guard weakening mutant (takes a couple of minutes)
+git clone https://github.com/mischa-thisness/physproof-forge.git && cd physproof-forge && python -m guards.guard_mutation --repo .
 ```
 
 </details>

@@ -5,6 +5,11 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.2] - 2026-12-23
+
+### Fixed
+- **`physproof-live` Version (`README.md`):** `v0.19.32`, which the live audit now reports.
+
 ## [1.10.1] - 2026-12-23
 
 ### Fixed

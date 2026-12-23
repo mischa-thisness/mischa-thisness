@@ -5,6 +5,11 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.1] - 2026-12-23
+
+### Changed
+- **PhysProof Count Sync (`README.md`, `M-GEMINI.md`, `scripts/render_assets.py`, `docs/assets/`):** Updated audited declarations (`66,399` → `69,326`), graded headlines (`102` → `119`: `65` `whole`, `33` `clauses`, `1` `special_case`, `1` `conditional_on`, `19` `toy_model`) and browser proof closures (`112` → `127`: `84` `PhysProof` + `43` `physproof-system`), and regenerated the three graphics that show them.
+
 ## [1.9.0] - 2026-12-20
 
 ### Added

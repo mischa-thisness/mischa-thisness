@@ -237,7 +237,7 @@ h1 {{
       <div class="pills mono">
         <span class="pill primary">PhysProof · SKY130A + metal/</span>
         <span class="pill">NullG · aarch64 Linux</span>
-        <span class="pill">13 Wasm Cores · 112 Proofs</span>
+        <span class="pill">13 Wasm Cores · 127 Proofs</span>
         <span class="pill">15 MCP Servers · 270 Tools</span>
       </div>
     </div>
@@ -410,7 +410,7 @@ h1 {{
         <span class="pill primary">PhysProof · SKY130A + metal/</span>
         <span class="pill">NullG · aarch64</span>
         <span class="pill">13 Rust Wasm Cores</span>
-        <span class="pill">112 Browser Proofs</span>
+        <span class="pill">127 Browser Proofs</span>
         <span class="pill">Native Loopback MCP</span>
       </div>
 
@@ -680,7 +680,7 @@ code {{
             <span class="tag mono">Principal · Lean 4.37</span>
           </div>
           <ul>
-            <li><strong>1,778 + 9,095 Lean 4.37 Mods:</strong> <code>66,399</code> decls · <code>43.6k</code> thms · <code>102</code> headlines · <code>0 native_decide</code></li>
+            <li><strong>1,778 + 9,095 Lean 4.37 Mods:</strong> <code>69,326</code> decls · <code>43.6k</code> thms · <code>119</code> headlines · <code>0 native_decide</code></li>
             <li><strong>Physics ↔ Silicon &amp; Lab:</strong> <code>41/41</code> <code>openai/math</code> cones, pure-<code>CIC_0</code> cell-probe &amp; <code>262</code> pred / <code>97</code> refut</li>
             <li><strong>Epistemic Firewall:</strong> <code>9</code> root linters · <code>0</code> escape hatches · <code>72</code> live / <code>51</code> retired axioms · <code>467</code> DOIs</li>
             <li><strong>Tau Ceti &amp; Bridges:</strong> 9-pillar roadmaps (<code>P1..P9</code>) + direct <code>PP-0027..0029</code> silicon bridges</li>
@@ -717,7 +717,7 @@ code {{
             <li><strong>physproof-system (Lean 4.37):</strong> zero-Mathlib diamond · <code>325</code> CI + <code>150</code> <code>Cmos0</code> thms · <code>17/17</code> HW mutants</li>
             <li><strong>Consolidated <code>metal/</code> (12 Crates):</strong> RV64GC <code>E1</code> locked-PMP Stage-0 monitor · <code>6</code> <code>PR-0b</code> VCG checks · <code>Lrat0</code></li>
             <li><strong>SKY130A &amp; Wasm Observatory:</strong> <code>5,692</code>-cell GDSII (<code>0</code> DRC/LVS) · <code>physproof-live v0.18.89</code> (<code>13</code> Wasm cores)</li>
-            <li><strong>Client-Side Kernel Check:</strong> <code>112</code> <code>lean4export 3.1</code> closures verified in-browser via <code>nanoda_lib 0.4.33</code></li>
+            <li><strong>Client-Side Kernel Check:</strong> <code>127</code> <code>lean4export 3.1</code> closures verified in-browser via <code>nanoda_lib 0.4.33</code></li>
           </ul>
         </div>
 
@@ -778,7 +778,7 @@ code {{
       </div>
       <div class="bottom-pills">
         <span class="bpill hot">2 Principal Programs: PhysProof · NullG</span>
-        <span class="bpill">112 In-Browser nanoda_lib Proofs</span>
+        <span class="bpill">127 In-Browser nanoda_lib Proofs</span>
         <span class="bpill">SKY130A 0 DRC / 0 LVS + 12 metal/ Crates</span>
         <span class="bpill">Loopback MCP :18420–18440</span>
         <span class="bpill">MIT &amp; CC0-1.0</span>

@@ -4,7 +4,7 @@ Zero-dependency profile auditor for mischa-thisness.
 
 Enforces:
   1. First-Name-Only & Zero PII across all tracked text files (AGENTS.md Hard Rule #1).
-  2. Active Public Repos Only & 100% repo link coverage against GitHub's live API (Hard Rule #2).
+  2. Active Public Repos Only, no links to private or missing repos & 100% repo link coverage against GitHub's live API (Hard Rule #2).
   3. Live parity for every figure in CLAIMS, wherever README.md or M-GEMINI.md states it.
      Figures that CLAIMS does not list have no reliable live source and are not checked.
   4. PNG signature & exact 2x Retina dimensions for docs/assets/*.png. Text drawn inside
@@ -170,8 +170,8 @@ CLAIMS: tuple[Claim, ...] = (
         ),
     ),
     # antigravity-plugins. "tools" and "mcp_servers" include the Manager's own.
-    Claim("Plugins", ("plugins.totals.plugins",), (rf"{N} consolidated cross-platform plugins", rf"{N}[- ]Plugins? (?:·|Manager)")),
-    Claim("Plugin MCP tools", ("plugins.totals.tools",), (rf"{N} MCP tools", rf"{N} tools, \d+ 1-word", rf"· {N} Tools ·")),
+    Claim("Plugins", ("plugins.totals.plugins",), (rf"{N} consolidated cross-platform plugins", rf"{N} Plugins ·")),
+    Claim("Plugin MCP tools", ("plugins.totals.tools",), (rf"{N} MCP tools", rf"· {N} Tools ·")),
     Claim("Plugin MCP servers", ("plugins.totals.mcp_servers",), (rf"{N} MCP servers \[",)),
     Claim("Plugin-owned MCP servers", ("plugins.totals.plugin_mcp_servers",), (rf"\[{N} plugin \+ 1 Manager\]",)),
     Claim("Plugin skills", ("plugins.totals.skills",), (rf"{N} plugin skills",)),
@@ -272,7 +272,12 @@ def check_repo_links(docs: dict[str, str], agents: str, token: str | None) -> li
     if missing:
         errors.append(f"[REPOS] Active public repos missing from README.md: {missing}")
 
+    public_names = {r["name"] for r in raw_repos if not r.get("private")} | {GITHUB_USER}
     for name, text in docs.items():
+        linked = {repo.removesuffix(".git") for repo in re.findall(link_pattern, text)}
+        not_public = sorted(linked - public_names)
+        if not_public:
+            errors.append(f"[REPOS] Repos linked in {name} that visitors cannot open: {not_public}")
         linked_archived = sorted(set(re.findall(link_pattern, text)) & archived_names)
         if linked_archived:
             errors.append(f"[REPOS] Archived repos linked in {name}: {linked_archived}")

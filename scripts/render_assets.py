@@ -222,7 +222,7 @@ h1 {{
       <div class="eyebrow-row">
         <img class="icon-img" src="{icon_uri}" alt="Mischa Icon"/>
         <div class="eyebrow-text">
-          <div class="eyebrow-top mono"><span class="dot"></span>M-GEMINI · PHYSPROOF · NULLG · NATIVE MCP</div>
+          <div class="eyebrow-top mono"><span class="dot"></span>M-GEMINI · PHYSPROOF · NATIVE MCP</div>
           <div class="repo-slug mono">mischa-thisness · physproof.thisness.us</div>
         </div>
       </div>
@@ -231,12 +231,11 @@ h1 {{
       <p class="subtitle">
         Formal verification &amp; bare-metal systems built by <strong>M-Gemini</strong> (Mischa + Gemini):
         <strong>PhysProof</strong> Lean 4.37 physics-to-SKY130A &amp; bare-metal enclaves,
-        and <strong>NullG</strong> Lean-verified Apple Silicon Linux.
+        with native MCP tools for AI agents.
       </p>
 
       <div class="pills mono">
         <span class="pill primary">PhysProof · SKY130A + metal/</span>
-        <span class="pill">NullG · aarch64 Linux</span>
         <span class="pill">14 Wasm Cores · 127 Proofs</span>
         <span class="pill">16 MCP Servers · 278 Tools</span>
       </div>
@@ -396,19 +395,18 @@ h1 {{
     <div class="left">
       <div class="eyebrow-row">
         <img class="icon-img" src="{icon_uri}" alt="Mischa Icon"/>
-        <div class="eyebrow-top mono"><span class="dot"></span>M-GEMINI · PHYSPROOF · NULLG</div>
+        <div class="eyebrow-top mono"><span class="dot"></span>M-GEMINI · PHYSPROOF</div>
       </div>
 
       <h1>Mischa</h1>
       <p class="subtitle">
         Formal verification &amp; bare-metal systems built by <strong>M-Gemini</strong> (Mischa + Gemini):
         <strong>PhysProof</strong> Lean 4.37 physics-to-SKY130A &amp; bare-metal enclaves,
-        and <strong>NullG</strong> verified Linux.
+        with native MCP tools for AI agents.
       </p>
 
       <div class="pills mono">
         <span class="pill primary">PhysProof · SKY130A + metal/</span>
-        <span class="pill">NullG · aarch64</span>
         <span class="pill">14 Rust Wasm Cores</span>
         <span class="pill">127 Browser Proofs</span>
         <span class="pill">Native Loopback MCP</span>
@@ -666,9 +664,9 @@ code {{
     <div class="header">
       <div>
         <div class="eyebrow mono"><span class="dot"></span>M-GEMINI · PRINCIPAL ARCHITECTURE · MATHEMATICAL PHYSICS TO BARE SILICON</div>
-        <div class="title">Mischa · PhysProof Dual-Substrate Stack, NullG &amp; Native MCP Systems</div>
+        <div class="title">Mischa · PhysProof Dual-Substrate Stack &amp; Native MCP Systems</div>
       </div>
-      <div class="meta mono">Lean v4.37.0 · SKY130A + metal/ · 14 Wasm Cores · aarch64 · MCP :18420–18440</div>
+      <div class="meta mono">Lean v4.37.0 · SKY130A + metal/ · 14 Wasm Cores · MCP :18437</div>
     </div>
 
     <div class="grid">
@@ -707,30 +705,28 @@ code {{
       </div>
 
       <div class="col">
-        <div class="col-hdr mono"><span class="num">02</span>DUAL-SUBSTRATE SILICON &amp; NULLG OS</div>
+        <div class="col-hdr mono"><span class="num">02</span>DUAL-SUBSTRATE SILICON &amp; LIVE CHECK</div>
         <div class="card principal">
           <div class="card-top">
-            <span class="card-title">System + Live (L1–L5, L7)</span>
+            <span class="card-title">physproof-system (L1–L4)</span>
             <span class="tag mono">SKY130A + metal/</span>
           </div>
           <ul>
-            <li><strong>physproof-system (Lean 4.37):</strong> zero-Mathlib diamond · <code>375</code> CI + <code>150</code> <code>Cmos0</code> thms · <code>17/17</code> HW mutants</li>
+            <li><strong>Lean 4.37 Core:</strong> zero-Mathlib diamond · <code>375</code> CI + <code>150</code> <code>Cmos0</code> thms · <code>17/17</code> HW mutants</li>
             <li><strong>Consolidated <code>metal/</code> (18 Crates):</strong> RV64GC <code>E1</code> locked-PMP Stage-0 monitor · <code>6</code> <code>PR-0b</code> VCG checks · <code>Lrat0</code></li>
-            <li><strong>SKY130A &amp; Wasm Observatory:</strong> <code>5,692</code>-cell GDSII (<code>0</code> DRC/LVS) · <code>physproof-live v0.19.30</code> (<code>14</code> Wasm cores)</li>
-            <li><strong>Client-Side Kernel Check:</strong> <code>127</code> <code>lean4export 3.1</code> closures verified in-browser via <code>nanoda_lib 0.4.33</code></li>
+            <li><strong>SKY130A Silicon:</strong> <code>5,692</code>-cell GDSII (<code>0</code> DRC / <code>0</code> LVS) · <code>9/9</code> <code>yosys equiv</code></li>
           </ul>
         </div>
 
         <div class="card principal">
           <div class="card-top">
-            <span class="card-title">NullG Linux (nullg)</span>
-            <span class="tag mono">Principal · aarch64</span>
+            <span class="card-title">physproof-live (L5, L7)</span>
+            <span class="tag mono">v0.19.30 · Wasm</span>
           </div>
           <ul>
-            <li><strong>Apple Silicon Boot-to-Antigravity:</strong> Aurora <code>7.3</code> native 16K pages, Vulkan 1.4 &amp; <code>120Hz</code> pure Wayland</li>
-            <li><strong>5 Aeneas → Lean 4.36 Cores:</strong> <code>auth</code>, <code>boot</code>, <code>net</code>, <code>shell</code> &amp; <code>wm</code> (<code>1,850</code> decls · <code>664</code> thms · <code>0 sorryAx</code>)</li>
-            <li><strong>11-Crate Zero-Shell Rust Plane:</strong> <code>nullg-bar</code>, <code>login</code>, <code>bootctl</code>, <code>firewall</code>, <code>opbroker</code> &amp; Landlock+<code>bwrap</code></li>
-            <li><strong>Hardware Qualified:</strong> 16&quot; M3 Pro Gates 0A–0C PASS, LUKS2 <code>btrfs-overlayfs</code> rollback &amp; <code>36/36</code> SHA pins</li>
+            <li><strong>Client-Side Kernel Check:</strong> <code>127</code> <code>lean4export 3.1</code> closures verified in-browser via <code>nanoda_lib 0.4.33</code></li>
+            <li><strong>Closure Sources:</strong> <code>84</code> from PhysProof + <code>43</code> from physproof-system</li>
+            <li><strong>Wasm Observatory:</strong> <code>14</code> Rust Wasm cores, zero frontend frameworks</li>
           </ul>
         </div>
       </div>
@@ -741,30 +737,28 @@ code {{
       </div>
 
       <div class="col">
-        <div class="col-hdr mono"><span class="num">03</span>MULTI-AGENT &amp; NATIVE DESKTOP MCP</div>
+        <div class="col-hdr mono"><span class="num">03</span>MULTI-AGENT &amp; NATIVE MCP</div>
         <div class="card">
           <div class="card-top">
-            <span class="card-title">Agent Plugins &amp; Cinema</span>
-            <span class="tag muted mono">MCP · Mesh</span>
+            <span class="card-title">Agent Plugins</span>
+            <span class="tag muted mono">Native MCP</span>
           </div>
           <ul>
             <li><strong>antigravity-plugins (<code>:18437</code>):</strong> <code>14</code> plugins · <code>16</code> MCP servers · <code>278</code> tools · <code>8</code> 1-word Apps</li>
             <li><strong>1-Word MCP Apps:</strong> <code>Cortex</code> · <code>Research</code> · <code>Council</code> · <code>Life</code> · <code>Command</code> · <code>Homelab</code> · <code>Bitflux</code> · <code>Bridge</code></li>
             <li><strong>Live GitHub Pages:</strong> static OLED <code>PhysProof</code> 9-Pillar Blueprint &amp; <code>278</code>-Tool Schema Atlas</li>
-            <li><strong>media-hub (<code>:3100</code>/<code>:8446</code>):</strong> 2-daemon <code>4K HDR</code> <code>tvOS</code>/macOS/Win11 cinema + CRDT Peer Mesh</li>
           </ul>
         </div>
 
         <div class="card">
           <div class="card-top">
-            <span class="card-title">WARP, Pixel &amp; Desktop MCP</span>
-            <span class="tag muted mono">Swift · C# · Go · Kotlin</span>
+            <span class="card-title">Remote MCP</span>
+            <span class="tag muted mono">Read-only · Zero Auth</span>
           </div>
           <ul>
-            <li><strong>warp (<code>v1.0</code> <code>:18433</code>):</strong> 4-pillar <code>Inputs·Displays·Sound·Room</code> (Win11/macOS/Linux/Android, <code>20</code> MCP)</li>
-            <li><strong>pixel (<code>v2.0</code> <code>:18434</code>):</strong> canonical Android-to-Mesh (<code>Homelab v3.9</code>, <code>Warp</code>, <code>BeamPixel</code>, <code>18</code> MCP)</li>
-            <li><strong>Continuity &amp; Tiling:</strong> <code>desk-presence</code> (<code>v1.5</code> BLE <code>:18431</code>) · <code>spacewin</code> (Rust <code>:18439</code>) · <code>keysight</code> (<code>:18430</code>)</li>
-            <li><strong>Standalone &amp; Perf:</strong> <code>sonos-beam</code> (<code>:18420</code>) · <code>desklux</code> (<code>:18432</code>) · <code>game-mode-extreme</code> · <code>native-dark-selector</code></li>
+            <li><strong>Endpoint:</strong> <code>mcp.physproof.thisness.us</code></li>
+            <li><strong>Surface:</strong> <code>23</code> tools + <code>20</code> resources for dossiers, axioms, predictions &amp; source files</li>
+            <li><strong>Clients:</strong> Claude Code, Google Antigravity, OpenCode, Cursor &amp; any Streamable HTTP client</li>
           </ul>
         </div>
       </div>
@@ -773,14 +767,13 @@ code {{
     <div class="footer-bars mono">
       <div class="flow-strip">
         <div class="strip-box"><strong>PhysProof + Forge</strong> (Lean 4.37) <span class="arr">→</span> <strong>physproof-system</strong> (SKY130A + <code>metal/</code>) <span class="arr">→</span> <strong>physproof.thisness.us</strong></div>
-        <div class="strip-box"><strong>NullG</strong> (5 Lean Cores · 11 Crates) <span class="arr">→</span> <strong>aarch64 Metal</strong></div>
         <div class="strip-box"><strong>M-Gemini</strong> · AI Outside Every TCB</div>
       </div>
       <div class="bottom-pills">
-        <span class="bpill hot">2 Principal Programs: PhysProof · NullG</span>
+        <span class="bpill hot">Principal Program: PhysProof</span>
         <span class="bpill">127 In-Browser nanoda_lib Proofs</span>
         <span class="bpill">SKY130A 0 DRC / 0 LVS + 18 metal/ Crates</span>
-        <span class="bpill">Loopback MCP :18420–18440</span>
+        <span class="bpill">Loopback MCP :18437</span>
         <span class="bpill">MIT &amp; CC0-1.0</span>
       </div>
     </div>

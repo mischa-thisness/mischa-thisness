@@ -5,11 +5,25 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.3] - 2026-12-23
+
+### Changed
+- **Names of Non-Public Projects (`CHANGELOG.md`):** Older entries now describe these projects without naming them.
+
+## [1.10.2] - 2026-12-23
+
+### Fixed
+- **`physproof-live` Version (`README.md`):** `v0.19.32`, which the live audit now reports.
+
+## [1.10.1] - 2026-12-23
+
+### Fixed
+- **Hardware Wording (`README.md`, `M-GEMINI.md`):** The processor core is a Lean model, and the SKY130A tile is a separate demo layout that has not been fabricated. `yosys equiv` compares the Verilog with yosys's own synthesis, not with the layout. `stage0-lrat-check` does not use the validated LRAT routines. `Lrat0` mutants are `6/6`.
+
 ## [1.10.0] - 2026-12-23
 
 ### Removed
-- **Projects Without a Public Repository (`README.md`, `M-GEMINI.md`, `AGENTS.md`, `docs/assets/`):** Removed the text, badges, roadmap links and graphics for projects whose repositories are no longer public. The profile now centers on the PhysProof stack and `antigravity-plugins`.
-- **Their Names in This File (`CHANGELOG.md`):** Older entries now describe these projects without naming them.
+- **Projects Without a Public Repository & Retired Star List (`README.md`, `M-GEMINI.md`, `AGENTS.md`, `docs/assets/`):** Removed the text, badges, roadmap links, retired desktop Star List link, and graphics for projects whose repositories are no longer public, and synced live `PhysProof` audited declaration count (`69,672`). The profile now centers on the PhysProof stack and `antigravity-plugins`.
 
 ### Added
 - **Dead Repository Link Check (`scripts/audit_profile.py`):** The live audit now fails if `README.md` or `M-GEMINI.md` links to one of this account's repositories that visitors cannot open.

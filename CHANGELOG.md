@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.9.1] - 2026-12-23
 
+### Added
+- **`omni` (`README.md`):** Linked the new public [`omni`](https://github.com/mischa-thisness/omni) repository, which the live audit requires.
+
 ### Changed
 - **PhysProof Count Sync (`README.md`, `M-GEMINI.md`, `scripts/render_assets.py`, `docs/assets/`):** Updated audited declarations (`66,399` → `69,326`), graded headlines (`102` → `119`: `65` `whole`, `33` `clauses`, `1` `special_case`, `1` `conditional_on`, `19` `toy_model`) and browser proof closures (`112` → `127`: `84` `PhysProof` + `43` `physproof-system`), and regenerated the three graphics that show them.
 

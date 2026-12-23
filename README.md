@@ -117,6 +117,7 @@ git clone https://github.com/mischa-thisness/physproof-forge.git && python -m gu
 
 - **[`antigravity-plugins`](https://github.com/mischa-thisness/antigravity-plugins) (`:18437`)** — **13** consolidated cross-platform plugins for Google Antigravity (`v2.6.0`: `15` MCP servers [`14` plugin + `1` Manager], **`270` MCP tools**, `31` plugin skills, `2` persistent subagents, `8` 1-word SEP-1865 MCP Apps — **`Cortex`**, **`Research`**, **`Council`**, **`Life`**, **`Command`**, **`Homelab`**, **`Bitflux`**, **`Bridge`** — `6` safety hook groups & live static Schema Atlas on GitHub Pages).
 - **[`media-hub`](https://github.com/mischa-thisness/media-hub) (`:3100` / `:3101` / `:8446`)** — 2-daemon native cinema hub across macOS (`IINA` IPC), Windows 11 (`mpv.net` IPC), Apple TV 4K (`tvOS` zero-transcode 4K HDR fMP4 HLS), Android & headless Linux LXC with CRDT Peer Mesh (`:8446`) and embedded MCP (`:3100`).
+- **[`omni`](https://github.com/mischa-thisness/omni)** — real-time voice, vision & interactive screen-canvas desktop co-pilot for Linux/Wayland (`v2.0.0`, Hyprland, stdlib-only Python `3.11+`, MIT).
 
 <details>
 <summary><strong>9 Native Cross-OS Desktop Utilities &amp; Canonical Loopback MCP Port Registry (<code>:1822</code>, <code>:3100</code>, <code>:18420</code>–<code>:18440</code>)</strong></summary>

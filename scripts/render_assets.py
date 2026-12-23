@@ -678,7 +678,7 @@ code {{
             <span class="tag mono">Principal · Lean 4.37</span>
           </div>
           <ul>
-            <li><strong>1,826 + 9,095 Lean 4.37 Mods:</strong> <code>69,326</code> decls · <code>45.2k</code> thms · <code>119</code> headlines · <code>0 native_decide</code></li>
+            <li><strong>1,826 + 9,095 Lean 4.37 Mods:</strong> <code>69,672</code> decls · <code>45.2k</code> thms · <code>119</code> headlines · <code>0 native_decide</code></li>
             <li><strong>Physics ↔ Silicon &amp; Lab:</strong> <code>41/41</code> <code>openai/math</code> cones, pure-<code>CIC_0</code> cell-probe &amp; <code>262</code> pred / <code>97</code> refut</li>
             <li><strong>Epistemic Firewall:</strong> <code>10</code> root linters · <code>0</code> escape hatches · <code>67</code> live / <code>56</code> retired axioms · <code>470</code> DOIs</li>
             <li><strong>Tau Ceti &amp; Bridges:</strong> 9-pillar roadmaps (<code>P1..P9</code>) + direct <code>PP-0027..0029</code> silicon bridges</li>
@@ -721,7 +721,7 @@ code {{
         <div class="card principal">
           <div class="card-top">
             <span class="card-title">physproof-live (L5, L7)</span>
-            <span class="tag mono">v0.19.30 · Wasm</span>
+            <span class="tag mono">Observatory · Wasm</span>
           </div>
           <ul>
             <li><strong>Client-Side Kernel Check:</strong> <code>127</code> <code>lean4export 3.1</code> closures verified in-browser via <code>nanoda_lib 0.4.33</code></li>

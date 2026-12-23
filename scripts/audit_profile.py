@@ -127,7 +127,6 @@ CLAIMS: tuple[Claim, ...] = (
         ("counts.proofs_system",),
         (rf"\+ {N} (?:from \[)?physproof-system\b", rf"{N}/{N} Wasm closures"),
     ),
-    Claim("physproof-live version", ("counts.version",), (r"observatory & stateless [^(]*\(v([\d.]+)",)),
     Claim("physproof-live Wasm cores", (f"{_TRUST}.live.live_actuals.wasm_cores",), (rf"{N} #!\[no_std\] / Rust → Wasm cores",)),
     Claim(
         "Remote MCP tools",

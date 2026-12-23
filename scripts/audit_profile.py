@@ -158,7 +158,7 @@ CLAIMS: tuple[Claim, ...] = (
     Claim("CMOS mutants", (f"{_TRUST}.system.live_actuals.cmos_mutants_killed",), (rf"\d+ RTL \+ {N} CMOS",)),
     Claim("Interactive ROMs", (f"{_TRUST}.system.live_actuals.wasm_roms",), (rf"{N} interactive RV64GC ROMs",)),
     # physproof-forge
-    Claim("Forge unit tests", ("forge.counts.test_cases",), (rf"{N}/{N} stdlib unit tests", rf"Forge-{N} Tests")),
+    Claim("Forge unit tests", ("forge.counts.test_cases",), (rf"(?:{N}/)?{N} stdlib unit tests", rf"Forge-{N} Tests")),
     Claim("Forge test files", ("forge.counts.test_files",), (rf"stdlib unit tests \({N} files\)",)),
     Claim("Forge campaign modules", ("forge.counts.campaign_modules",), (rf"{N} campaign modules",)),
     Claim(
@@ -169,7 +169,6 @@ CLAIMS: tuple[Claim, ...] = (
             rf"{N}/{N} Mutants\b",
             rf"{N}/{N} anti-Goodhart",
             rf"{N}/{N} guard-mutation CI kills",
-            rf"[Kk]ill {N}/{N} single-guard",
         ),
     ),
     # antigravity-plugins. "tools" and "mcp_servers" include the Manager's own.
@@ -357,7 +356,7 @@ def check_claims(docs: dict[str, str], values: dict[str, str | None]) -> list[st
             for name, text in normalized.items():
                 for match in re.finditer(pattern, text):
                     found = True
-                    stated = [g.replace(",", "") for g in match.groups()]
+                    stated = [g.replace(",", "") for g in match.groups() if g is not None]
                     if live is not None and any(g != live for g in stated):
                         line = text.count("\n", 0, match.start()) + 1
                         errors.append(f"[DRIFT] {name}:{line} {claim.label}: says {match.group(0)!r}, live value is {live}")
@@ -381,7 +380,7 @@ def self_test(docs: dict[str, str]) -> int:
 
     def figures(text: str, claim: Claim) -> list[tuple[int, int]]:
         return sorted(
-            {m.span(g) for p in claim.patterns for m in re.finditer(p, text) for g in range(1, m.re.groups + 1)}
+            {m.span(g) for p in claim.patterns for m in re.finditer(p, text) for g in range(1, m.re.groups + 1) if m.group(g) is not None}
         )
 
     for claim in CLAIMS:

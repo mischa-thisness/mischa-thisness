@@ -24,6 +24,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Prove that a wrong covered figure fails the audit
+        run: python scripts/audit_profile.py --self-test
+
       - name: Run zero-dependency profile & live parity audit
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

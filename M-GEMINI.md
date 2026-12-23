@@ -78,7 +78,9 @@ A classic AI failure mode is writing tests or proof guards that look thorough wh
 - **Dual-Substrate Silicon Proofs:** Custom open-foundry RTL clears **`9/9` `yosys equiv`** formal equivalence through to a **`5,692`-cell SKY130A GDSII** (`0` DRC / `0` LVS), while consolidated bare-metal `metal/` (`12` zero-dependency Rust crates) boots `vm-stage0` & `vm-stage0-flight` live in `qemu-system-riscv64` in CI, confirming `STAGE0_TAMPER_REJECT_OK` before `STAGE0_VERIFIED_BOOT`.
 
 ### 5. Automated Cross-Repo Parity & Zero-PII Hygiene
-- Every profile metric, active repository link, 2× Retina graphic, and live endpoint count (`112` closures on `physproof.thisness.us/proofs.json`) is checked automatically by [`scripts/audit_profile.py`](scripts/audit_profile.py) in CI — preventing resume-style metric inflation or silent documentation drift.
+- **Checked against live data:** [`scripts/audit_profile.py`](scripts/audit_profile.py) runs in CI on every pull request, on every push to `main`, and weekly. It compares the figures listed in its `CLAIMS` table with data generated from the source repositories, wherever this page or the [README](README.md) states them, and fails if one differs. They cover `PhysProof` module, declaration, headline, axiom, refutation and citation counts; proof closures (`112` closures on `physproof.thisness.us/proofs.json`); Remote MCP tools and resources; hardware and Forge mutant counts; Forge tests; plugin and MCP tool counts; and `NullG` policy-core, crate and spec-pin counts.
+- **Also checked:** every active public repository is linked from the README, no archived repository is linked, the graphics have their expected pixel dimensions, and the repository's text files contain no email addresses, local paths or private IP addresses.
+- **Not checked here:** figures with no reliable live source. These include the `NullG` declaration, theorem, checker and escape-probe results, the SKY130A cell count, `yosys equiv` results, the bare-metal crate count, the empirical prediction count, timings, and any text drawn inside the graphics. For those, rely on the linked repository, not on this audit.
 
 ---
 

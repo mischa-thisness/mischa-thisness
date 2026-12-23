@@ -5,6 +5,16 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.1] - 2026-12-23
+
+### Changed
+- **Live Figure Sync (`README.md`, `M-GEMINI.md`, `scripts/render_assets.py`, `docs/assets/`):** Updated every out-of-date figure and badge, and regenerated the three graphics.
+  - `PhysProof`: `1,826 + 9,095 = 10,921` modules, `69,326` audited declarations, `119` graded headlines (`65` `whole`, `33` `clauses`, `1` `special_case`, `1` `conditional_on`, `19` `toy_model`), `192` tags, `10` root linters, `67` live / `56` retired axioms, `470` locked citations.
+  - `physproof-live` `v0.19.30`: `127` browser proof closures (`84` `PhysProof` + `43` `physproof-system`), `14` Wasm cores, `23` MCP tools, `20` resources, `17`-repo source proxy.
+  - `physproof-system`: `59` `.lean` files, `375` CI-gated theorems, `18` bare-metal crates.
+  - `physproof-forge`: `227/227` guard mutants across `48` modules, `595` unit tests in `60` files, `29` campaign modules.
+  - `antigravity-plugins`: `14` plugins, `16` MCP servers, `278` tools, `33` skills, `7` hook groups.
+
 ## [1.9.0] - 2026-12-20
 
 ### Added

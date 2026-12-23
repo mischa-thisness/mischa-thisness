@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.10.0] - 2026-12-23
 
 ### Removed
-- **Projects Without a Public Repository (`README.md`, `M-GEMINI.md`, `AGENTS.md`, `docs/assets/`):** Removed the text, badges, roadmap links and graphics for projects whose repositories are no longer public. The profile now centers on the PhysProof stack and `antigravity-plugins`.
+- **Projects Without a Public Repository & Retired Star List (`README.md`, `M-GEMINI.md`, `AGENTS.md`, `docs/assets/`):** Removed the text, badges, roadmap links, retired desktop Star List link, and graphics for projects whose repositories are no longer public, and synced live `PhysProof` audited declaration count (`69,672`). The profile now centers on the PhysProof stack and `antigravity-plugins`.
 
 ### Added
 - **Dead Repository Link Check (`scripts/audit_profile.py`):** The live audit now fails if `README.md` or `M-GEMINI.md` links to one of this account's repositories that visitors cannot open.

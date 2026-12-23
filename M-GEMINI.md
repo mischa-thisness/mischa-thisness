@@ -78,9 +78,9 @@ A classic AI failure mode is writing tests or proof guards that look thorough wh
 - **Dual-Substrate Silicon Proofs:** Custom open-foundry RTL clears **`9/9` `yosys equiv`** formal equivalence through to a **`5,692`-cell SKY130A GDSII** (`0` DRC / `0` LVS), while consolidated bare-metal `metal/` (`18` zero-dependency Rust crates) boots `vm-stage0` & `vm-stage0-flight` live in `qemu-system-riscv64` in CI, confirming `STAGE0_TAMPER_REJECT_OK` before `STAGE0_VERIFIED_BOOT`.
 
 ### 5. Automated Cross-Repo Parity & Zero-PII Hygiene
-- **Checked against live data:** [`scripts/audit_profile.py`](scripts/audit_profile.py) runs in CI on every pull request, on every push to `main`, and weekly. It compares the figures listed in its `CLAIMS` table with data generated from the source repositories, wherever this page or the [README](README.md) states them, and fails if one differs. They cover `PhysProof` module, declaration, headline, axiom, refutation and citation counts; proof closures (`127` closures on `physproof.thisness.us/proofs.json`); Remote MCP tools and resources; hardware and Forge mutant counts; Forge tests; plugin and MCP tool counts; and `NullG` policy-core, crate and spec-pin counts.
+- **Checked against live data:** [`scripts/audit_profile.py`](scripts/audit_profile.py) runs in CI on every pull request, on every push to `main`, and weekly. It compares the figures listed in its `CLAIMS` table with data generated from the source repositories, wherever this page or the [README](README.md) states them, and fails if one differs. They cover `PhysProof` module, declaration, headline, axiom, refutation and citation counts; proof closures (`127` closures on `physproof.thisness.us/proofs.json`); Remote MCP tools and resources; hardware and Forge mutant counts; Forge tests; and plugin and MCP tool counts.
 - **Also checked:** every active public repository is linked from the README, no archived repository is linked, the graphics have their expected pixel dimensions, and the repository's text files contain no email addresses, local paths or private IP addresses.
-- **Not checked here:** figures with no reliable live source. These include the `NullG` declaration, theorem, checker and escape-probe results, the SKY130A cell count, `yosys equiv` results, the bare-metal crate count, the empirical prediction count, timings, and any text drawn inside the graphics. For those, rely on the linked repository, not on this audit.
+- **Not checked here:** figures with no reliable live source. These include all `NullG` results, the SKY130A cell count, `yosys equiv` results, the bare-metal crate count, the empirical prediction count, timings, and any text drawn inside the graphics. For those, rely on the linked repository, not on this audit.
 
 ---
 
@@ -96,8 +96,8 @@ Hiring managers and technical reviewers do not need to take any of the above on 
    # Prove zero-copy bare-metal PCBM state machine UNSAT + kill 5/5 adversarial mutants
    git clone https://github.com/mischa-thisness/physproof-system.git && python physproof-system/metal/scripts/verify_pcbm_demo.py --self-test
 
-   # Kill 84/84 single-guard weakening mutants across 21 off-kernel Forge modules
-   git clone https://github.com/mischa-thisness/physproof-forge.git && python -m guards.guard_mutation --repo physproof-forge
+   # Kill every single-guard weakening mutant across the off-kernel Forge modules (takes a couple of minutes)
+   git clone https://github.com/mischa-thisness/physproof-forge.git && cd physproof-forge && python -m guards.guard_mutation --repo .
    ```
 3. **Query Directly From Your Own AI Agent (read-only Remote MCP, zero auth):**
    Point Claude Code, Google Antigravity, Cursor, or any Streamable HTTP MCP client at **`https://mcp.physproof.thisness.us/`** (`23` tools + `20` resources) to inspect live dossiers, axioms, predictions, and source files directly.

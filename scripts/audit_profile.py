@@ -59,9 +59,7 @@ JSON_SOURCES: dict[str, str] = {
     "tags": f"{OBSERVATORY}/tags.json",
     "forge": f"{OBSERVATORY}/forge-status.json",
     "plugins": f"https://{GITHUB_USER}.github.io/antigravity-plugins/catalog.json",
-    "nullg_crates": f"https://api.github.com/repos/{GITHUB_USER}/nullg/contents/crates",
 }
-NULLG_SPEC_PINS_URL = f"https://raw.githubusercontent.com/{GITHUB_USER}/nullg/main/spec-pins.sha256"
 
 _TRUST = "meta.trust_contracts.repos"
 
@@ -180,10 +178,6 @@ CLAIMS: tuple[Claim, ...] = (
     Claim("Plugin subagents", ("plugins.totals.agents",), (rf"{N} persistent subagents",)),
     Claim("Plugin MCP Apps", ("plugins.totals.apps",), (rf"{N} 1-word (?:SEP-1865 MCP )?Apps", rf"· {N} Apps\b")),
     Claim("Plugin hook groups", ("plugins.totals.hooks",), (rf"{N} safety hook groups",)),
-    # nullg
-    Claim("NullG policy cores", ("nullg.policy_cores",), (rf"{N} Charon \+ Aeneas", rf"{N} Lean Cores")),
-    Claim("NullG crates", ("nullg.crates",), (rf"{N}-[Cc]rate [Zz]ero-[Ss]hell",)),
-    Claim("NullG SHA-256 spec pins", ("nullg.spec_pins",), (rf"{N}/{N} FIPS 180-4 SHA-256 spec pins",)),
 )
 
 
@@ -309,18 +303,6 @@ def fetch_sources(token: str | None) -> tuple[dict[str, object], list[str]]:
         except (OSError, ValueError) as exc:
             errors.append(f"[SOURCE] Could not read {url}: {exc}")
 
-    nullg: dict[str, object] = {}
-    crates = sources.pop("nullg_crates", None)
-    if isinstance(crates, list):
-        names = [c["name"] for c in crates if c.get("type") == "dir"]
-        nullg["crates"] = len(names)
-        nullg["policy_cores"] = sum(n.endswith("-policy-core") for n in names)
-    try:
-        lines = fetch_text(NULLG_SPEC_PINS_URL).splitlines()
-        nullg["spec_pins"] = sum(bool(line.strip()) and not line.startswith("#") for line in lines)
-    except (OSError, ValueError) as exc:
-        errors.append(f"[SOURCE] Could not read {NULLG_SPEC_PINS_URL}: {exc}")
-    sources["nullg"] = nullg
     return sources, errors
 
 

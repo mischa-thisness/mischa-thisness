@@ -94,8 +94,8 @@ Hiring managers and technical reviewers do not need to take any of the above on 
    # Prove zero-copy bare-metal PCBM state machine UNSAT + kill 5/5 adversarial mutants
    git clone https://github.com/mischa-thisness/physproof-system.git && python physproof-system/metal/scripts/verify_pcbm_demo.py --self-test
 
-   # Kill 84/84 single-guard weakening mutants across 21 off-kernel Forge modules
-   git clone https://github.com/mischa-thisness/physproof-forge.git && python -m guards.guard_mutation --repo physproof-forge
+   # Kill every single-guard weakening mutant across the off-kernel Forge modules (takes a couple of minutes)
+   git clone https://github.com/mischa-thisness/physproof-forge.git && cd physproof-forge && python -m guards.guard_mutation --repo .
    ```
 3. **Query Directly From Your Own AI Agent (read-only Remote MCP, zero auth):**
    Point Claude Code, Google Antigravity, Cursor, or any Streamable HTTP MCP client at **`https://mcp.physproof.thisness.us/`** (`23` tools + `20` resources) to inspect live dossiers, axioms, predictions, and source files directly.

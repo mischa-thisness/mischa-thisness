@@ -5,6 +5,11 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.2] - 2026-12-23
+
+### Fixed
+- **Forge Reproducer Command (`README.md`, `M-GEMINI.md`):** Added the missing `cd physproof-forge`; without it `python -m guards.guard_mutation` fails with `ModuleNotFoundError: No module named 'guards'`. Dropped the fixed mutant count and the unit-test claim from the command's comment, since the live suite has grown and this command runs only the mutation gate.
+
 ## [1.9.1] - 2026-12-23
 
 ### Changed

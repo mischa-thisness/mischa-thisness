@@ -1,6 +1,6 @@
 # M-Gemini — Zero-Trust AI Systems Engineering
 
-> **How one engineer ([Mischa](https://github.com/mischa-thisness)) and Gemini (via Google Antigravity) design, formalize, and ship end-to-end verified systems — from mathematical physics and custom SKY130A / bare-metal silicon to Apple Silicon Linux and native desktop MCP tools — while keeping AI strictly outside every Trusted Computing Base (TCB).**
+> **How one engineer ([Mischa](https://github.com/mischa-thisness)) and Gemini (via Google Antigravity) design, formalize, and ship end-to-end verified systems — from mathematical physics and custom SKY130A / bare-metal silicon to native MCP tools — while keeping AI strictly outside every Trusted Computing Base (TCB).**
 
 ---
 
@@ -27,8 +27,8 @@ Most public discussion of AI-assisted engineering collapses into two extremes: *
                                    v
     +==============================================================+
     |   DETERMINISTIC VERIFICATION FIREWALL (ZERO AI IN TCB)       |
-    |   1. Lean v4.37 / v4.36 + Independent nanoda_lib 0.4.33 Wasm |
-    |   2. Multi-Kernel bwrap ExecSeal (leanchecker + con-ron/leche)|
+    |   1. Lean v4.37 + Independent nanoda_lib 0.4.33 Wasm         |
+    |   2. Zero Escape Hatches + Tracked Axiom & Scope Ledger      |
     |   3. 120+ Adversarial Mutant & Negative-Control CI Gates     |
     |   4. Yosys Formal LEC + SKY130A DRC/LVS + QEMU RV64GC Boot   |
     |   5. Live Cross-Repo Parity, SPDX & Zero-PII Hygiene CI      |
@@ -47,7 +47,7 @@ Most public discussion of AI-assisted engineering collapses into two extremes: *
 | **System Architecture & TCB** | Defines mission, threat models, strict diamond / compilation-firewall boundaries, and what remains zero-Mathlib, pure `CIC_0`, or `#![forbid(unsafe_code)]`. | Drafts detailed specifications, translates boundaries into package/CI enforcement, and surfaces cross-layer coupling risks. |
 | **Governance & Scope Discipline** | Calls Executive Council checkpoints, resolves trade-offs, consolidates overlapping efforts (e.g., `CNL-20261220-BC75`), and rejects unsafe shortcuts (e.g., `7/7` rejection of `NoCompiler`). | Runs structured multi-seat adversarial reviews, gathers primary-source evidence, and logs reproducible decision records. |
 | **Implementation & Proofs** | Sets invariants, reviews diffs, enforces epistemic grading honesty (`whole` vs. `clauses` vs. `toy_model`), and steers proof/optimization strategy. | Composes Lean 4 modules, `#![no_std]` Rust crates, Verilog RTL, native macOS/Win11/Linux/Android apps, and off-kernel CROWN/CEGIS synthesizers. |
-| **Real-Hardware Qualification** | Runs destructive & physical bring-up tests on Apple Silicon (`M3 Pro` `j516s` LUKS2 + `btrfs-overlayfs` rollback, sleep cycles, 120Hz Wayland), Windows 11, macOS, and Android 17. | Builds reproducible test harnesses, chaos-soak suites, and automated CI regression gates. |
+| **Real-Hardware Qualification** | Runs destructive & physical bring-up tests on Apple Silicon, Windows 11, macOS, and Android 17. | Builds reproducible test harnesses, chaos-soak suites, and automated CI regression gates. |
 | **Communication & Transparency** | Owns plain-English clarity, upfront `M-Gemini` authorship disclosure, and zero-PII public hygiene. | Maintains synchronized documentation, 2× OLED diagrams, machine-readable `llms.txt` / Remote MCP manifests, and live drift checks. |
 
 ---
@@ -58,7 +58,6 @@ Rather than asking a reviewer to trust prose claims about quality, every flagshi
 
 ### 1. Independent Proof-Kernel Replay (No Single-Prover Trust)
 - **Browser-Native Rust Verification ([`physproof-live`](https://github.com/mischa-thisness/physproof-live)):** **`127` exported `lean4export v3.1.0` proof closures** (`84` from [`PhysProof`](https://github.com/mischa-thisness/PhysProof) + `43` from [`physproof-system`](https://github.com/mischa-thisness/physproof-system)) are independently re-typechecked client-side inside the visitor's browser by unmodified Rust **`nanoda_lib v0.4.33` Wasm** in `<250 ms` with zero server trust.
-- **Multi-Kernel Sandboxed ExecSeal ([`nullg`](https://github.com/mischa-thisness/nullg)):** All **`5` Charon + Aeneas → Lean 4 policy cores** (`1,850` declarations, `664` theorems, `0 sorryAx`) are replayed inside read-only Linux `bwrap` sandboxes across **3 independent checkers** (`leanchecker-paranoid` `11/11`, `con-ron --verified` `6/6`, and `con-leche --verified` `6/6` over `22,304` exported declarations).
 
 ### 2. Adversarial Mutation Kill Gates (Anti-Goodhart Defense)
 A classic AI failure mode is writing tests or proof guards that look thorough while quietly allowing degenerate inputs. Every flagship repo pairs its verification suite with **deliberately sabotaged adversarial mutants** — and CI fails if even one mutant survives:
@@ -67,7 +66,6 @@ A classic AI failure mode is writing tests or proof guards that look thorough wh
 | :--- | :--- | :---: |
 | [**`physproof-forge`**](https://github.com/mischa-thisness/physproof-forge) | `guards/guard_mutation.py` — single-guard weakenings across `48` guard & campaign modules + `spec_amendment_critic.py` + SPDX license firewall | **`227/227` killed** (`595` stdlib unit tests) |
 | [**`physproof-system`**](https://github.com/mischa-thisness/physproof-system) | RTL & SKY130 CMOS fault mutants (`11` RTL + `6` CMOS), `PR-0b` RV64 Stage-0 VCG negative controls (`6`), symbolic PCBM mutants (`5`), and pure-`CIC_0` `Lrat0` mutants (`4`, constructively blocking `arXiv:2611.28704` dummy-CNF LRAT forgeries) | **`17/17` HW · `6/6` VCG · `5/5` PCBM · `4/4` LRAT killed** |
-| [**`nullg`**](https://github.com/mischa-thisness/nullg) | `test_verification_guards.py` guard-mutation controls + live `j516s` Gate 0B Landlock ABI v11 & `bwrap` agent-subshell escape probes | **`13/13` guard mutants killed · `7/7` escape probes blocked (`0` escapes)** |
 
 ### 3. Zero Escape Hatches & Radical Epistemic Honesty
 - **Hard-Blocked Escape Hatches:** CI enforces **`0` `sorry`**, **`0` `admit`**, **`0` `native_decide`**, **`0` `bv_decide`**, **`0` `Lean.ofReduceBool`**, **`0` `implemented_by`/`extern`**, and **`0` unauthorized kernel-environment primitives** across verified targets.
@@ -79,8 +77,8 @@ A classic AI failure mode is writing tests or proof guards that look thorough wh
 
 ### 5. Automated Cross-Repo Parity & Zero-PII Hygiene
 - **Checked against live data:** [`scripts/audit_profile.py`](scripts/audit_profile.py) runs in CI on every pull request, on every push to `main`, and weekly. It compares the figures listed in its `CLAIMS` table with data generated from the source repositories, wherever this page or the [README](README.md) states them, and fails if one differs. They cover `PhysProof` module, declaration, headline, axiom, refutation and citation counts; proof closures (`127` closures on `physproof.thisness.us/proofs.json`); Remote MCP tools and resources; hardware and Forge mutant counts; Forge tests; and plugin and MCP tool counts.
-- **Also checked:** every active public repository is linked from the README, no archived repository is linked, the graphics have their expected pixel dimensions, and the repository's text files contain no email addresses, local paths or private IP addresses.
-- **Not checked here:** figures with no reliable live source. These include all `NullG` results, the SKY130A cell count, `yosys equiv` results, the bare-metal crate count, the empirical prediction count, timings, and any text drawn inside the graphics. For those, rely on the linked repository, not on this audit.
+- **Also checked:** every active public repository is linked from the README, every linked repository is public, no archived repository is linked, the graphics have their expected pixel dimensions, and the repository's text files contain no email addresses, local paths or private IP addresses.
+- **Not checked here:** figures with no reliable live source. These include the SKY130A cell count, `yosys equiv` results, the bare-metal crate count, the empirical prediction count, timings, and any text drawn inside the graphics. For those, rely on the linked repository, not on this audit.
 
 ---
 

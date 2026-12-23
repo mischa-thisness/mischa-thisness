@@ -5,6 +5,11 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.3] - 2026-12-23
+
+### Changed
+- **Names of Non-Public Projects (`CHANGELOG.md`):** Older entries now describe these projects without naming them.
+
 ## [1.10.2] - 2026-12-23
 
 ### Fixed
@@ -60,7 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **Portfolio-Wide Live Metric & Asset Sync (`README.md`, `scripts/render_assets.py`, `docs/assets/`):**
   - Synced live telemetry badges, tables, and graphics to `PhysProof` (`10,873` modules, `102` headlines, `262` predictions, `Lean v4.37.0`), `physproof-system` (`50` `.lean` files, `12` bare-metal crates, `41/41` Wasm closures incl. `Lrat0`/`Stage0LratValidation`), `physproof-forge` (`231/231` stdlib tests across `28` files, `84/84` guard-mutation kills across `21` modules, `18` campaign modules), `physproof-live` (`v0.18.89`, `112` live `nanoda_lib 0.4.33` closures synced on `physproof.thisness.us/proofs.json`, `1,720`-record `tips.wasm`), and `antigravity-plugins` (`13` plugins, `15` MCP servers, `270` tools, `8` 1-word MCP Apps: `Cortex`, `Research`, `Council`, `Life`, `Command`, `Homelab`, `Bitflux`, `Bridge`).
-  - Fixed Project `#6` link title to `03 · WARP, Pixel, Mesh & Plugins — Grand Roadmap`.
+  - Fixed Project `#6` link title to match its renamed roadmap.
 
 ## [1.7.1] - 2026-12-19
 
@@ -70,23 +75,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.7.0] - 2026-12-19
 
 ### Changed
-- **Consolidated `Verified Metal` into `PhysProof` (`README.md`, `AGENTS.md`, `scripts/audit_profile.py` — `CNL-20261220-BC75`):** Reorganized the profile from three principal programs to two (`PhysProof` — Dual-Substrate Formal Physics, Custom Open Silicon + Bare-Metal `physproof-system/metal/`, Forge & Observatory — and `NullG`), removed archived `verified-metal`, `metal.thisness.us`, and retired Project `#5` links, updated live `physproof-live` (`v0.18.87`, `13` Wasm cores, `112` browser proofs), and added `"verified-metal"` to `LEGACY_RENAMED_REPOS` in `scripts/audit_profile.py`.
+- **Consolidated `Verified Metal` into `PhysProof` (`README.md`, `AGENTS.md`, `scripts/audit_profile.py` — `CNL-20261220-BC75`):** Reorganized the profile from three principal programs to two (`PhysProof` — Dual-Substrate Formal Physics, Custom Open Silicon + Bare-Metal `physproof-system/metal/`, Forge & Observatory — and a Linux distribution), removed archived `verified-metal`, `metal.thisness.us`, and retired Project `#5` links, updated live `physproof-live` (`v0.18.87`, `13` Wasm cores, `112` browser proofs), and added `"verified-metal"` to `LEGACY_RENAMED_REPOS` in `scripts/audit_profile.py`.
 
 ## [1.6.0] - 2026-12-16
 
 ### Added
-- **04 · WARP, Pixel, Mesh & Plugins Grand Roadmap & Live GitHub Pages Portals (`README.md`, `docs/assets/ecosystem-map.png`):** Linked public Project `#6` ([`04 · WARP, Pixel, Mesh & Plugins`](https://github.com/users/mischa-thisness/projects/6)), the live static OLED 9-Pillar [`PhysProof` Roadmap Blueprint](https://mischa-thisness.github.io/PhysProof/), and the live 13-Plugin / 270-Tool [`antigravity-plugins` Schema Atlas](https://mischa-thisness.github.io/antigravity-plugins/).
+- **Desktop & Plugins Grand Roadmap & Live GitHub Pages Portals (`README.md`, `docs/assets/ecosystem-map.png`):** Linked public Project `#6`, the live static OLED 9-Pillar [`PhysProof` Roadmap Blueprint](https://mischa-thisness.github.io/PhysProof/), and the live 13-Plugin / 270-Tool [`antigravity-plugins` Schema Atlas](https://mischa-thisness.github.io/antigravity-plugins/).
 
 ### Changed
-- **WARP v1.0.0, Pixel v2.0.0, DeskPresence v1.5.0 & 1-Word MCP Apps (`README.md`, `scripts/render_assets.py`, `scripts/audit_profile.py`):**
-  - Renamed `warpkm` -> [`warp`](https://github.com/mischa-thisness/warp) (`v1.0.0`: unified 4-pillar `Inputs · Displays · Sound · Room` plane across Windows 11, macOS, Omarchy/NullG Linux, headless servers & Android, `20`-tool MCP) and added `"warpkm"` to `LEGACY_RENAMED_REPOS` in `scripts/audit_profile.py`.
-  - Updated [`pixel`](https://github.com/mischa-thisness/pixel) to `v2.0.0` (canonical Android-to-Mesh home: `Homelab :1822`, `Warp` Android, `BeamPixel`, pure 2-tab `Pixel | Alerts`, `18`-tool MCP) and [`desk-presence`](https://github.com/mischa-thisness/desk-presence) to `v1.5.0` (Android beacon consolidated in `pixel`).
+- **Desktop Utility Releases & 1-Word MCP Apps (`README.md`, `scripts/render_assets.py`, `scripts/audit_profile.py`):**
+  - Renamed one desktop utility at its `v1.0.0` release (unified 4-pillar `Inputs · Displays · Sound · Room` plane across Windows 11, macOS, Linux, headless servers & Android, `20`-tool MCP) and added its old name to `LEGACY_RENAMED_REPOS` in `scripts/audit_profile.py`.
+  - Updated two more desktop utilities to `v2.0.0` (canonical Android-to-Mesh home, pure 2-tab app, `18`-tool MCP) and `v1.5.0` (Android beacon consolidated).
   - Synced [`antigravity-plugins`](https://github.com/mischa-thisness/antigravity-plugins) to `v2.6.0` (`13` plugins, `16` MCP servers, `270` tools, `8` 1-word SEP-1865 MCP Apps: `Cortex`, `Research`, `Council`, `Life`, `Command`, `Messages`, `Homelab`, `Bitflux`; `pixel-bridge v2.0.0`; retired `beeper-bridge`).
 
 ## [1.5.0] - 2026-12-16
 
 ### Added
-- **Active Public Forks Parity (`README.md`):** Added the 3 newly active public forks — [`aeneas`](https://github.com/mischa-thisness/aeneas) (`Lean v4.37.0` `ConstMap` compatibility fork for `physproof-system/os-aeneas`), [`nullg-noether`](https://github.com/mischa-thisness/nullg-noether), and [`nullg-lean-ir-tool`](https://github.com/mischa-thisness/nullg-lean-ir-tool) — bringing active public forks coverage to `12/12`.
+- **Active Public Forks Parity (`README.md`):** Added the 3 newly active public forks — [`aeneas`](https://github.com/mischa-thisness/aeneas) (`Lean v4.37.0` `ConstMap` compatibility fork for `physproof-system/os-aeneas`) and two Lean 4 tooling mirrors — bringing active public forks coverage to `12/12`.
 
 ### Changed
 - **Full Portfolio Live Metrics & Toolchain Sync (`README.md`, `scripts/render_assets.py`, `docs/assets/ecosystem-map.png`):**
@@ -94,7 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `physproof-system` (`Lean v4.37.0`): synced to `325` CI-gated + `150` `SOC-014` pure-`CIC_0` `Cmos0` theorems (`1,579` core theorems), `17/17` killed hardware mutants (`11` RTL + `6` CMOS), `18` chain edges (`SOC-001`–`SOC-014`), and `39/39` 1T Wasm closures.
   - `physproof-forge`: synced to `150/150` stdlib unit tests, `69/69` guard-mutation CI kills across `16` modules, `--tier zero_axiom` NDJSON pins, SPDX clean-room firewall, and Waves 0–3 empirical campaigns (`C1`–`C5`).
   - `physproof-live` (`v0.18.61`): synced to `96` live `nanoda_lib 0.4.33` closures (`57` PhysProof + `39` system), `16`-tool Remote/WebMCP + `11` resources, `9`-panel `#lab` (incl. `#lab/silicon`), `119`-term Glossary, `972`-record `tips.wasm`, and Wheeler Turnstile Gaze (`U + ⊢`) brand mark.
-  - `verified-metal` (`v0.3.0`), `nullg` (`99/99` workspace tests + `nullg-chaos-soak` `#6`), `antigravity-plugins` (`v2.5.0`: `14` plugins, `16` MCP servers, `286` tools, `Homelab v2.7`, `Cortex v2.6`, `Bitflux v2.0`, `Command Deck v2.3`), `pixel` (`v1.6.0`), and `warpkm` (`v0.6.1`).
+  - `verified-metal` (`v0.3.0`), the Linux distribution (`99/99` workspace tests + chaos-soak suite `#6`), `antigravity-plugins` (`v2.5.0`: `14` plugins, `16` MCP servers, `286` tools, `Homelab v2.7`, `Cortex v2.6`, `Bitflux v2.0`, `Command Deck v2.3`), and two desktop utilities (`v1.6.0` and `v0.6.1`).
 
 ### Removed
 - **Archived Repository Purged (`README.md`, `scripts/render_assets.py`, `docs/assets/ecosystem-map.png`):** Removed all references to archived `lean-quantum-info` (archived `2026-12-15`, rolled into `PhysProof`) per Active-Only Policy (`AGENTS.md` Hard Rule #2).
@@ -102,46 +107,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.4.0] - 2026-12-09
 
 ### Added
-- **Three-Program Architectural Comparison Matrix (`README.md`):** Added a top-level matrix contrasting target hardware regime, runtime TCB, proof/synthesis engine, and live artifacts across [`verified-metal`](https://github.com/mischa-thisness/verified-metal), the [`PhysProof`](https://github.com/mischa-thisness/PhysProof) stack, and [`nullg`](https://github.com/mischa-thisness/nullg), plus an inline section jump bar.
-- **Shared Epistemic Standard & 30-Second Live Verification Strip (`README.md`):** Spotlighted the cross-program zero-AI-in-TCB invariant, mandatory CI mutant & confinement kill gates (`5/5` `QF_ABV`, `11/11` RTL, `21/21` Forge guard, `13/13` NullG guard + `7/7` Landlock), direct `<250 ms` browser verification deep-links (`#verify`, `#os`, `#soc`, `#control`, `#lab`, `#engine`), and an expandable Remote MCP (`mcp.physproof.thisness.us`) + zero-dependency CLI reproducer drawer.
-- **03 · Verified Metal — Grand Roadmap (`README.md`):** Created and linked the public GitHub Project v2 [**03 · Verified Metal — Grand Roadmap**](https://github.com/users/mischa-thisness/projects/5) (`Grand Timeline`, `Execution Board`, `By Pipeline Stage`, Phases `0`–`4` & Council Gate `G1`) and updated the 6 GitHub profile Pinned Repositories exclusively to the principal flagships (`PhysProof`, `physproof-system`, `physproof-live`, `nullg`, `physproof-forge`, `verified-metal`).
+- **Three-Program Architectural Comparison Matrix (`README.md`):** Added a top-level matrix contrasting target hardware regime, runtime TCB, proof/synthesis engine, and live artifacts across [`verified-metal`](https://github.com/mischa-thisness/verified-metal), the [`PhysProof`](https://github.com/mischa-thisness/PhysProof) stack, and the Linux distribution, plus an inline section jump bar.
+- **Shared Epistemic Standard & 30-Second Live Verification Strip (`README.md`):** Spotlighted the cross-program zero-AI-in-TCB invariant, mandatory CI mutant & confinement kill gates (`5/5` `QF_ABV`, `11/11` RTL, `21/21` Forge guard, `13/13` Linux guard + `7/7` Landlock), direct `<250 ms` browser verification deep-links (`#verify`, `#os`, `#soc`, `#control`, `#lab`, `#engine`), and an expandable Remote MCP (`mcp.physproof.thisness.us`) + zero-dependency CLI reproducer drawer.
+- **03 · Verified Metal — Grand Roadmap (`README.md`):** Created and linked the public GitHub Project v2 [**03 · Verified Metal — Grand Roadmap**](https://github.com/users/mischa-thisness/projects/5) (`Grand Timeline`, `Execution Board`, `By Pipeline Stage`, Phases `0`–`4` & Council Gate `G1`) and updated the 6 GitHub profile Pinned Repositories exclusively to the principal flagships (`PhysProof`, `physproof-system`, `physproof-live`, `physproof-forge`, `verified-metal`, and the Linux distribution).
 - **Automated Zero-PII & Live Drift CI Gate (`scripts/audit_profile.py`, `scripts/render_assets.py`, `.github/workflows/ci.yml`, `docs/assets/crystal-*.png`):** Committed the idempotent 2x OLED-Neon asset generator (`scripts/render_assets.py` + source crystal layers) alongside a zero-dependency profile auditor and weekly/on-push GitHub Actions workflow verifying zero PII, 100% active public repo coverage, zero archived repo mentions, PNG Retina dimensions, and live `physproof.thisness.us` corpus parity.
 
 ### Changed
-- **Editorial Scannability & Above-the-Fold Rebalancing (`README.md`):** Replaced single-row mega-tables in `Verified Metal` and `NullG` with scannable 4-bullet stage/subsystem breakdowns, formatted `PhysProof`'s 5-row table into clean 2-line architecture + metric cells, merged loopback MCP ports directly into a unified collapsible `<details>` desktop/port table, and folded active upstream forks into a collapsible `<details>` drawer.
+- **Editorial Scannability & Above-the-Fold Rebalancing (`README.md`):** Replaced single-row mega-tables in `Verified Metal` and the Linux distribution with scannable 4-bullet stage/subsystem breakdowns, formatted `PhysProof`'s 5-row table into clean 2-line architecture + metric cells, merged loopback MCP ports directly into a unified collapsible `<details>` desktop/port table, and folded active upstream forks into a collapsible `<details>` drawer.
 
 ## [1.3.0] - 2026-12-09
 
 ### Added
 - **Principal Program I — Verified Metal (`README.md`, `docs/assets/`, `AGENTS.md`):** Added [`verified-metal`](https://github.com/mischa-thisness/verified-metal) (`v0.1.0`) as a principal flagship pillar (`ICC` capability envelopes, Stage-2/`EPT` `Trace2FSM` + active `L*` `.hcd` peripheral contracts, Total Bounded `VM-IR` + multi-ISA CEGIS + `QF_ABV` `Bitwuzla`/`Z3` symbolic refutation with `5/5` killed mutants, and `< 2,500`-LoC `Stage-0` `< 5 ms` `16–256 KB` `.pcbm` admission across `x86_64`, Apple Silicon/Snapdragon `ARM64`, `RV64GC`, and 100G/400G NICs), plus the [**00 · Verified Metal**](https://github.com/stars/mischa-thisness/lists/00-verified-metal) GitHub List.
-- **Active Public Forks Refresh (`README.md`):** Added [`nullg-anneal`](https://github.com/mischa-thisness/nullg-anneal), [`nullg-gpui`](https://github.com/mischa-thisness/nullg-gpui), [`nullg-slean`](https://github.com/mischa-thisness/nullg-slean), [`nullg-jaz`](https://github.com/mischa-thisness/nullg-jaz), and [`nullg-NanoKVM-Pro`](https://github.com/mischa-thisness/nullg-NanoKVM-Pro) alongside `nullg-nanoda_lib`.
-- **NullG Grand Roadmap (`README.md`):** Linked [**02 · NullG — Grand Roadmap**](https://github.com/users/mischa-thisness/projects/4) and the [**02 · NullG**](https://github.com/stars/mischa-thisness/lists/02-nullg) GitHub List.
+- **Active Public Forks Refresh (`README.md`):** Added five more public forks alongside the existing `nanoda_lib` fork.
+- **Linux Distribution Grand Roadmap (`README.md`):** Linked its Grand Roadmap and GitHub List.
 - **Off-Kernel Forge & Unified PhysProof Grand Roadmap (`README.md`):** Added [`physproof-forge`](https://github.com/mischa-thisness/physproof-forge) (Layer 6.5), linked [**01 · PhysProof — Grand Roadmap**](https://github.com/users/mischa-thisness/projects/3), and linked curated [**GitHub Lists**](https://github.com/mischa-thisness?tab=stars).
 
 ### Changed
-- **Three-Pillar Principal Profile Descriptor & Visual Suite (`README.md`, `docs/assets/`, GitHub About):** Rewrote the profile lead descriptor, GitHub repository `About` description, and 2x-supersampled `#000000` OLED-Neon visual suite (`hero-banner.png`, `social-preview.png`, `ecosystem-map.png`) around the three principal engineering programs: **`Verified Metal`**, **`PhysProof`**, and **`NullG`**.
+- **Three-Pillar Principal Profile Descriptor & Visual Suite (`README.md`, `docs/assets/`, GitHub About):** Rewrote the profile lead descriptor, GitHub repository `About` description, and 2x-supersampled `#000000` OLED-Neon visual suite (`hero-banner.png`, `social-preview.png`, `ecosystem-map.png`) around the three principal engineering programs: **`Verified Metal`**, **`PhysProof`**, and a Linux distribution.
 - **Full Live Ecosystem Metrics Audit (`README.md`, `docs/assets/ecosystem-map.png`):**
   - `PhysProof`: synced to **`1,667` project + `94` vendored = `1,761` modules**, `63,722` linted declarations, `38` graded headlines, `99` `PP-XXXX` tags, **`8` root linters**, `262` empirical predictions & `95` formal refutations (`346` locked citations), Wave 2 Class A `TheoryCerts` (`Mvw2Pilot`, `UvZPrimeLeptoquark`), and `piso-audit` (`PP-0161`).
   - `physproof-system`: synced `v0.7.0` (`322` CI axiom-gated theorems, live `rustc 1.100.0` RV64GC TV `12/12`, `pp_ct_mul_ctrl` 4-cycle CT multiplier, `18` chain edges, `11/11` HW mutants, `9/9` `yosys equiv`, `33/33` 1T Wasm-gated closures with `0` legacy pins, `5,692`-cell SKY130A `0` DRC / `0` LVS).
   - `physproof-forge`: synced Wave 1A α-CROWN (`-36.4%` width) & rational SDP-CROWN synthesizers, kernel-level `lean4export 3.1.0` NDJSON cone pinning (`ndjson_pin.py`), **`21/21` guard-mutation CI gate**, `74/74` stdlib unit tests, and Wave 2 Real UV/BSM sweep (`G0`–`G2-Phase2` readiness cleared).
   - `physproof-live`: synced **`v0.17.6`**, **`10` `#![no_std]` / Rust → Wasm cores** (`9` repo crates + synced `soc.wasm`), **`56` client-side `nanoda_lib v0.4.33` closures**, paired Module Dossier + Beautified Lean 4 & Markdown Viewers, `ui.wasm` telemetry histograms, split-`PPLE v1` `#engine` Wave 2 observatory, and Remote MCP (`9` tools + `7` resources).
-  - `nullg`: promoted to dedicated Principal Program III section and synced Step 4.11 + `NC-2` ExecSeal metrics (**`5` Charon + Aeneas → `Lean v4.36.0` verified policy cores**, **`1,850` declarations**, **`664` theorems**, `leanchecker-paranoid` `11/11` + `con-ron`/`con-leche` `6/6` replay, `0 sorryAx`, `13/13` guard-mutation kills, `49/49` `nullg-verify` self-tests, `36/36` SHA-256 pins, and **`11`-crate** zero-shell stable-Rust runtime plane including `nullg-bar` & pure-Rust D-Bus `sleep-guard`).
+  - Linux distribution: promoted to dedicated Principal Program III section and synced Step 4.11 + `NC-2` ExecSeal metrics (**`5` Charon + Aeneas → `Lean v4.36.0` verified policy cores**, **`1,850` declarations**, **`664` theorems**, `leanchecker-paranoid` `11/11` + `con-ron`/`con-leche` `6/6` replay, `0 sorryAx`, `13/13` guard-mutation kills, `49/49` static-gatekeeper self-tests, `36/36` SHA-256 pins, and **`11`-crate** zero-shell stable-Rust runtime plane including the top bar & pure-Rust D-Bus `sleep-guard`).
 
 ### Removed
-- Removed all residual mentions of archived [`nullg-NoCompiler`](https://github.com/mischa-thisness/nullg-NoCompiler) from `README.md` (and removed it from the active `02 · NullG` GitHub List) per Executive Council [`CNL-20261209-F1FD`](https://github.com/mischa-thisness/physproof-system/blob/main/docs/council/CNL-20261209-F1FD_nocompiler_rejection_epistemic_gates.md) (`physproof-system`) and [`CNL-20261209-893E`](https://github.com/mischa-thisness/nullg/blob/main/docs/council/CNL-20261209-893E_reject_nocompiler_integration.md) (`nullg`).
-- Removed links to the 6 retired unpatched `nullg-*` upstream mirror forks (`nullg-charon`, `nullg-aeneas`, `nullg-lean4`, `nullg-rust`, `nullg-smithay`, `nullg-vane`), replaced by immutable upstream SHA pins in `nullg/sources.lock.json`.
+- Removed all residual mentions of an archived compiler fork from `README.md` (and removed it from the active GitHub List) per Executive Council [`CNL-20261209-F1FD`](https://github.com/mischa-thisness/physproof-system/blob/main/docs/council/CNL-20261209-F1FD_nocompiler_rejection_epistemic_gates.md) (`physproof-system`) and a matching decision in the Linux distribution.
+- Removed links to the 6 retired unpatched upstream mirror forks, replaced by immutable upstream SHA pins.
 
 ## [1.2.0] - 2026-12-07
 
 ### Added
 - **Unified Verified Systems Stack ([`physproof-system`](https://github.com/mischa-thisness/physproof-system)):** Featured the consolidated zero-Mathlib `Lean v4.36.0` strict 4-package diamond (`isa/` `PhysProofISA` ← `{os/ PhysProofOS, silicon/ PhysProofSoC}` ← `integration/` + isolated `os-aeneas/`) with live metrics (`179` theorems, `0 sorry`, `16` compile-time `theoremToSiliconChain` edges, `9/9` killed HW mutants, `8/8` compositional `yosys equiv`, `5,692`-cell SKY130A `0` DRC/`0` LVS GDSII).
-- **Minimal Apple Silicon Linux Distribution ([`nullg-aurora`](https://github.com/mischa-thisness/nullg-aurora)):** Added the Council-Hardened v3.2 Boot-to-Antigravity `aarch64` Arch Linux ARM distribution on Aurora Silicon (`120Hz` `scale=2` pure Wayland, LUKS2 + `btrfs-overlayfs` rollback, Landlock/`bwrap` confinement, and `2` Charon/Aeneas → Lean 4 verified policy cores).
-- **Active Upstream Mirrors & Forks Section:** Added pinned verification/distro toolchain mirrors (`nullg-charon`, `nullg-aeneas`, `nullg-nanoda_lib`, `nullg-vane`, `nullg-smithay`, `nullg-lean4`, `nullg-rust`) and [`hex`](https://github.com/mischa-thisness/hex) alongside `pequalnp-proofs` and `spaceman`.
+- **Minimal Apple Silicon Linux Distribution:** Added the Council-Hardened v3.2 Boot-to-Antigravity `aarch64` Arch Linux ARM distribution on Aurora Silicon (`120Hz` `scale=2` pure Wayland, LUKS2 + `btrfs-overlayfs` rollback, Landlock/`bwrap` confinement, and `2` Charon/Aeneas → Lean 4 verified policy cores).
+- **Active Upstream Mirrors & Forks Section:** Added pinned verification/distro toolchain mirrors and [`hex`](https://github.com/mischa-thisness/hex) alongside `pequalnp-proofs` and a macOS tiling fork.
 - **Agent Workspace Context (`AGENTS.md`):** Added public-safe root `AGENTS.md` enforcing first-name-only / zero-PII hygiene and live-verified badge accuracy.
 
 ### Changed
-- **OLED × Google Neon Visual Suite Refresh (`docs/assets/`):** Re-rendered true `#000000` OLED Neon `hero-banner.png`, `social-preview.png`, and `ecosystem-map.png` to reflect the unified `physproof-system` diamond, `nullg-aurora`, `8` Rust Wasm cores, `26` client-side `nanoda_lib` closures, and updated `PhysProof` corpus metrics (`1,612 + 53` modules, `41,867` theorems).
-- **Live Metrics & Technical Precision Pass (`README.md`):** Updated `PhysProof` (`Lean v4.36.0`, `1,612 + 53` modules, `748.6k` LOC, `41,867` theorems, `96.71%` local purity, `PP-0027`/`PP-0028` bridges), `physproof-live` (`8` Rust Wasm cores, `<20 ms` cold boot, `26` `nanoda_lib` closures, `#os`/`#soc` cockpits), and all `9` active desktop utilities (`sonos-beam`, `warpkm`, `pixel`, `keysight`, `game-mode-extreme`, `desklux`, `desk-presence`, `spacewin`, `native-dark-selector`).
+- **OLED × Google Neon Visual Suite Refresh (`docs/assets/`):** Re-rendered true `#000000` OLED Neon `hero-banner.png`, `social-preview.png`, and `ecosystem-map.png` to reflect the unified `physproof-system` diamond, the Linux distribution, `8` Rust Wasm cores, `26` client-side `nanoda_lib` closures, and updated `PhysProof` corpus metrics (`1,612 + 53` modules, `41,867` theorems).
+- **Live Metrics & Technical Precision Pass (`README.md`):** Updated `PhysProof` (`Lean v4.36.0`, `1,612 + 53` modules, `748.6k` LOC, `41,867` theorems, `96.71%` local purity, `PP-0027`/`PP-0028` bridges), `physproof-live` (`8` Rust Wasm cores, `<20 ms` cold boot, `26` `nanoda_lib` closures, `#os`/`#soc` cockpits), and all `9` active desktop utilities.
 
 ### Removed
 - **Archived Repositories Purged (`README.md`, `docs/assets/`):** Removed all archived repositories (`lean-os`, `physproof-soc`, `physproof-site`, `PhysProof-early`, `bookcast`) from the profile README, telemetry badges, and architecture schematic.
@@ -149,11 +154,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.1.0] - 2026-12-05
 
 ### Added
-- **Flagship Theory → Verified OS → Silicon → Live Observatory Tour (`README.md`):** Added `physproof-live` (`physproof.thisness.us`), `physproof-soc`, and `lean-os`, plus public forks (`pequalnp-proofs`, `spaceman`).
+- **Flagship Theory → Verified OS → Silicon → Live Observatory Tour (`README.md`):** Added `physproof-live` (`physproof.thisness.us`), `physproof-soc`, and `lean-os`, plus public forks (`pequalnp-proofs` and a macOS tiling fork).
 - **Profile Visual Suite (`docs/assets/`):** Generated 2x Retina `docs/assets/hero-banner.png` (`1600x520`), `docs/assets/social-preview.png` (`1280x640`), and `docs/assets/ecosystem-map.png` (`1600px` architecture blueprint).
 
 ### Changed
-- **Up-to-Date Ecosystem Counts & Port Registry (`README.md`):** Reconciled every loopback port against each repository's live default (`keysight` `:18430`, `native-dark-selector` `:18435`, `antigravity-plugins` `:18437`, `lean-quantum-info` `:18438`, `media-hub` `:3100`/`:3101`/`:8446`, `sonos-beam` `:18420`/`UDP :18422`) and standardized asset paths under `docs/assets/`.
+- **Up-to-Date Ecosystem Counts & Port Registry (`README.md`):** Reconciled every loopback port against each repository's live default (including `antigravity-plugins` `:18437` and `lean-quantum-info` `:18438`) and standardized asset paths under `docs/assets/`.
 
 ## [1.0.0] - 2026-12-04
 

@@ -5,6 +5,12 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.3] - 2026-12-23
+
+### Changed
+- **Wider Live Audit (`scripts/audit_profile.py`, `.github/workflows/ci.yml`):** Replaced the three PhysProof count checks with a table of 42 figures, each compared with generated live data at every place `README.md` or `M-GEMINI.md` states it. Added `M-GEMINI.md` to the personal-information, archived-repository and figure checks. Added `--self-test`, which breaks each covered figure in turn and confirms that the audit fails.
+- **Accurate Audit Claim (`M-GEMINI.md`):** Firewall 5 now says which figures the audit checks and which it does not, instead of claiming that it checks every metric.
+
 ## [1.9.2] - 2026-12-23
 
 ### Fixed

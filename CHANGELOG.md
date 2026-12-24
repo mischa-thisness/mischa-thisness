@@ -5,6 +5,16 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.5] - 2026-12-24
+
+### Fixed
+- **Figures (`README.md`, `M-GEMINI.md`, `scripts/render_assets.py`, `docs/assets/`):** brought up to date with the PhysProof repositories, in the text and in the graphics. A count of CI-gated theorems without a live source is gone.
+- **Hardware Wording:** "verified silicon" and "verified RISC-V operating systems" now say that the proofs are about Lean models. The old section link still works.
+
+### Added
+- **Authorship:** the statement that the PhysProof repositories share, which also names Claude.
+- **Documentation Gate (`.github/workflows/docs.yml`, `docs/docs-gate.json`, `docs/CLAIMS.md`):** checks shared texts, strong words and links, and plants deliberate errors to test itself.
+
 ## [1.10.4] - 2026-12-23
 
 ### Removed

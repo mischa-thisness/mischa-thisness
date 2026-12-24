@@ -1,0 +1,31 @@
+{
+  "prose": [
+    "README.md",
+    "M-GEMINI.md",
+    "AGENTS.md"
+  ],
+  "facts": [],
+  "mutants": [
+    {
+      "name": "a model that becomes silicon",
+      "check": "claims",
+      "file": "README.md",
+      "find": "Chip Design, Bare-Metal, Forge",
+      "replace": "Verified Silicon, Bare-Metal, Forge"
+    },
+    {
+      "name": "a changed authorship statement",
+      "check": "shared",
+      "file": "M-GEMINI.md",
+      "find": "No human peer review is claimed",
+      "replace": "Experts have reviewed it"
+    },
+    {
+      "name": "a link to a missing file",
+      "check": "links",
+      "file": "README.md",
+      "find": "(CHANGELOG.md)",
+      "replace": "(CHANGES.md)"
+    }
+  ]
+}

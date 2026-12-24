@@ -229,15 +229,15 @@ h1 {{
 
       <h1>Mischa</h1>
       <p class="subtitle">
-        Formal verification &amp; bare-metal systems built by <strong>M-Gemini</strong> (Mischa + Gemini):
+        Formal verification &amp; bare-metal systems built by <strong>M-Gemini</strong> (Mischa + Gemini) and Claude:
         <strong>PhysProof</strong> Lean 4.37 physics-to-SKY130A &amp; bare-metal enclaves,
         with native MCP tools for AI agents.
       </p>
 
       <div class="pills mono">
         <span class="pill primary">PhysProof · SKY130A + metal/</span>
-        <span class="pill">14 Wasm Cores · 127 Proofs</span>
-        <span class="pill">16 MCP Servers · 278 Tools</span>
+        <span class="pill">14 Wasm Cores · 143 Proofs</span>
+        <span class="pill">15 MCP Servers · 278 Tools</span>
       </div>
     </div>
 
@@ -400,7 +400,7 @@ h1 {{
 
       <h1>Mischa</h1>
       <p class="subtitle">
-        Formal verification &amp; bare-metal systems built by <strong>M-Gemini</strong> (Mischa + Gemini):
+        Formal verification &amp; bare-metal systems built by <strong>M-Gemini</strong> (Mischa + Gemini) and Claude:
         <strong>PhysProof</strong> Lean 4.37 physics-to-SKY130A &amp; bare-metal enclaves,
         with native MCP tools for AI agents.
       </p>
@@ -408,7 +408,7 @@ h1 {{
       <div class="pills mono">
         <span class="pill primary">PhysProof · SKY130A + metal/</span>
         <span class="pill">14 Rust Wasm Cores</span>
-        <span class="pill">127 Browser Proofs</span>
+        <span class="pill">143 Browser Proofs</span>
         <span class="pill">Native Loopback MCP</span>
       </div>
 
@@ -678,9 +678,9 @@ code {{
             <span class="tag mono">Principal · Lean 4.37</span>
           </div>
           <ul>
-            <li><strong>1,826 + 9,095 Lean 4.37 Mods:</strong> <code>69,672</code> decls · <code>45.2k</code> thms · <code>119</code> headlines · <code>0 native_decide</code></li>
+            <li><strong>1,844 + 9,095 Lean 4.37 Mods:</strong> <code>70,413</code> decls · <code>48.6k</code> thms · <code>127</code> headlines · <code>0 native_decide</code></li>
             <li><strong>Physics ↔ Silicon &amp; Lab:</strong> <code>41/41</code> <code>openai/math</code> cones, pure-<code>CIC_0</code> cell-probe &amp; <code>262</code> pred / <code>97</code> refut</li>
-            <li><strong>Epistemic Firewall:</strong> <code>10</code> root linters · <code>0</code> escape hatches · <code>67</code> live / <code>56</code> retired axioms · <code>470</code> DOIs</li>
+            <li><strong>Epistemic Firewall:</strong> <code>10</code> root linters · <code>0</code> escape hatches · <code>61</code> live / <code>62</code> retired axioms · <code>483</code> DOIs</li>
             <li><strong>Tau Ceti &amp; Bridges:</strong> 9-pillar roadmaps (<code>P1..P9</code>) + direct <code>PP-0027..0029</code> silicon bridges</li>
           </ul>
         </div>
@@ -688,13 +688,13 @@ code {{
         <div class="card principal">
           <div class="card-top">
             <span class="card-title">physproof-forge (L6.5)</span>
-            <span class="tag mono">Zero-Trust · 227/227</span>
+            <span class="tag mono">Zero-Trust · 275/275</span>
           </div>
           <ul>
             <li><strong>Exact Q4.11 CROWN CEGIS:</strong> <code>592</code>-cell Duffing CertTree (<code>PP-0034</code>) + Wave 2 SMEFT/UV certs</li>
-            <li><strong>Empirical Campaigns:</strong> <code>29</code> campaign modules (<code>C1</code> Bell → <code>C5</code> QPU) &amp; Tri-Ultra fleet runners</li>
+            <li><strong>Empirical Campaigns:</strong> <code>32</code> campaign modules (<code>C1</code> Bell → <code>C5</code> QPU) &amp; Tri-Ultra fleet runners</li>
             <li><strong>Anti-Goodhart Gate 0:</strong> <code>rsi_guard</code>, <code>--tier zero_axiom</code> NDJSON pins, SPDX firewall &amp; blind critic</li>
-            <li><strong>Verified CI Suite:</strong> <code>227/227</code> guard mutants killed (<code>48</code> mods) · <code>595</code> stdlib tests · 0 kernel authority</li>
+            <li><strong>Verified CI Suite:</strong> <code>275/275</code> guard mutants killed (<code>56</code> mods) · <code>683</code> stdlib tests · 0 kernel authority</li>
           </ul>
         </div>
       </div>
@@ -712,9 +712,9 @@ code {{
             <span class="tag mono">SKY130A + metal/</span>
           </div>
           <ul>
-            <li><strong>Lean 4.37 Core:</strong> zero-Mathlib diamond · <code>375</code> CI + <code>150</code> <code>Cmos0</code> thms · <code>17/17</code> HW mutants</li>
+            <li><strong>Lean 4.37 Core:</strong> zero-Mathlib diamond · CI-replayed theorems · <code>150</code> <code>Cmos0</code> thms · <code>21/21</code> HW mutants</li>
             <li><strong>Consolidated <code>metal/</code> (18 Crates):</strong> RV64GC <code>E1</code> locked-PMP Stage-0 monitor · <code>6</code> <code>PR-0b</code> VCG checks · <code>Lrat0</code></li>
-            <li><strong>SKY130A Silicon:</strong> <code>5,692</code>-cell GDSII (<code>0</code> DRC / <code>0</code> LVS) · <code>9/9</code> <code>yosys equiv</code></li>
+            <li><strong>SKY130A Layout:</strong> <code>5,692</code>-cell GDSII (<code>0</code> DRC / <code>0</code> LVS) · <code>11/11</code> <code>yosys equiv</code></li>
           </ul>
         </div>
 
@@ -724,8 +724,8 @@ code {{
             <span class="tag mono">Observatory · Wasm</span>
           </div>
           <ul>
-            <li><strong>Client-Side Kernel Check:</strong> <code>127</code> <code>lean4export 3.1</code> closures verified in-browser via <code>nanoda_lib 0.4.33</code></li>
-            <li><strong>Closure Sources:</strong> <code>84</code> from PhysProof + <code>43</code> from physproof-system</li>
+            <li><strong>Client-Side Kernel Check:</strong> <code>143</code> <code>lean4export 3.1</code> closures verified in-browser via <code>nanoda_lib 0.4.33</code></li>
+            <li><strong>Closure Sources:</strong> <code>97</code> from PhysProof + <code>46</code> from physproof-system</li>
             <li><strong>Wasm Observatory:</strong> <code>14</code> Rust Wasm cores, zero frontend frameworks</li>
           </ul>
         </div>
@@ -744,7 +744,7 @@ code {{
             <span class="tag muted mono">Native MCP</span>
           </div>
           <ul>
-            <li><strong>antigravity-plugins (<code>:18437</code>):</strong> <code>14</code> plugins · <code>16</code> MCP servers · <code>278</code> tools · <code>8</code> 1-word Apps</li>
+            <li><strong>antigravity-plugins (<code>:18437</code>):</strong> <code>13</code> plugins · <code>15</code> MCP servers · <code>278</code> tools · <code>8</code> 1-word Apps</li>
             <li><strong>1-Word MCP Apps:</strong> <code>Cortex</code> · <code>Research</code> · <code>Council</code> · <code>Life</code> · <code>Command</code> · <code>Homelab</code> · <code>Bitflux</code> · <code>Bridge</code></li>
             <li><strong>Live GitHub Pages:</strong> static OLED <code>PhysProof</code> 9-Pillar Blueprint &amp; <code>278</code>-Tool Schema Atlas</li>
           </ul>
@@ -767,11 +767,11 @@ code {{
     <div class="footer-bars mono">
       <div class="flow-strip">
         <div class="strip-box"><strong>PhysProof + Forge</strong> (Lean 4.37) <span class="arr">→</span> <strong>physproof-system</strong> (SKY130A + <code>metal/</code>) <span class="arr">→</span> <strong>physproof.thisness.us</strong></div>
-        <div class="strip-box"><strong>M-Gemini</strong> · AI Outside Every TCB</div>
+        <div class="strip-box"><strong>M-Gemini + Claude</strong> · AI Outside Every TCB</div>
       </div>
       <div class="bottom-pills">
         <span class="bpill hot">Principal Program: PhysProof</span>
-        <span class="bpill">127 In-Browser nanoda_lib Proofs</span>
+        <span class="bpill">143 In-Browser nanoda_lib Proofs</span>
         <span class="bpill">SKY130A 0 DRC / 0 LVS + 18 metal/ Crates</span>
         <span class="bpill">Loopback MCP :18437</span>
         <span class="bpill">MIT &amp; CC0-1.0</span>

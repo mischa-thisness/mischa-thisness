@@ -115,4 +115,4 @@ git clone https://github.com/mischa-thisness/physproof-forge.git && cd physproof
 
 ---
 
-Built & maintained by **Mischa** ([@mischa-thisness](https://github.com/mischa-thisness)) with **Gemini** and **Claude** *(AI strictly outside every formal TCB)* · Live Observatory: [physproof.thisness.us](https://physproof.thisness.us) · Release history: [CHANGELOG.md](CHANGELOG.md)
+Built & maintained by **Mischa** ([@mischa-thisness](https://github.com/mischa-thisness)) with **Gemini** and **Claude** *(AI strictly outside every formal TCB)* · Live Observatory: [physproof.thisness.us](https://physproof.thisness.us) · Release history: [CHANGELOG.md](CHANGELOG.md) · Licence of this profile: [CC0 1.0](LICENSE)

@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Authorship:** the statement that the PhysProof repositories share, which also names Claude.
 - **Documentation Gate (`.github/workflows/docs.yml`, `docs/docs-gate.json`, `docs/CLAIMS.md`):** checks shared texts, strong words and links, and plants deliberate errors to test itself.
+- **Licence (`LICENSE`, `README.md`):** this repository is now dedicated to the public domain under `CC0-1.0`. The projects it links to keep their own licences.
 
 ## [1.10.4] - 2026-12-23
 

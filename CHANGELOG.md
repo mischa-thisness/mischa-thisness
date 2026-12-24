@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.10.5] - 2026-12-24
 
 ### Fixed
-- **Figures (`README.md`, `M-GEMINI.md`, `scripts/render_assets.py`, `docs/assets/`):** brought up to date with the PhysProof repositories, in the text and in the graphics. A count of CI-gated theorems without a live source is gone.
+- **Figures (`README.md`, `M-GEMINI.md`, `scripts/render_assets.py`, `docs/assets/`):** brought up to date with the PhysProof repositories and `antigravity-plugins`, in the text and in the graphics. A count of CI-gated theorems without a live source is gone.
 - **Hardware Wording:** "verified silicon" and "verified RISC-V operating systems" now say that the proofs are about Lean models. The old section link still works.
 
 ### Added

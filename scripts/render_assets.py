@@ -237,7 +237,7 @@ h1 {{
       <div class="pills mono">
         <span class="pill primary">PhysProof · SKY130A + metal/</span>
         <span class="pill">14 Wasm Cores · 143 Proofs</span>
-        <span class="pill">16 MCP Servers · 278 Tools</span>
+        <span class="pill">15 MCP Servers · 278 Tools</span>
       </div>
     </div>
 
@@ -744,7 +744,7 @@ code {{
             <span class="tag muted mono">Native MCP</span>
           </div>
           <ul>
-            <li><strong>antigravity-plugins (<code>:18437</code>):</strong> <code>14</code> plugins · <code>16</code> MCP servers · <code>278</code> tools · <code>8</code> 1-word Apps</li>
+            <li><strong>antigravity-plugins (<code>:18437</code>):</strong> <code>13</code> plugins · <code>15</code> MCP servers · <code>278</code> tools · <code>8</code> 1-word Apps</li>
             <li><strong>1-Word MCP Apps:</strong> <code>Cortex</code> · <code>Research</code> · <code>Council</code> · <code>Life</code> · <code>Command</code> · <code>Homelab</code> · <code>Bitflux</code> · <code>Bridge</code></li>
             <li><strong>Live GitHub Pages:</strong> static OLED <code>PhysProof</code> 9-Pillar Blueprint &amp; <code>278</code>-Tool Schema Atlas</li>
           </ul>

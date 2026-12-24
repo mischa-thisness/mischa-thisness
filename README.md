@@ -9,7 +9,7 @@
   <a href="https://github.com/mischa-thisness/physproof-system"><img src="https://img.shields.io/badge/Chip%2C_OS_%26_Metal_Models-Lean_4.37_%C2%B7_18_Metal_Crates-FFB800?style=flat-square&labelColor=111116" alt="PhysProof System" /></a>
   <a href="https://github.com/mischa-thisness/physproof-forge"><img src="https://img.shields.io/badge/Off--Kernel_Forge-683_Tests_%C2%B7_275%2F275_Mutants-FF5E1A?style=flat-square&labelColor=111116" alt="PhysProof Forge" /></a>
   <a href="https://physproof.thisness.us"><img src="https://img.shields.io/badge/Live_Observatory-physproof.thisness.us_%C2%B7_143_Proofs-FF2A6D?style=flat-square&labelColor=111116" alt="PhysProof Live Observatory" /></a>
-  <a href="https://github.com/mischa-thisness/antigravity-plugins"><img src="https://img.shields.io/badge/Native_MCP-14_Plugins_%C2%B7_278_Tools_%C2%B7_8_Apps-00FF94?style=flat-square&labelColor=111116" alt="Native MCP Systems" /></a>
+  <a href="https://github.com/mischa-thisness/antigravity-plugins"><img src="https://img.shields.io/badge/Native_MCP-13_Plugins_%C2%B7_278_Tools_%C2%B7_8_Apps-00FF94?style=flat-square&labelColor=111116" alt="Native MCP Systems" /></a>
 </p>
 
 > **Built by M-Gemini and Claude:** **Mischa** sets the architecture and the invariants and tests on real machines. **Gemini** (through Google Antigravity) and **Claude** (through Claude Code) draft code, proofs and documentation. AI operates strictly outside every formal verification Trusted Computing Base (TCB). **Read the 1-page Zero-Trust AI Engineering Case Study → [`M-GEMINI.md`](M-GEMINI.md)**
@@ -101,7 +101,7 @@ git clone https://github.com/mischa-thisness/physproof-forge.git && cd physproof
 
 > **Schema Atlas:** [**mischa-thisness.github.io/antigravity-plugins**](https://mischa-thisness.github.io/antigravity-plugins/) · The local Manager server binds to `127.0.0.1` by default, with browser `Origin:` CSRF + `Host` DNS-rebinding guards (`403`) and `Cache-Control: no-store`.
 
-- **[`antigravity-plugins`](https://github.com/mischa-thisness/antigravity-plugins) (`:18437`)** — **14** consolidated cross-platform plugins for Google Antigravity (`v2.6.0`: `16` MCP servers [`15` plugin + `1` Manager], **`278` MCP tools**, `33` plugin skills, `2` persistent subagents, `8` 1-word SEP-1865 MCP Apps — **`Cortex`**, **`Research`**, **`Council`**, **`Life`**, **`Command`**, **`Homelab`**, **`Bitflux`**, **`Bridge`** — `7` safety hook groups & live static Schema Atlas on GitHub Pages).
+- **[`antigravity-plugins`](https://github.com/mischa-thisness/antigravity-plugins) (`:18437`)** — **13** consolidated cross-platform plugins for Google Antigravity (`v2.6.0`: `15` MCP servers [`14` plugin + `1` Manager], **`278` MCP tools**, `36` plugin skills, `2` persistent subagents, `8` 1-word SEP-1865 MCP Apps — **`Cortex`**, **`Research`**, **`Council`**, **`Life`**, **`Command`**, **`Homelab`**, **`Bitflux`**, **`Bridge`** — `8` safety hook groups & live static Schema Atlas on GitHub Pages).
 
 <details>
 <summary><strong>Active Upstream Mirrors &amp; Public Forks (<code>4</code> Active Repositories)</strong></summary>

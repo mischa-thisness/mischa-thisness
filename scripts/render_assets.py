@@ -5,24 +5,48 @@ Render 2x Retina #000000 OLED-Neon visual suite for mischa-thisness:
   - docs/assets/social-preview.png (1280 x 640)
   - docs/assets/ecosystem-map.png  (1600 x 920)
 
-Idempotent & hermetic: composites from tracked source layers
-(icon.png, crystal-hero.png, crystal-social.png) using headless
-Chromium/Chrome/Edge + Pillow 2x Lanczos supersampling.
+Composites from tracked source layers (icon.png, crystal-hero.png,
+crystal-social.png) using headless Chromium/Chrome/Edge + Pillow 2x Lanczos
+supersampling. Figures with a live source come from docs/assets/figures.json,
+which `audit_profile.py --fix` updates; each PNG records the figures it shows.
+Needs the fonts Inter and JetBrains Mono.
 """
 
 from __future__ import annotations
 
 import base64
 import io
+import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from PIL import Image
+from PIL.PngImagePlugin import PngInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "docs" / "assets"
+FIGURES: dict[str, int] = json.loads((ASSETS_DIR / "figures.json").read_text(encoding="utf-8"))
+
+
+def n(label: str) -> str:
+    return f"{FIGURES[label]:,}"
+
+
+def thousands(label: str) -> str:
+    return f"{FIGURES[label] / 1000:.1f}k"
+
+
+def check_fonts() -> None:
+    """Without these fonts the browser picks others, and every line in the graphics moves."""
+    if not sys.platform.startswith("linux"):
+        return
+    for font in ("Inter", "JetBrains Mono"):
+        found = subprocess.run(["fc-match", "-f", "%{family}", font], capture_output=True, text=True, check=True).stdout
+        if font not in found.split(","):
+            raise RuntimeError(f"The font {font} is not installed (fontconfig offers {found!r}).")
 
 
 def find_browser() -> str:
@@ -61,12 +85,13 @@ COMMON_CSS = """
   html, body {
     background: #000000;
     color: #F4F4F5;
-    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, Roboto, sans-serif;
+    font-family: Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    font-optical-sizing: none;
     -webkit-font-smoothing: antialiased;
     overflow: hidden;
   }
   .mono {
-    font-family: 'Cascadia Code', 'JetBrains Mono', Consolas, 'SF Mono', monospace;
+    font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, 'SF Mono', monospace;
   }
 """
 
@@ -236,8 +261,8 @@ h1 {{
 
       <div class="pills mono">
         <span class="pill primary">PhysProof · SKY130A + metal/</span>
-        <span class="pill">15 Wasm Cores · 146 Proofs</span>
-        <span class="pill">15 MCP Servers · 278 Tools</span>
+        <span class="pill">{n("physproof-live Wasm cores")} Wasm Cores · {n("Exported proof closures")} Proofs</span>
+        <span class="pill">{n("Plugin MCP servers")} MCP Servers · {n("Plugin MCP tools")} Tools</span>
       </div>
     </div>
 
@@ -407,8 +432,8 @@ h1 {{
 
       <div class="pills mono">
         <span class="pill primary">PhysProof · SKY130A + metal/</span>
-        <span class="pill">15 Rust Wasm Cores</span>
-        <span class="pill">146 Browser Proofs</span>
+        <span class="pill">{n("physproof-live Wasm cores")} Rust Wasm Cores</span>
+        <span class="pill">{n("Exported proof closures")} Browser Proofs</span>
         <span class="pill">Native Loopback MCP</span>
       </div>
 
@@ -577,7 +602,7 @@ li strong {{
   font-weight: 600;
 }}
 code {{
-  font-family: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
   color: #E4E4E7;
   background: rgba(255,255,255,0.06);
   padding: 1px 5px;
@@ -666,7 +691,7 @@ code {{
         <div class="eyebrow mono"><span class="dot"></span>M-GEMINI · PRINCIPAL ARCHITECTURE · MATHEMATICAL PHYSICS TO BARE SILICON</div>
         <div class="title">Mischa · PhysProof Dual-Substrate Stack &amp; Native MCP Systems</div>
       </div>
-      <div class="meta mono">Lean v4.37.0 · SKY130A + metal/ · 15 Wasm Cores · MCP :18437</div>
+      <div class="meta mono">Lean v4.37.0 · SKY130A + metal/ · {n("physproof-live Wasm cores")} Wasm Cores · MCP :18437</div>
     </div>
 
     <div class="grid">
@@ -678,9 +703,9 @@ code {{
             <span class="tag mono">Principal · Lean 4.37</span>
           </div>
           <ul>
-            <li><strong>2,107 + 9,812 Lean 4.37 Mods:</strong> <code>79,427</code> decls · <code>54.6k</code> thms · <code>344</code> headlines · <code>0 native_decide</code></li>
-            <li><strong>Physics ↔ Silicon &amp; Lab:</strong> <code>41/41</code> <code>openai/math</code> cones, pure-<code>CIC_0</code> cell-probe &amp; <code>156</code> pred / <code>72</code> refut</li>
-            <li><strong>Epistemic Firewall:</strong> <code>11</code> root linters · <code>0</code> escape hatches · <code>17</code> live / <code>106</code> retired axioms · <code>674</code> DOIs</li>
+            <li><strong>{n("PhysProof project modules")} + {n("PhysProof vendored modules")} Lean 4.37 Mods:</strong> <code>{n("PhysProof audited declarations")}</code> decls · <code>{thousands("PhysProof theorems")}</code> thms · <code>{n("PhysProof graded headlines")}</code> headlines · <code>0 native_decide</code></li>
+            <li><strong>Physics ↔ Silicon &amp; Lab:</strong> <code>41/41</code> <code>openai/math</code> cones, pure-<code>CIC_0</code> cell-probe &amp; <code>{n("PhysProof predictions")}</code> pred / <code>{n("PhysProof refutations")}</code> refut</li>
+            <li><strong>Epistemic Firewall:</strong> <code>{n("PhysProof root linters")}</code> root linters · <code>0</code> escape hatches · <code>{n("PhysProof live axioms")}</code> live / <code>{n("PhysProof retired axioms")}</code> retired axioms · <code>{n("PhysProof locked citations")}</code> DOIs</li>
             <li><strong>Tau Ceti &amp; Bridges:</strong> 9-pillar roadmaps (<code>P1..P9</code>) + direct <code>PP-0027..0029</code> silicon bridges</li>
           </ul>
         </div>
@@ -688,13 +713,13 @@ code {{
         <div class="card principal">
           <div class="card-top">
             <span class="card-title">physproof-forge (L6.5)</span>
-            <span class="tag mono">Zero-Trust · 275/275</span>
+            <span class="tag mono">Zero-Trust · {n("Forge guard mutants")}/{n("Forge guard mutants")}</span>
           </div>
           <ul>
             <li><strong>Exact Q4.11 CROWN CEGIS:</strong> <code>592</code>-cell Duffing CertTree (<code>PP-0034</code>) + Wave 2 SMEFT/UV certs</li>
-            <li><strong>Empirical Campaigns:</strong> <code>32</code> campaign modules (<code>C1</code> Bell → <code>C5</code> QPU) &amp; Tri-Ultra fleet runners</li>
+            <li><strong>Empirical Campaigns:</strong> <code>{n("Forge campaign modules")}</code> campaign modules (<code>C1</code> Bell → <code>C5</code> QPU) &amp; Tri-Ultra fleet runners</li>
             <li><strong>Anti-Goodhart Gate 0:</strong> <code>rsi_guard</code>, <code>--tier zero_axiom</code> NDJSON pins, SPDX firewall &amp; blind critic</li>
-            <li><strong>Verified CI Suite:</strong> <code>275/275</code> guard mutants killed (<code>56</code> mods) · <code>683</code> stdlib tests · 0 kernel authority</li>
+            <li><strong>Verified CI Suite:</strong> <code>{n("Forge guard mutants")}/{n("Forge guard mutants")}</code> guard mutants killed (<code>56</code> mods) · <code>{n("Forge unit tests")}</code> stdlib tests · 0 kernel authority</li>
           </ul>
         </div>
       </div>
@@ -712,7 +737,7 @@ code {{
             <span class="tag mono">SKY130A + metal/</span>
           </div>
           <ul>
-            <li><strong>Lean 4.37 Core:</strong> zero-Mathlib diamond · CI-replayed theorems · <code>150</code> <code>Cmos0</code> thms · <code>21/21</code> HW mutants</li>
+            <li><strong>Lean 4.37 Core:</strong> zero-Mathlib diamond · CI-replayed theorems · <code>{n("Cmos0 theorems")}</code> <code>Cmos0</code> thms · <code>{n("Hardware mutants killed")}/{n("Hardware mutants killed")}</code> HW mutants</li>
             <li><strong>Consolidated <code>metal/</code> (18 Crates):</strong> RV64GC <code>E1</code> locked-PMP Stage-0 monitor · <code>6</code> <code>PR-0b</code> VCG checks · <code>Lrat0</code></li>
             <li><strong>SKY130A Layout:</strong> <code>5,692</code>-cell GDSII (<code>0</code> DRC / <code>0</code> LVS) · <code>11/11</code> <code>yosys equiv</code></li>
           </ul>
@@ -724,9 +749,9 @@ code {{
             <span class="tag mono">Observatory · Wasm</span>
           </div>
           <ul>
-            <li><strong>Client-Side Kernel Check:</strong> <code>146</code> <code>lean4export 3.1</code> closures verified in-browser via <code>nanoda_lib 0.4.33</code></li>
-            <li><strong>Closure Sources:</strong> <code>100</code> from PhysProof + <code>46</code> from physproof-system</li>
-            <li><strong>Wasm Observatory:</strong> <code>15</code> Rust Wasm cores, zero frontend frameworks</li>
+            <li><strong>Client-Side Kernel Check:</strong> <code>{n("Exported proof closures")}</code> <code>lean4export 3.1</code> closures verified in-browser via <code>nanoda_lib 0.4.33</code></li>
+            <li><strong>Closure Sources:</strong> <code>{n("Closures from PhysProof")}</code> from PhysProof + <code>{n("Closures from physproof-system")}</code> from physproof-system</li>
+            <li><strong>Wasm Observatory:</strong> <code>{n("physproof-live Wasm cores")}</code> Rust Wasm cores, zero frontend frameworks</li>
           </ul>
         </div>
       </div>
@@ -744,9 +769,9 @@ code {{
             <span class="tag muted mono">Native MCP</span>
           </div>
           <ul>
-            <li><strong>antigravity-plugins (<code>:18437</code>):</strong> <code>13</code> plugins · <code>15</code> MCP servers · <code>278</code> tools · <code>8</code> 1-word Apps</li>
+            <li><strong>antigravity-plugins (<code>:18437</code>):</strong> <code>{n("Plugins")}</code> plugins · <code>{n("Plugin MCP servers")}</code> MCP servers · <code>{n("Plugin MCP tools")}</code> tools · <code>{n("Plugin MCP Apps")}</code> 1-word Apps</li>
             <li><strong>1-Word MCP Apps:</strong> <code>Cortex</code> · <code>Research</code> · <code>Council</code> · <code>Life</code> · <code>Command</code> · <code>Homelab</code> · <code>Bitflux</code> · <code>Bridge</code></li>
-            <li><strong>Live GitHub Pages:</strong> static OLED <code>PhysProof</code> 9-Pillar Blueprint &amp; <code>278</code>-Tool Schema Atlas</li>
+            <li><strong>Live GitHub Pages:</strong> static OLED <code>PhysProof</code> 9-Pillar Blueprint &amp; <code>{n("Plugin MCP tools")}</code>-Tool Schema Atlas</li>
           </ul>
         </div>
 
@@ -757,7 +782,7 @@ code {{
           </div>
           <ul>
             <li><strong>Endpoint:</strong> <code>mcp.physproof.thisness.us</code></li>
-            <li><strong>Surface:</strong> <code>23</code> tools + <code>20</code> resources for dossiers, axioms, predictions &amp; source files</li>
+            <li><strong>Surface:</strong> <code>{n("Remote MCP tools")}</code> tools + <code>{n("Remote MCP resources")}</code> resources for dossiers, axioms, predictions &amp; source files</li>
             <li><strong>Clients:</strong> Claude Code, Google Antigravity, OpenCode, Cursor &amp; any Streamable HTTP client</li>
           </ul>
         </div>
@@ -771,7 +796,7 @@ code {{
       </div>
       <div class="bottom-pills">
         <span class="bpill hot">Principal Program: PhysProof</span>
-        <span class="bpill">146 In-Browser nanoda_lib Proofs</span>
+        <span class="bpill">{n("Exported proof closures")} In-Browser nanoda_lib Proofs</span>
         <span class="bpill">SKY130A 0 DRC / 0 LVS + 18 metal/ Crates</span>
         <span class="bpill">Loopback MCP :18437</span>
         <span class="bpill">MIT &amp; CC0-1.0</span>
@@ -809,11 +834,14 @@ def render_html_to_png(browser: str, html_content: str, out_path: Path, width: i
         with Image.open(raw_png) as im:
             cropped = im.crop((0, 0, width * 2, height * 2))
             final = cropped.resize((width, height), Image.Resampling.LANCZOS)
-            final.save(out_path, format="PNG", optimize=True)
+            info = PngInfo()
+            info.add_text("Figures", json.dumps(FIGURES))
+            final.save(out_path, format="PNG", optimize=True, pnginfo=info)
         print(f"Rendered {out_path.relative_to(ROOT)} ({width}x{height}, 2x supersampled)")
 
 
 def main() -> None:
+    check_fonts()
     browser = find_browser()
     icon_uri = load_png_uri(ASSETS_DIR / "icon.png")
     hero_crystal = load_png_uri(ASSETS_DIR / "crystal-hero.png")

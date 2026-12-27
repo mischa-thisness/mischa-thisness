@@ -7,11 +7,14 @@ Enforces:
   2. Active Public Repos Only, no links to private or missing repos & 100% repo link coverage against GitHub's live API (Hard Rule #2).
   3. Live parity for every figure in CLAIMS, wherever README.md or M-GEMINI.md states it.
      Figures that CLAIMS does not list have no reliable live source and are not checked.
-  4. PNG signature & exact 2x Retina dimensions for docs/assets/*.png. Text drawn inside
-     the images is not read.
+  4. PNG signature & exact 2x Retina dimensions for docs/assets/*.png, and that each graphic
+     was drawn from the current docs/assets/figures.json. Other text drawn inside the images
+     is not read.
 
 Run with --self-test to prove, without network access, that a wrong value in any covered
 place fails the audit.
+Run with --fix to write the live values into README.md, M-GEMINI.md and figures.json. Then
+run render_assets.py to redraw the graphics. .github/workflows/refresh.yml does both daily.
 """
 
 from __future__ import annotations
@@ -37,6 +40,9 @@ EXPECTED_PNG_DIMS: dict[str, tuple[int, int]] = {
     "docs/assets/crystal-hero.png": (724, 488),
     "docs/assets/crystal-social.png": (548, 564),
 }
+
+FIGURES_JSON = "docs/assets/figures.json"
+FIGURE_PNGS = ("docs/assets/hero-banner.png", "docs/assets/social-preview.png", "docs/assets/ecosystem-map.png")
 
 PII_PATTERNS: list[tuple[str, str]] = [
     ("email address", r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
@@ -97,6 +103,7 @@ CLAIMS: tuple[Claim, ...] = (
         (rf"= {N} modules", rf"PhysProof-{N} Modules"),
     ),
     Claim("PhysProof audited declarations", ("meta.trust_surface.physproof.audited_decls",), (rf"{N} audited decls",)),
+    Claim("PhysProof theorems", ("meta.stats.total_theorems",), ()),  # only in the graphics
     Claim("PhysProof graded headlines", ("meta.stats.scope_headlines",), (rf"{N} graded headlines", rf"{N} Headlines")),
     Claim("Headlines graded whole", ("meta.scope_counts.whole",), (rf"{N} whole\b",)),
     Claim("Headlines graded clauses", ("meta.scope_counts.clauses",), (rf"{N} clauses\b",)),
@@ -104,8 +111,8 @@ CLAIMS: tuple[Claim, ...] = (
     Claim("Headlines graded conditional_on", ("meta.scope_counts.conditional_on",), (rf"{N} conditional_on\b",)),
     Claim("Headlines graded toy_model", ("meta.scope_counts.toy_model",), (rf"{N} toy_model\b",)),
     Claim("Headlines graded refutes", ("meta.scope_counts.refutes",), (rf"{N} refutes\b",)),
-    Claim("PhysProof live axioms", (f"{_TRUST}.physproof.contract_pins.live_project_axioms",), (rf"{N} live / \d+ retired",)),
-    Claim("PhysProof retired axioms", (f"{_TRUST}.physproof.contract_pins.retired_axioms",), (rf"\d+ live / {N} retired",)),
+    Claim("PhysProof live axioms", (f"{_TRUST}.physproof.contract_pins.live_project_axioms",), (rf"{N} live / [\d,]+ retired",)),
+    Claim("PhysProof retired axioms", (f"{_TRUST}.physproof.contract_pins.retired_axioms",), (rf"[\d,]+ live / {N} retired",)),
     Claim("PhysProof root linters", (f"{_TRUST}.physproof.live_actuals.root_linters",), (rf"{N} root linters",)),
     Claim("PhysProof PP-XXXX tags", ("tags.count",), (rf"{N} PP-XXXX tags",)),
     Claim("PhysProof predictions", ("counts.predictions",), (rf"{N} (?:empirical )?predictions",)),
@@ -133,12 +140,12 @@ CLAIMS: tuple[Claim, ...] = (
     Claim(
         "Remote MCP tools",
         (f"{_TRUST}.live.live_actuals.mcp_tools",),
-        (rf"{N} tools \+ \d+ resources", rf"{N}-tool Remote MCP \+"),
+        (rf"{N} tools \+ [\d,]+ resources", rf"{N}-tool Remote MCP \+"),
     ),
     Claim(
         "Remote MCP resources",
         (f"{_TRUST}.live.live_actuals.mcp_resources",),
-        (rf"\d+ tools \+ {N} resources", rf"-tool Remote MCP \+ {N} resources"),
+        (rf"[\d,]+ tools \+ {N} resources", rf"-tool Remote MCP \+ {N} resources"),
     ),
     Claim("Source proxy repositories", (f"{_TRUST}.live.live_actuals.allowlisted_source_repos",), (rf"{N}-repo \?src= proxy",)),
     # physproof-system
@@ -153,8 +160,8 @@ CLAIMS: tuple[Claim, ...] = (
         (f"{_TRUST}.system.live_actuals.hardware_mutants_killed",),
         (rf"{N}/{N} HW\b", rf"{N}/{N} hardware & CMOS mutants", rf"{N}/{N} killed HW mutants"),
     ),
-    Claim("RTL mutants", (f"{_TRUST}.system.live_actuals.rtl_mutants_killed",), (rf"{N} RTL \+ \d+ CMOS",)),
-    Claim("CMOS mutants", (f"{_TRUST}.system.live_actuals.cmos_mutants_killed",), (rf"\d+ RTL \+ {N} CMOS",)),
+    Claim("RTL mutants", (f"{_TRUST}.system.live_actuals.rtl_mutants_killed",), (rf"{N} RTL \+ [\d,]+ CMOS",)),
+    Claim("CMOS mutants", (f"{_TRUST}.system.live_actuals.cmos_mutants_killed",), (rf"[\d,]+ RTL \+ {N} CMOS",)),
     Claim("Interactive ROMs", (f"{_TRUST}.system.live_actuals.wasm_roms",), (rf"{N} interactive RV64GC ROMs",)),
     # physproof-forge
     Claim("Forge unit tests", ("forge.counts.test_cases",), (rf"(?:{N}/)?{N} stdlib unit tests", rf"Forge-{N} Tests")),
@@ -188,6 +195,18 @@ def read_png_dimensions(path: Path) -> tuple[int, int]:
         raise ValueError(f"{path.relative_to(ROOT)} is not a valid PNG file")
     w, h = struct.unpack(">II", data[16:24])
     return int(w), int(h)
+
+
+def read_png_text(path: Path, keyword: str) -> str | None:
+    """The PNG text chunk that render_assets.py writes under `keyword`."""
+    data, pos = path.read_bytes(), 8
+    while pos + 8 <= len(data):
+        size, kind = struct.unpack(">I4s", data[pos : pos + 8])
+        name, _, text = data[pos + 8 : pos + 8 + size].partition(b"\0")
+        if kind == b"tEXt" and name == keyword.encode("latin-1"):
+            return text.decode("latin-1")
+        pos += size + 12
+    return None
 
 
 def fetch_text(url: str, token: str | None = None) -> str:
@@ -290,14 +309,39 @@ def check_repo_links(docs: dict[str, str], agents: str, token: str | None) -> li
     return errors
 
 
+BADGE = re.compile(r"https://img\.shields\.io/badge/[^\s\"?)]+")
+ESCAPES = re.compile(r"(?:%[0-9A-Fa-f]{2})+")
+
+
+def normalize_spans(text: str) -> tuple[str, list[tuple[int, int]]]:
+    """normalize(text), and for each of its characters the start and end in `text`."""
+    chars: list[str] = []
+    spans: list[tuple[int, int]] = []
+
+    def add(decoded: str, start: int, end: int) -> None:
+        for char in decoded:
+            if char not in "*`":
+                chars.append(char)
+                spans.append((start, end))
+
+    pos = 0
+    for badge in [*BADGE.finditer(text), None]:
+        for i in range(pos, badge.start() if badge else len(text)):
+            add(text[i], i, i + 1)
+        if badge is None:
+            break
+        pos = badge.start()
+        while pos < badge.end():
+            escapes = ESCAPES.match(text, pos, badge.end())
+            end = escapes.end() if escapes else pos + 1
+            add(urllib.parse.unquote(text[pos:end]).replace("_", " "), pos, end)
+            pos = end
+    return "".join(chars), spans
+
+
 def normalize(text: str) -> str:
     """Drop Markdown emphasis and backticks, and decode shields.io badge labels."""
-    text = re.sub(
-        r"https://img\.shields\.io/badge/[^\s\"?)]+",
-        lambda m: urllib.parse.unquote(m.group(0)).replace("_", " "),
-        text,
-    )
-    return text.replace("*", "").replace("`", "")
+    return normalize_spans(text)[0]
 
 
 def fetch_sources(token: str | None) -> tuple[dict[str, object], list[str]]:
@@ -353,6 +397,93 @@ def check_claims(docs: dict[str, str], values: dict[str, str | None]) -> list[st
     return errors
 
 
+def check_figures(figures: dict[str, int], values: dict[str, str | None]) -> list[str]:
+    """The figures that render_assets.py draws into the graphics."""
+    errors = [f"[COVERAGE] {FIGURES_JSON}: {label!r} is not in CLAIMS" for label in figures if label not in values]
+    for label, stated in figures.items():
+        live = values.get(label)
+        if live is not None and str(stated) != live:
+            errors.append(f"[DRIFT] {FIGURES_JSON} {label}: says {stated}, live value is {live}")
+    return errors
+
+
+def check_graphics(figures: dict[str, int]) -> list[str]:
+    errors: list[str] = []
+    for rel in FIGURE_PNGS:
+        drawn = read_png_text(ROOT / rel, "Figures") if (ROOT / rel).exists() else None
+        if drawn is None or json.loads(drawn) != figures:
+            errors.append(f"[ASSET] {rel} was not drawn from the current {FIGURES_JSON}; run scripts/render_assets.py")
+    return errors
+
+
+def check_grades(sources: dict[str, object]) -> list[str]:
+    """Every grade in use needs a claim, or the grades on the page stop adding up to the headlines."""
+    meta = sources.get("meta")
+    counts = meta.get("scope_counts") if isinstance(meta, dict) else None
+    if not isinstance(counts, dict):
+        return []  # check_claims reports the missing source
+    covered = {source for claim in CLAIMS for source in claim.sources}
+    return [
+        f"[COVERAGE] {count} headlines are graded {grade!r}, which the profile does not state; add it to the text and CLAIMS"
+        for grade, count in counts.items()
+        if count and f"meta.scope_counts.{grade}" not in covered
+    ]
+
+
+def refresh(text: str, values: dict[str, str | None]) -> str:
+    """`text` with the live value in every covered figure. Bold, backticks and badge escapes stay."""
+    flat, spans = normalize_spans(text)
+    badges = [m.span() for m in BADGE.finditer(text)]
+    edits: dict[tuple[int, int], str] = {}
+    for claim in CLAIMS:
+        live = values.get(claim.label)
+        for match in (m for pattern in claim.patterns for m in re.finditer(pattern, flat)):
+            for group, stated in enumerate(match.groups(), start=1):
+                if live is None or stated is None or stated.replace(",", "") == live:
+                    continue
+                start, end = spans[match.start(group)][0], spans[match.end(group) - 1][1]
+                comma = "%2C" if any(a <= start < b for a, b in badges) else ","
+                edits[start, end] = f"{int(live):,}".replace(",", comma)
+    for (start, end), new in sorted(edits.items(), reverse=True):
+        text = text[:start] + new + text[end:]
+    return text
+
+
+def suspicious_drops(docs: dict[str, str], figures: dict[str, int], values: dict[str, str | None]) -> list[str]:
+    """A figure that lost nine tenths or more looks like a broken source, not like news."""
+    stated = [(label, value) for label, value in figures.items()]
+    for text in map(normalize, docs.values()):
+        for claim in CLAIMS:
+            for match in (m for pattern in claim.patterns for m in re.finditer(pattern, text)):
+                stated += [(claim.label, int(g.replace(",", ""))) for g in match.groups() if g is not None]
+    return [
+        f"[SUSPECT] {label} fell from {old} to {values[label]}; if that is right, edit it by hand"
+        for label, old in sorted(set(stated))
+        if old >= 10 and int(values.get(label) or 0) * 10 <= old
+    ]
+
+
+def fix(docs: dict[str, str], figures: dict[str, int], sources: dict[str, object], errors: list[str]) -> int:
+    """Write the live values, or change nothing at all when a source looks wrong."""
+    values = {c.label: live_value(c, sources) for c in CLAIMS}
+    errors = errors + check_forbidden_total(sources) + check_grades(sources)
+    errors += [e for e in check_claims(docs, values) + check_figures(figures, values) if not e.startswith("[DRIFT]")]
+    errors += [f"[SOURCE] {label} is not a number: {v!r}" for label, v in values.items() if v is not None and not v.isdecimal()]
+    if not errors:
+        errors = suspicious_drops(docs, figures, values)
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        print("Nothing was changed.", file=sys.stderr)
+        return 1
+    new = {name: refresh(text, values) for name, text in docs.items()}
+    new[FIGURES_JSON] = json.dumps({label: int(values[label] or 0) for label in figures}, indent=2) + "\n"
+    changed = [name for name, text in new.items() if (ROOT / name).read_text(encoding="utf-8") != text]
+    for name in changed:
+        (ROOT / name).write_text(new[name], encoding="utf-8", newline="\n")
+    print(f"Refreshed: {', '.join(changed)}" if changed else "Every covered figure is already current.")
+    return 0
+
+
 def check_forbidden_total(sources: dict[str, object]) -> list[str]:
     claim = Claim("forbidden_total", ("meta.trust_surface.physproof.forbidden_total",), ())
     forbidden = live_value(claim, sources)
@@ -361,32 +492,50 @@ def check_forbidden_total(sources: dict[str, object]) -> list[str]:
     return []
 
 
-def self_test(docs: dict[str, str]) -> int:
+def self_test(docs: dict[str, str], figures: dict[str, int]) -> int:
     """Set every covered figure to its expected value, then break each one in turn."""
     values: dict[str, str | None] = {c.label: str(1000 + i) for i, c in enumerate(CLAIMS)}
     good = {name: normalize(text) for name, text in docs.items()}
 
-    def figures(text: str, claim: Claim) -> list[tuple[int, int]]:
+    def found(text: str, claim: Claim) -> list[tuple[int, int]]:
         return sorted(
             {m.span(g) for p in claim.patterns for m in re.finditer(p, text) for g in range(1, m.re.groups + 1) if m.group(g) is not None}
         )
 
     for claim in CLAIMS:
         for name in good:
-            for start, end in reversed(figures(good[name], claim)):
+            for start, end in reversed(found(good[name], claim)):
                 good[name] = good[name][:start] + str(values[claim.label]) + good[name][end:]
 
     failures = [f"correct figures were rejected: {e}" for e in check_claims(good, values)]
     broken = 0
     for claim in CLAIMS:
         for name, text in good.items():
-            for start, end in figures(text, claim):
+            for start, end in found(text, claim):
                 broken += 1
                 bad = {**good, name: text[:start] + "9999" + text[end:]}
                 if not any(e.startswith("[DRIFT]") and f" {claim.label}:" in e for e in check_claims(bad, values)):
                     failures.append(f"wrong {claim.label} in {name} was not caught")
         if not any(claim.label in e for e in check_claims(good, {**values, claim.label: None})):
             failures.append(f"missing live value for {claim.label} was not caught")
+
+    drawn = {label: int(values.get(label) or 0) for label in figures}
+    failures += [f"correct graphics figures were rejected: {e}" for e in check_figures(drawn, values)]
+    for label in drawn:
+        broken += 1
+        if not check_figures({**drawn, label: 9999}, values):
+            failures.append(f"wrong {label} in {FIGURES_JSON} was not caught")
+
+    # --fix must repair the real files, and leave everything but the figures as it was.
+    fixed = {name: refresh(text, values) for name, text in docs.items()}
+    failures += [f"--fix left a wrong figure: {e}" for e in check_claims(fixed, values)]
+    for name, text in docs.items():
+        if re.sub(r"\d|,|%2C", "", fixed[name]) != re.sub(r"\d|,|%2C", "", text):
+            failures.append(f"--fix changed more than figures in {name}")
+    if not suspicious_drops(good, drawn, {label: "0" for label in values}):
+        failures.append("--fix accepted a source that reports only zeros")
+    if not check_grades({"meta": {"scope_counts": {"a new grade": 1}}}):
+        failures.append("a grade that the profile does not state was not caught")
 
     for failure in failures:
         print(f"[SELF-TEST] {failure}", file=sys.stderr)
@@ -399,23 +548,31 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Audit mischa-thisness profile README, assets, and live parity.")
     parser.add_argument("--offline", action="store_true", help="Skip live GitHub & physproof.thisness.us HTTP checks.")
     parser.add_argument("--self-test", action="store_true", help="Prove that a wrong covered figure fails the audit.")
+    parser.add_argument("--fix", action="store_true", help="Write the live values into the texts and figures.json.")
     args = parser.parse_args()
 
     docs = {name: (ROOT / name).read_text(encoding="utf-8") for name in ("README.md", "M-GEMINI.md")}
+    figures: dict[str, int] = json.loads((ROOT / FIGURES_JSON).read_text(encoding="utf-8"))
     if args.self_test:
-        return self_test(docs)
+        return self_test(docs, figures)
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if args.fix:
+        return fix(docs, figures, *fetch_sources(token))
     agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
 
     errors: list[str] = []
     errors.extend(check_zero_pii())
     errors.extend(check_assets())
+    errors.extend(check_graphics(figures))
     if not args.offline:
-        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
         errors.extend(check_repo_links(docs, agents, token))
         sources, source_errors = fetch_sources(token)
         errors.extend(source_errors)
         errors.extend(check_forbidden_total(sources))
-        errors.extend(check_claims(docs, {c.label: live_value(c, sources) for c in CLAIMS}))
+        errors.extend(check_grades(sources))
+        values = {c.label: live_value(c, sources) for c in CLAIMS}
+        errors.extend(check_claims(docs, values))
+        errors.extend(check_figures(figures, values))
 
     if errors:
         for err in errors:

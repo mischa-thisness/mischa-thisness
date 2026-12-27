@@ -5,6 +5,15 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.0] - 2026-12-27
+
+### Added
+- **Daily Refresh (`.github/workflows/refresh.yml`, `scripts/audit_profile.py --fix`):** writes the live figures into the texts and the graphics, and commits only if every check passes. It stops without a change when a source is missing or a figure falls by nine tenths or more.
+- **Graphics (`docs/assets/figures.json`, `scripts/render_assets.py`):** figures with a live source come from one data file. Each graphic records the figures it was drawn from, and the audit compares them.
+
+### Fixed
+- **Audit (`scripts/audit_profile.py`):** three patterns stopped matching once the number beside the figure passed 999.
+
 ## [1.10.6] - 2026-12-27
 
 ### Fixed

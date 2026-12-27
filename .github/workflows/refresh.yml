@@ -1,0 +1,104 @@
+name: Refresh Figures
+
+# Once a day, writes the live figures into the profile, redraws the graphics when one of
+# theirs changed, and commits only if every check passes. A failed run changes nothing.
+on:
+  schedule:
+    - cron: "41 13 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: refresh-${{ github.ref }}
+
+jobs:
+  refresh:
+    name: Refresh, check and commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: repo
+    steps:
+      - name: Checkout this repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: repo
+          persist-credentials: false
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Prove that a wrong covered figure fails the audit
+        run: python scripts/audit_profile.py --self-test
+
+      - name: Write the live figures
+        id: fix
+        run: |
+          python scripts/audit_profile.py --fix
+          git diff --quiet || echo "changed=true" >> "$GITHUB_OUTPUT"
+          git diff --quiet -- docs/assets/figures.json || echo "redraw=true" >> "$GITHUB_OUTPUT"
+
+      - name: Redraw the graphics
+        if: steps.fix.outputs.redraw == 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends fonts-inter fonts-jetbrains-mono
+          python -m pip install --quiet pillow==13.0.0
+          python scripts/render_assets.py
+
+      - name: Audit the result
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/audit_profile.py
+
+      - name: Checkout physproof-live (the documentation checker)
+        if: steps.fix.outputs.changed == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mischa-thisness/physproof-live
+          path: physproof-live
+          persist-credentials: false
+
+      - name: Check the documentation
+        if: steps.fix.outputs.changed == 'true'
+        run: python ../physproof-live/scripts/docs_gate.py check --repo .
+
+      # The default branch takes signed commits only. GitHub signs commits made through this
+      # API, and it refuses the commit if the branch has moved since the checkout.
+      - name: Commit
+        if: steps.fix.outputs.changed == 'true'
+        shell: python
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          import base64, json, os, pathlib, subprocess, urllib.request
+
+          def git(*args):
+              return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout.split()
+
+          allowed = {"README.md", "M-GEMINI.md", "docs/assets/figures.json", "docs/assets/hero-banner.png",
+                     "docs/assets/social-preview.png", "docs/assets/ecosystem-map.png"}
+          files = git("diff", "--name-only")
+          assert files and allowed.issuperset(files), f"unexpected changes: {files}"
+          commit = {
+              "branch": {"repositoryNameWithOwner": os.environ["GITHUB_REPOSITORY"], "branchName": os.environ["GITHUB_REF_NAME"]},
+              "expectedHeadOid": git("rev-parse", "HEAD")[0],
+              "message": {"headline": "docs: refresh figures from the live data"},
+              "fileChanges": {"additions": [
+                  {"path": f, "contents": base64.b64encode(pathlib.Path(f).read_bytes()).decode()} for f in files]},
+          }
+          query = "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { url } } }"
+          request = urllib.request.Request(
+              os.environ["GITHUB_GRAPHQL_URL"],
+              json.dumps({"query": query, "variables": {"input": commit}}).encode(),
+              {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Content-Type": "application/json"},
+          )
+          reply = json.load(urllib.request.urlopen(request, timeout=60))
+          assert not reply.get("errors"), reply["errors"]
+          print("Committed", reply["data"]["createCommitOnBranch"]["commit"]["url"])

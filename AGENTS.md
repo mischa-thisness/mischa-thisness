@@ -7,4 +7,5 @@ Public GitHub profile repository (`https://github.com/mischa-thisness/mischa-thi
 - **Attribution & Epistemic Boundary:** The authorship statement in `M-GEMINI.md` is copied from `physproof-live/docs/shared/authorship.md`; change it there, and keep the short version in `README.md` in line with it. AI stays strictly outside every formal verification TCB.
 - **Models, Not Hardware:** The proofs are about Lean models, and no chip has been made. `docs_gate.py` fails on wording that calls a model hardware, unless it has a row in `docs/CLAIMS.md`.
 - **Active Public Repos Only & Live Accuracy:** Exclude archived repositories from `README.md` and `docs/assets/`. Verify every repo link, badge metric, theorem count, port, and archived/active status against the actual live repositories before editing.
-- **Keep `CHANGELOG.md` Current:** Log notable profile updates under `CHANGELOG.md` (Keep a Changelog 1.1.0).
+- **Figures Refresh Themselves:** `.github/workflows/refresh.yml` runs `scripts/audit_profile.py --fix` and `scripts/render_assets.py` daily. Don't edit a covered figure by hand; run `--fix`, or start the workflow. A new figure needs a row in `CLAIMS`, and in `docs/assets/figures.json` if a graphic shows it.
+- **Keep `CHANGELOG.md` Current:** Log notable profile updates under `CHANGELOG.md` (Keep a Changelog 1.1.0). Daily figure refreshes are not listed.

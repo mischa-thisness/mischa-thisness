@@ -103,10 +103,12 @@ CLAIMS: tuple[Claim, ...] = (
     Claim("Headlines graded special_case", ("meta.scope_counts.special_case",), (rf"{N} special_case\b",)),
     Claim("Headlines graded conditional_on", ("meta.scope_counts.conditional_on",), (rf"{N} conditional_on\b",)),
     Claim("Headlines graded toy_model", ("meta.scope_counts.toy_model",), (rf"{N} toy_model\b",)),
+    Claim("Headlines graded refutes", ("meta.scope_counts.refutes",), (rf"{N} refutes\b",)),
     Claim("PhysProof live axioms", (f"{_TRUST}.physproof.contract_pins.live_project_axioms",), (rf"{N} live / \d+ retired",)),
     Claim("PhysProof retired axioms", (f"{_TRUST}.physproof.contract_pins.retired_axioms",), (rf"\d+ live / {N} retired",)),
     Claim("PhysProof root linters", (f"{_TRUST}.physproof.live_actuals.root_linters",), (rf"{N} root linters",)),
     Claim("PhysProof PP-XXXX tags", ("tags.count",), (rf"{N} PP-XXXX tags",)),
+    Claim("PhysProof predictions", ("counts.predictions",), (rf"{N} (?:empirical )?predictions",)),
     Claim("PhysProof refutations", ("counts.refutations",), (rf"{N} (?:formal )?refutations",)),
     Claim("PhysProof locked citations", ("counts.citations",), (rf"{N} locked (?:DOIs|citations)",)),
     # physproof-live

@@ -69,7 +69,7 @@ This table describes the partnership between Mischa and Gemini, which most of th
 Rather than asking a reviewer to trust prose claims about quality, every flagship repository ships automated, inspectable gates designed specifically to catch subtle AI failure modes:
 
 ### 1. Independent Proof-Kernel Replay (No Single-Prover Trust)
-- **Browser-Native Rust Verification ([`physproof-live`](https://github.com/mischa-thisness/physproof-live)):** **`143` exported `lean4export v3.1.0` proof closures** (`97` from [`PhysProof`](https://github.com/mischa-thisness/PhysProof) + `46` from [`physproof-system`](https://github.com/mischa-thisness/physproof-system)) are independently re-typechecked client-side inside the visitor's browser by unmodified Rust **`nanoda_lib v0.4.33` Wasm** in `<250 ms` with zero server trust.
+- **Browser-Native Rust Verification ([`physproof-live`](https://github.com/mischa-thisness/physproof-live)):** **`146` exported `lean4export v3.1.0` proof closures** (`100` from [`PhysProof`](https://github.com/mischa-thisness/PhysProof) + `46` from [`physproof-system`](https://github.com/mischa-thisness/physproof-system)) are independently re-typechecked client-side inside the visitor's browser by unmodified Rust **`nanoda_lib v0.4.33` Wasm** in `<250 ms` with zero server trust.
 
 ### 2. Adversarial Mutation Kill Gates (Anti-Goodhart Defense)
 A classic AI failure mode is writing tests or proof guards that look thorough while quietly allowing degenerate inputs. Every flagship repo pairs its verification suite with **deliberately sabotaged adversarial mutants** — and CI fails if even one mutant survives:
@@ -81,17 +81,17 @@ A classic AI failure mode is writing tests or proof guards that look thorough wh
 
 ### 3. Zero Escape Hatches & Radical Epistemic Honesty
 - **Hard-Blocked Escape Hatches:** CI enforces **`0` `sorry`**, **`0` `admit`**, **`0` `native_decide`**, **`0` `bv_decide`**, **`0` `Lean.ofReduceBool`**, **`0` `implemented_by`/`extern`**, and **`0` unauthorized kernel-environment primitives** across verified targets.
-- **Transparent Scope & Axiom Ledger ([`PhysProof`](https://github.com/mischa-thisness/PhysProof)):** Rather than inflating headline counts, every one of the **`127` graded headlines** is explicitly classified (`66` `whole`, `39` `clauses`, `3` `special_case`, `1` `conditional_on`, `18` `toy_model`), every assumption is tracked in a live axiom inventory (**`61` live / `62` retired**), and **`262` empirical predictions & `97` formal refutations** are anchored to **`483` locked DOIs**.
+- **Transparent Scope & Axiom Ledger ([`PhysProof`](https://github.com/mischa-thisness/PhysProof)):** Rather than inflating headline counts, every one of the **`344` graded headlines** is explicitly classified (`155` `whole`, `99` `clauses`, `60` `special_case`, `0` `conditional_on`, `20` `toy_model`, `10` `refutes`), every assumption is tracked in a live axiom inventory (**`17` live / `106` retired**), and **`156` empirical predictions & `72` formal refutations** are anchored to **`674` locked DOIs**.
 
 ### 4. Compiler, Silicon & Bare-Metal Boundary Closure
 - **Live Compiler Translation Validation ([`physproof-system`](https://github.com/mischa-thisness/physproof-system)):** Live `rustc` (`riscv64gc-unknown-none-elf`) compiled firmware helpers are translation-validated in Lean 4 (`PhysProofOS.RustcValidation`). `PhysProofOS.Stage0LratValidation` separately proves three small RV64 routines (`35` instructions) for the inner loop of an LRAT checker; they are a design study that `stage0-lrat-check` does not use.
 - **Dual-Substrate Hardware Checks:** The emitted Verilog clears **`11/11` `yosys equiv`** checks against yosys's own generic synthesis. A guard/MAC demo tile is laid out as a **`5,692`-cell SKY130A GDSII** (`0` DRC / `0` LVS); it misses its `50 MHz` target, has not been fabricated, and nothing is proved about the layout. Meanwhile, consolidated bare-metal `metal/` (`18` zero-dependency Rust crates) boots `vm-stage0` & `vm-stage0-flight` live in `qemu-system-riscv64` in CI, confirming `STAGE0_TAMPER_REJECT_OK` before `STAGE0_VERIFIED_BOOT`.
 
 ### 5. Automated Cross-Repo Parity & Zero-PII Hygiene
-- **Checked against live data:** [`scripts/audit_profile.py`](scripts/audit_profile.py) runs in CI on every pull request, on every push to `main`, and weekly. It compares the figures listed in its `CLAIMS` table with data generated from the source repositories, wherever this page or the [README](README.md) states them, and fails if one differs. They cover `PhysProof` module, declaration, headline, axiom, refutation and citation counts; proof closures (`143` closures on `physproof.thisness.us/proofs.json`); Remote MCP tools and resources; hardware and Forge mutant counts; Forge tests; and plugin and MCP tool counts.
+- **Checked against live data:** [`scripts/audit_profile.py`](scripts/audit_profile.py) runs in CI on every pull request, on every push to `main`, and weekly. It compares the figures listed in its `CLAIMS` table with data generated from the source repositories, wherever this page or the [README](README.md) states them, and fails if one differs. They cover `PhysProof` module, declaration, headline, axiom, prediction, refutation and citation counts; proof closures (`146` closures on `physproof.thisness.us/proofs.json`); Remote MCP tools and resources; hardware and Forge mutant counts; Forge tests; and plugin and MCP tool counts.
 - **Also checked:** every active public repository is linked from the README, every linked repository is public, no archived repository is linked, the graphics have their expected pixel dimensions, and the repository's text files contain no email addresses, local paths or private IP addresses.
 - **Checked against the other repositories:** the authorship statement, strong hardware words ([`docs/CLAIMS.md`](docs/CLAIMS.md)) and links, by the same documentation gate that the PhysProof repositories run.
-- **Not checked here:** figures with no reliable live source. These include the SKY130A cell count, `yosys equiv` results, the bare-metal crate count, the empirical prediction count, timings, and any text drawn inside the graphics. For those, rely on the linked repository, not on this audit.
+- **Not checked here:** figures with no reliable live source. These include the SKY130A cell count, `yosys equiv` results, the bare-metal crate count, timings, and any text drawn inside the graphics. For those, rely on the linked repository, not on this audit.
 
 ---
 
@@ -100,7 +100,7 @@ A classic AI failure mode is writing tests or proof guards that look thorough wh
 Hiring managers and technical reviewers do not need to take any of the above on faith:
 
 1. **In Your Browser (`<250 ms`, zero install):**
-   - Open [**`physproof.thisness.us/#verify`**](https://physproof.thisness.us/#verify) and replay any of the **`143` exported Lean 4 proof closures** client-side in Rust `nanoda_lib 0.4.33` Wasm.
+   - Open [**`physproof.thisness.us/#verify`**](https://physproof.thisness.us/#verify) and replay any of the **`146` exported Lean 4 proof closures** client-side in Rust `nanoda_lib 0.4.33` Wasm.
    - Open [**`physproof.thisness.us/#soc`**](https://physproof.thisness.us/#soc) to step the `240Hz` logic analyzer of the chip design, inspect the `5,692`-cell SKY130A die, and run the bare-metal `metal-smt.wasm` & `metal-trace.wasm` verifiers.
 2. **Locally on Your Machine (zero third-party dependencies, Python `>= 3.10`):**
    ```bash

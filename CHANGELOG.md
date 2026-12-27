@@ -5,6 +5,16 @@ All notable changes to the **mischa-thisness** GitHub Profile README are documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.6] - 2026-12-27
+
+### Fixed
+- **Figures (`README.md`, `M-GEMINI.md`, `scripts/render_assets.py`, `docs/assets/`):** brought up to date with the live data of `physproof.thisness.us`, in the text and in the graphics. Two counts went down: `156` predictions (was `262`) and `72` refutations (was `97`).
+
+### Added
+- **Audit (`scripts/audit_profile.py`):** also checks the prediction count and the headlines graded `refutes`.
+- **`treegen-native` (`README.md`):** listed among the public forks.
+- **`CLAUDE.md`:** points Claude Code to `AGENTS.md`.
+
 ## [1.10.5] - 2026-12-24
 
 ### Fixed

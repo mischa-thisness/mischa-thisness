@@ -236,7 +236,7 @@ h1 {{
 
       <div class="pills mono">
         <span class="pill primary">PhysProof · SKY130A + metal/</span>
-        <span class="pill">14 Wasm Cores · 143 Proofs</span>
+        <span class="pill">15 Wasm Cores · 146 Proofs</span>
         <span class="pill">15 MCP Servers · 278 Tools</span>
       </div>
     </div>
@@ -407,8 +407,8 @@ h1 {{
 
       <div class="pills mono">
         <span class="pill primary">PhysProof · SKY130A + metal/</span>
-        <span class="pill">14 Rust Wasm Cores</span>
-        <span class="pill">143 Browser Proofs</span>
+        <span class="pill">15 Rust Wasm Cores</span>
+        <span class="pill">146 Browser Proofs</span>
         <span class="pill">Native Loopback MCP</span>
       </div>
 
@@ -666,7 +666,7 @@ code {{
         <div class="eyebrow mono"><span class="dot"></span>M-GEMINI · PRINCIPAL ARCHITECTURE · MATHEMATICAL PHYSICS TO BARE SILICON</div>
         <div class="title">Mischa · PhysProof Dual-Substrate Stack &amp; Native MCP Systems</div>
       </div>
-      <div class="meta mono">Lean v4.37.0 · SKY130A + metal/ · 14 Wasm Cores · MCP :18437</div>
+      <div class="meta mono">Lean v4.37.0 · SKY130A + metal/ · 15 Wasm Cores · MCP :18437</div>
     </div>
 
     <div class="grid">
@@ -678,9 +678,9 @@ code {{
             <span class="tag mono">Principal · Lean 4.37</span>
           </div>
           <ul>
-            <li><strong>1,844 + 9,095 Lean 4.37 Mods:</strong> <code>70,413</code> decls · <code>48.6k</code> thms · <code>127</code> headlines · <code>0 native_decide</code></li>
-            <li><strong>Physics ↔ Silicon &amp; Lab:</strong> <code>41/41</code> <code>openai/math</code> cones, pure-<code>CIC_0</code> cell-probe &amp; <code>262</code> pred / <code>97</code> refut</li>
-            <li><strong>Epistemic Firewall:</strong> <code>10</code> root linters · <code>0</code> escape hatches · <code>61</code> live / <code>62</code> retired axioms · <code>483</code> DOIs</li>
+            <li><strong>2,107 + 9,812 Lean 4.37 Mods:</strong> <code>79,427</code> decls · <code>54.6k</code> thms · <code>344</code> headlines · <code>0 native_decide</code></li>
+            <li><strong>Physics ↔ Silicon &amp; Lab:</strong> <code>41/41</code> <code>openai/math</code> cones, pure-<code>CIC_0</code> cell-probe &amp; <code>156</code> pred / <code>72</code> refut</li>
+            <li><strong>Epistemic Firewall:</strong> <code>11</code> root linters · <code>0</code> escape hatches · <code>17</code> live / <code>106</code> retired axioms · <code>674</code> DOIs</li>
             <li><strong>Tau Ceti &amp; Bridges:</strong> 9-pillar roadmaps (<code>P1..P9</code>) + direct <code>PP-0027..0029</code> silicon bridges</li>
           </ul>
         </div>
@@ -724,9 +724,9 @@ code {{
             <span class="tag mono">Observatory · Wasm</span>
           </div>
           <ul>
-            <li><strong>Client-Side Kernel Check:</strong> <code>143</code> <code>lean4export 3.1</code> closures verified in-browser via <code>nanoda_lib 0.4.33</code></li>
-            <li><strong>Closure Sources:</strong> <code>97</code> from PhysProof + <code>46</code> from physproof-system</li>
-            <li><strong>Wasm Observatory:</strong> <code>14</code> Rust Wasm cores, zero frontend frameworks</li>
+            <li><strong>Client-Side Kernel Check:</strong> <code>146</code> <code>lean4export 3.1</code> closures verified in-browser via <code>nanoda_lib 0.4.33</code></li>
+            <li><strong>Closure Sources:</strong> <code>100</code> from PhysProof + <code>46</code> from physproof-system</li>
+            <li><strong>Wasm Observatory:</strong> <code>15</code> Rust Wasm cores, zero frontend frameworks</li>
           </ul>
         </div>
       </div>
@@ -771,7 +771,7 @@ code {{
       </div>
       <div class="bottom-pills">
         <span class="bpill hot">Principal Program: PhysProof</span>
-        <span class="bpill">143 In-Browser nanoda_lib Proofs</span>
+        <span class="bpill">146 In-Browser nanoda_lib Proofs</span>
         <span class="bpill">SKY130A 0 DRC / 0 LVS + 18 metal/ Crates</span>
         <span class="bpill">Loopback MCP :18437</span>
         <span class="bpill">MIT &amp; CC0-1.0</span>

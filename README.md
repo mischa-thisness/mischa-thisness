@@ -11,6 +11,7 @@
   <a href="https://physproof.thisness.us"><img src="https://img.shields.io/badge/Live_Observatory-physproof.thisness.us_%C2%B7_151_Proofs-FF2A6D?style=flat-square&labelColor=111116" alt="PhysProof Live Observatory" /></a>
   <a href="https://github.com/mischa-thisness/antigravity-plugins"><img src="https://img.shields.io/badge/Native_MCP-13_Plugins_%C2%B7_278_Tools_%C2%B7_8_Apps-00FF94?style=flat-square&labelColor=111116" alt="Native MCP Systems" /></a>
   <a href="https://orcid.org/0009-0007-6862-8864"><img src="https://img.shields.io/badge/ORCID-0009--0007--6862--8864-A6CE39?style=flat-square&labelColor=111116&logo=orcid&logoColor=A6CE39" alt="ORCID iD of Mischa: 0009-0007-6862-8864" /></a>
+  <a href="https://zenodo.org/communities/physproof/"><img src="https://img.shields.io/badge/Zenodo-PhysProof_Community-1682D4?style=flat-square&labelColor=111116&logo=zenodo&logoColor=white" alt="PhysProof Zenodo Community" /></a>
   <a href="#papers-archive-and-orcid-id"><img src="https://img.shields.io/badge/Papers-Preprints_on_Zenodo-38BDF8?style=flat-square&labelColor=111116" alt="Papers: preprints on Zenodo, not peer reviewed" /></a>
 </p>
 

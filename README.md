@@ -10,6 +10,8 @@
   <a href="https://github.com/mischa-thisness/physproof-forge"><img src="https://img.shields.io/badge/Off--Kernel_Forge-1%2C093_Tests_%C2%B7_331%2F331_Mutants-FF5E1A?style=flat-square&labelColor=111116" alt="PhysProof Forge" /></a>
   <a href="https://physproof.thisness.us"><img src="https://img.shields.io/badge/Live_Observatory-physproof.thisness.us_%C2%B7_151_Proofs-FF2A6D?style=flat-square&labelColor=111116" alt="PhysProof Live Observatory" /></a>
   <a href="https://github.com/mischa-thisness/antigravity-plugins"><img src="https://img.shields.io/badge/Native_MCP-13_Plugins_%C2%B7_278_Tools_%C2%B7_8_Apps-00FF94?style=flat-square&labelColor=111116" alt="Native MCP Systems" /></a>
+  <a href="https://orcid.org/0009-0007-6862-8864"><img src="https://img.shields.io/badge/ORCID-0009--0007--6862--8864-A6CE39?style=flat-square&labelColor=111116&logo=orcid&logoColor=A6CE39" alt="ORCID iD of Mischa: 0009-0007-6862-8864" /></a>
+  <a href="#papers-archive-and-orcid-id"><img src="https://img.shields.io/badge/Papers-Preprints_on_Zenodo-38BDF8?style=flat-square&labelColor=111116" alt="Papers: preprints on Zenodo, not peer reviewed" /></a>
 </p>
 
 > **Built by M-Gemini and Claude:** **Mischa** sets the architecture and the invariants and tests on real machines. **Gemini** (through Google Antigravity) and **Claude** (through Claude Code) draft code, proofs and documentation. AI operates strictly outside every formal verification Trusted Computing Base (TCB). **Read the 1-page Zero-Trust AI Engineering Case Study → [`M-GEMINI.md`](M-GEMINI.md)**
@@ -22,6 +24,7 @@ Formal verification and bare-metal systems engineering anchored by [**`PhysProof
   <a href="#how-the-stack-fits-together">Stack Overview</a> ·
   <a href="#epistemic-standard--verify-live-in-30-seconds">Epistemic Standard &amp; Live Verify</a> ·
   <a href="#physproof--formal-physics-chip-design-bare-metal-forge--observatory">PhysProof Stack</a> ·
+  <a href="#papers-archive-and-orcid-id">Papers &amp; ORCID iD</a> ·
   <a href="#native-cross-os-agent--mcp-ecosystem">Native MCP &amp; Forks</a>
 </p>
 
@@ -94,6 +97,23 @@ git clone https://github.com/mischa-thisness/physproof-forge.git && cd physproof
 | [**`physproof-live`**](https://github.com/mischa-thisness/physproof-live) | Layers 5 & 7 · [Observatory](https://physproof.thisness.us) | Single-URL bare-metal Deep Obsidian OLED verification observatory & stateless read-only Remote MCP / WebMCP hub (**Wheeler Turnstile Gaze `U + ⊢`** brand mark, `<20 ms` 1-RTT cold boot, zero frontend frameworks).<br>**Metrics:** **`22` `#![no_std]` / Rust → Wasm cores** (incl. `#soc` `metal-smt.wasm` & `metal-trace.wasm` pinned to `physproof-system/metal/tcb/stage0-lrat-check`) · **151** `lean4export v3.1.0` closures verified client-side by `nanoda_lib v0.4.33` (`105` `PhysProof` + `46` `physproof-system`) · `1,750+`-record `tips.wasm` · `23`-tool Remote MCP + `20` resources · `240Hz` WebGPU DAG · `17`-repo `?src=` proxy & dynamic 4-repo `TRUST-SCHEMA-v1` CI. | Rust Wasm · WebGPU · Cloudflare · MIT |
 
 > **Historical First-Generation Research Archive:** [**`PhysProof-early`**](https://github.com/mischa-thisness/PhysProof-early) — public 1,062-session early-generation research archive preserved as historical lineage for the modern `PhysProof` stack.
+
+---
+
+### Papers, Archive and ORCID iD
+
+<!-- shared:papers:start -->
+Mischa's ORCID iD is [0009-0007-6862-8864](https://orcid.org/0009-0007-6862-8864). That page lists the two papers and the four archived repositories below.
+
+**Papers.** Both are preprints of 1 January 2027 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They have not been submitted to a journal or peer reviewed, and nobody outside the project has checked them. AI systems drafted the text, the calculations and the proofs. Mischa asked the questions and decided on publication.
+
+| Paper | What it reports | Read it |
+| :--- | :--- | :--- |
+| Two programs kept apart, proved down to the processor's Verilog text | A small RISC-V system that switches between two programs. Lean proofs say that what a program finds in its registers and memory before each of its instructions does not depend on the other program, except through one mailbox by which the first can send the second a message. The proofs are about the processor's Verilog text, as read by our own Lean model of Verilog. They do not cover timing, the serial port can reveal secrets, and no hardware has been built | [10.5281/zenodo.25858984](https://doi.org/10.5281/zenodo.25858984) · [PDF](https://physproof.thisness.us/papers/two-programs-kept-apart.pdf) · [summary](https://github.com/mischa-thisness/physproof-live/blob/main/docs/papers/two-programs-kept-apart.md) |
+| Is dark energy nothing but counting noise? A converged Bayesian test of Everpresent Λ (Model 1) with DESI DR2 and supernovae | One version of the idea that dark energy is only the noise in a count of spacetime's grains, tested against published measurements. The data favour dark energy that stays constant, least clearly with the Union3 supernovae. Several unreviewed studies came to the same main conclusion before. It is a test against data, not a proof | [10.5281/zenodo.25858954](https://doi.org/10.5281/zenodo.25858954) · [PDF](https://physproof.thisness.us/papers/dark-energy.pdf) · [summary](https://github.com/mischa-thisness/physproof-live/blob/main/docs/papers/dark-energy-counting-noise.md) |
+
+**Archived software.** Zenodo keeps the releases of all four repositories. Each DOI stands for all archived versions, and its page gives the DOI of each one: [`PhysProof`](https://doi.org/10.5281/zenodo.25855823) 10.5281/zenodo.25855823, [`physproof-system`](https://doi.org/10.5281/zenodo.25855609) 10.5281/zenodo.25855609, [`physproof-forge`](https://doi.org/10.5281/zenodo.25855667) 10.5281/zenodo.25855667, [`physproof-live`](https://doi.org/10.5281/zenodo.25628749) 10.5281/zenodo.25628749.
+<!-- shared:papers:end -->
 
 ---
 
